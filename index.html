@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黃大一博士捐贈海膽化石圖冊 — 雜誌書本版與自然語音電子書</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="statusBanner" class="status-banner" role="alert">
+      <span id="statusBannerText"></span>
+      <button id="btnCloseBanner">關閉</button>
+    </div>
+
+    <div class="main-area">
+      <!-- Overlay Left Sidebar Drawer (never squeezes book stage) -->
+      <aside id="sidebar" class="sidebar collapsed">
+        <div class="sidebar-header">
+          <span>目錄 · 縮圖 · 全文搜尋</span>
+          <button id="btnCloseSidebar" title="關閉目錄抽屜">✕</button>
+        </div>
+        <div class="sidebar-tabs">
+          <button id="tabToc" class="active">目錄</button>
+          <button id="tabThumbs">縮圖 (100)</button>
+          <button id="tabSearch">搜尋結果</button>
+        </div>
+        <div id="sidebarBody" class="sidebar-body"></div>
+      </aside>
+
+      <!-- Dedicated Outer Left Arrow (outside paper margin, 1-page strict step) -->
+      <button id="btnPrev" class="side-nav-arrow side-nav-left" title="上一頁（方向鍵 ←）" aria-label="上一頁">‹</button>
+      <button id="btnSideFirst" class="side-nav-jump side-nav-left" title="回到封面（首頁）" aria-label="回到封面">⏮</button>
+
+      <!-- Unobstructed Top-to-Bottom Center Reading Stage -->
+      <main id="readerViewport" class="reader-viewport">
+        <div id="bookStage" class="book-stage">
+          <div id="bookSpread" class="book-spread"></div>
+        </div>
+      </main>
+
+      <!-- Dedicated Outer Right Arrow (outside paper margin, 1-page strict step) -->
+      <button id="btnNext" class="side-nav-arrow side-nav-right" title="下一頁（方向鍵 →）" aria-label="下一頁">›</button>
+      <button id="btnSideLast" class="side-nav-jump side-nav-right" title="跳至封底（末頁）" aria-label="跳至封底">⏭</button>
+
+      <!-- Optional Side Plain-Text Panel -->
+      <aside id="textPanel" class="text-panel collapsed">
+        <div class="text-panel-header">
+          <span>純文字段落索引</span>
+          <div class="text-panel-actions">
+            <button id="btnTextSmaller" title="縮小文字">A-</button>
+            <button id="btnTextLarger" title="放大文字">A+</button>
+            <button id="btnCloseTextPanel" title="關閉右側面板">✕</button>
+          </div>
+        </div>
+        <div id="textPanelBody" class="text-panel-body"></div>
+      </aside>
+
+      <!-- Center Tap Pause / Resume Toast -->
+      <div id="tapToast" class="tap-toast" hidden>⏸ 已暫停朗讀</div>
+    </div>
+
+    <!-- Collapsible Popover Above Bottom Dock (Extra Settings & First/Last Jump) -->
+    <section id="settingsDrawer" class="settings-drawer collapsed" aria-label="進階設定">
+      <div class="drawer-row">
+        <div class="pill-switch" role="group" aria-label="閱讀模式">
+          <button id="btnViewMagazine" class="active" title="重新編排的雜誌書本版">📖 雜誌版</button>
+          <button id="btnViewScan" title="原始 99 頁掃描影像">🖼️ 原稿</button>
+        </div>
+        <button id="btnExpandText" type="button" title="展開或收合長文章全文">📄 展開全文</button>
+        <button id="btnBedtimePreset" type="button" title="切換夜間護眼暖色與柔和朗讀">🌙 夜間</button>
+
+        <span class="drawer-sep"></span>
+
+        <button id="btnFitWidth" type="button" title="雙頁寬度符合視窗">符合頁寬</button>
+        <button id="btnZoom100" type="button" title="顯示 100% 比例">100%</button>
+
+        <span class="drawer-sep"></span>
+
+        <label class="tts-rate-wrap">
+          字級
+          <button id="btnFontSmaller" type="button" title="縮小內文字級">A-</button>
+          <span id="fontSizeLabel">12.5px</span>
+          <button id="btnFontLarger" type="button" title="放大內文字級">A+</button>
+        </label>
+
+        <label class="tts-rate-wrap" title="調整朗讀語速">
+          語速
+          <input id="rateSlider" type="range" min="0.65" max="1.40" step="0.02" value="1.04" />
+          <span id="rateLabel">1.04x</span>
+        </label>
+
+        <label class="tts-rate-wrap" title="段落與段落之間的停頓時間">
+          段間停頓
+          <select id="pauseBetweenSelect">
+            <option value="600" selected>0.6 秒（流暢）</option>
+            <option value="1000">1.0 秒（自然）</option>
+            <option value="1500">1.5 秒（舒緩）</option>
+            <option value="2200">2.2 秒（慢讀）</option>
+          </select>
+        </label>
+
+        <label class="tts-rate-wrap" title="睡眠定時結束時等待本段唸完後停止">
+          睡眠定時
+          <select id="sleepTimerSelect">
+            <option value="0" selected>關閉</option>
+            <option value="15">15 分鐘</option>
+            <option value="30">30 分鐘</option>
+            <option value="45">45 分鐘</option>
+            <option value="60">60 分鐘</option>
+          </select>
+        </label>
+
+        <label class="chk-label" title="其餘各頁採用溫暖親切的臺灣女聲廣播（完全離線）">
+          <input id="chkNeuralVoice" type="checkbox" checked /> 🗣️ 廣播女聲
+        </label>
+
+        <label class="chk-label" title="翻頁時播放擬真紙本翻書聲">
+          <input id="chkFlipSfx" type="checkbox" checked /> 🔊 翻頁音效
+        </label>
+
+        <label class="chk-label" title="唸完本頁所有段落後自動翻往下一頁（預設關閉以免自動跳頁）">
+          <input id="chkAutoContinue" type="checkbox" /> 🔁 自動連播
+        </label>
+
+        <label class="chk-label" title="系統備援朗讀時套用海膽術語讀音校正">
+          <input id="chkPronounce" type="checkbox" checked /> 術語校正
+        </label>
+
+        <select id="voiceSelect" class="voice-select" aria-label="系統備援語音選項"></select>
+
+        <label class="tts-rate-wrap" title="僅影響瀏覽器備援朗讀音調">
+          音調
+          <input id="pitchSlider" type="range" min="0.80" max="1.10" step="0.02" value="0.96" />
+          <span id="pitchLabel">0.96</span>
+        </label>
+
+        <span class="drawer-sep"></span>
+
+        <button id="btnToggleTextPanel" type="button" title="顯示右側純文字段落側欄">📖 側欄文字</button>
+        <button id="btnSelectMode" type="button" class="active" title="原稿模式選取文字">選取文字</button>
+        <button id="btnPanMode" type="button" title="放大後拖曳平移頁面">拖曳平移</button>
+        <label class="chk-label" title="原稿掃描模式增強清晰度">
+          <input id="chkEnhanced" type="checkbox" /> 掃描強化
+        </label>
+        <button id="btnLoadCustomAudio" type="button" title="載入您自己錄製的本頁 MP3 / WAV 音檔">📂 載入個人錄音</button>
+        <input id="inputCustomAudio" type="file" accept="audio/*" hidden />
+      </div>
+    </section>
+
+    <!-- Ultra-Minimalist Slim Single-Line Bottom Dock -->
+    <footer class="bottom-dock" aria-label="電子書底部控制列">
+      <div class="dock-controls">
+        <div class="tool-group">
+          <button id="btnToggleSidebar" title="開啟目錄／縮圖／搜尋">📑 目錄</button>
+          <button id="btnToggleLang" class="btn-lang-toggle" type="button" title="一鍵切換繁體中文／English 雙語介面與語音" aria-label="切換語言">🌐 EN</button>
+        </div>
+
+        <div class="tool-group">
+          <button id="btnModeSingle">單頁</button>
+          <button id="btnModeDouble" class="active">雙頁</button>
+          <button id="btnFirst" type="button" class="btn-edge-jump" title="回到封面（首頁）">⏮ 首頁</button>
+          <button id="btnReturnToc" type="button" class="btn-return-toc" title="回到剛才使用的目錄頁" aria-label="回到剛才使用的目錄頁">回到目錄</button>
+          <input id="inputPage" type="number" min="1" max="100" value="1" title="輸入頁次 (1-100)" aria-label="頁碼輸入" />
+          <button id="btnGoPage">跳頁</button>
+          <button id="btnLast" type="button" class="btn-edge-jump" title="跳至封底（末頁）">末頁 ⏭</button>
+          <span id="pageLabel" class="page-label">封面</span>
+        </div>
+
+        <div class="tool-group">
+          <button id="btnZoomOut" title="縮小（或滑鼠滾輪往下）">－</button>
+          <span id="zoomLabel" class="zoom-label">100%</span>
+          <button id="btnZoomIn" title="放大（或滑鼠滾輪／按中鍵）">＋</button>
+          <button id="btnFitPage" class="active" title="完整顯示整頁（免上下捲動）">整頁</button>
+        </div>
+
+        <div class="tool-group">
+          <input id="inputSearch" type="search" placeholder="搜尋學名 / WSJE / 中文..." aria-label="全文搜尋" />
+          <button id="btnSearch">搜尋</button>
+        </div>
+
+        <div class="tool-group tts-group">
+          <button id="btnSpeak" class="btn-speak-primary" title="播放（點頁面中間可暫停／繼續）">▶</button>
+          <button id="btnPrevPara" title="上一段">◀</button>
+          <button id="btnNextPara" title="下一段">▶|</button>
+          <button id="btnPause" title="暫停／繼續">⏸</button>
+          <button id="btnStop" title="停止">⏹</button>
+          <button id="btnToggleSettings" title="展開閱讀模式、夜間護眼、字級與更多設定">⚙️</button>
+        </div>
+      </div>
+
+      <div class="footer-status" hidden>
+        <span id="footerMsg" class="footer-msg">整頁閱讀就緒</span>
+        <span id="footerTts" class="footer-tts">語音就緒</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal for Specimen Plates & Evolutionary Charts (Wheel 400% Zoom) -->
+  <div id="imgLightbox" class="img-lightbox" hidden aria-modal="true" role="dialog">
+    <div class="lightbox-card">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption">圖版放大檢視</span>
+        <div class="lightbox-tools">
+          <button id="btnLbZoomOut" type="button" title="縮小">－</button>
+          <span id="lbZoomLabel" class="zoom-label">100%</span>
+          <button id="btnLbZoomIn" type="button" title="放大">＋</button>
+          <button id="btnLbFit" type="button" title="符合視窗大小">符合視窗</button>
+          <button id="btnCloseLightbox" type="button">✕ 關閉</button>
+        </div>
+      </div>
+      <div id="lightboxBody" class="lightbox-body" title="滑鼠滾輪可自由縮放至 400%；中鍵一鍵放大 200%；放大後可拖曳">
+        <img id="lightboxImg" src="" alt="放大影像" />
+      </div>
+    </div>
+  </div>
+
+  <script src="data/book_data.js"></script>
+  <script src="data/book_data_en.js"></script>
+  <script src="assets/pronunciation.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
+
+
