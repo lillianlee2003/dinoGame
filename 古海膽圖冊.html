@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>古海膽圖冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+      --surface-plate: #faf8f2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.12em;
+
+      /* 2. Shared foundation tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      --display-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .label-mono {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .label-cjk {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+    .lede-copy {
+      max-width: 62ch;
+      color: var(--on-surface-variant);
+      margin: var(--space-md) 0 0;
+    }
+
+    /* Header & Hanko Seal */
+    .folio-header {
+      border-bottom: var(--rule-sumi);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.4;
+      user-select: none;
+    }
+
+    .index-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+    .index-nav a {
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .index-nav a:hover {
+      color: var(--tertiary);
+      border-bottom-color: var(--tertiary);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-size: var(--label-size);
+    }
+
+    /* Washi cards (2px sumi left spine) */
+    .washi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .metric-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .washi-card .metric-note {
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Section scaffold */
+    .chapter {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+    }
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+    .chapter-summary {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      border: var(--rule-sumi);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-tab {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-tab:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-tab[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Tables (Kiln spec: top/bottom sumi rule, linen row dividers, no vertical rules) */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-plate);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    table.monograph-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.monograph-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-sumi);
+      white-space: nowrap;
+    }
+    table.monograph-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+    table.monograph-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Two-column asymmetric splits */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Museum Engraving Plate Frame */
+    .plate-frame {
+      background: var(--surface-plate);
+      border: var(--rule-linen);
+      border-top: var(--rule-sumi);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .plate-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--rule-linen);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .plate-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 280px;
+    }
+
+    /* Interactive anatomy callouts */
+    .anatomy-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .anatomy-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: none;
+      border-left: 2px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .anatomy-btn:hover {
+      background: var(--surface-container);
+    }
+    .anatomy-btn[aria-selected="true"] {
+      background: var(--surface-container-high);
+      border-left-color: var(--tertiary);
+    }
+    .anatomy-btn .term-en {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .hotspot-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .hotspot-node:hover circle.ring,
+    .hotspot-node.is-active circle.ring {
+      stroke: var(--tertiary);
+      stroke-width: 2.2;
+      fill: var(--surface-plate);
+    }
+    .hotspot-node.is-active circle.dot {
+      fill: var(--tertiary);
+    }
+
+    /* Specimen Catalogue & Taiwan Map */
+    .catalogue-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .specimen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .specimen-card {
+      background: var(--surface-plate);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .specimen-card:hover {
+      background: var(--surface-container-low);
+    }
+    .specimen-card[aria-selected="true"] {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+      border-left-color: var(--tertiary);
+    }
+    .specimen-thumb {
+      width: 100%;
+      height: 112px;
+      background: var(--background);
+      border: var(--rule-linen);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs);
+    }
+    .specimen-thumb svg {
+      width: 100%;
+      height: 100%;
+    }
+    .specimen-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .specimen-latin {
+      font-style: italic;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .specimen-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: var(--rule-linen);
+    }
+
+    .inspector-sticky {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .locality-pin {
+      cursor: pointer;
+    }
+    .locality-pin circle.pin-outer {
+      fill: var(--surface-plate);
+      stroke: var(--secondary);
+      stroke-width: 1.5;
+    }
+    .locality-pin circle.pin-inner {
+      fill: var(--secondary);
+    }
+    .locality-pin.is-active circle.pin-outer {
+      stroke: var(--tertiary);
+      stroke-width: 2;
+    }
+    .locality-pin.is-active circle.pin-inner {
+      fill: var(--tertiary);
+    }
+
+    .tag-square {
+      display: inline-block;
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Video Player Frame */
+    .video-embed-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 260px;
+      background: var(--surface-container);
+      border: var(--rule-sumi);
+    }
+    .video-embed-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .code-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-plate);
+      border: var(--rule-linen);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      overflow-wrap: anywhere;
+    }
+    .inline-feedback {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.4em;
+      margin: 0;
+    }
+
+    /* E-book Integration Form & Preview */
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+    }
+    .field-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .field-group input[type="text"] {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-plate);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+    }
+    .field-group input[type="text"]:focus {
+      border-color: var(--outline);
+    }
+
+    .ebook-preview-shell {
+      border: var(--rule-sumi);
+      background: var(--surface-plate);
+      display: grid;
+      gap: 0;
+    }
+    .ebook-preview-shell.is-hidden {
+      display: none;
+    }
+    .ebook-preview-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--rule-linen);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .ebook-iframe {
+      width: 100%;
+      min-height: 480px;
+      height: 520px;
+      border: 0;
+      display: block;
+      background: var(--background);
+    }
+
+    .repo-tree {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md);
+      margin: 0;
+      white-space: pre;
+      overflow-x: auto;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries for dense specimen grid */
+    .catalogue-container {
+      container-type: inline-size;
+    }
+    @container (max-width: 520px) {
+      .specimen-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .split-asymmetric,
+      .split-equal,
+      .catalogue-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .folio-header {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER / FOLIO COVER -->
+    <header class="folio-header">
+      <div>
+        <div class="label-mono">ECHINOIDEA FOSSIL MONOGRAPH · TAIWAN</div>
+        <h1 class="display-title">古海膽圖冊</h1>
+        <p class="subhead-moss">古海膽演化特徵、解剖構造與臺灣 WSJE 館藏標本圖譜</p>
+        <p class="lede-copy">本圖冊聚焦棘皮動物門海膽綱的骨骼構造與演化分異，結合臺灣各地層採集之 WSJE 系列海膽化石標本、影音播放清單與互動式電子書串接，供自然史研究與科普閱覽使用。</p>
+        <nav class="index-nav" aria-label="圖冊章節導覽">
+          <a href="#evolution"><span class="index-num">01</span>演化分異</a>
+          <a href="#anatomy"><span class="index-num">02</span>解剖圖譜</a>
+          <a href="#specimens"><span class="index-num">03</span>館藏標本</a>
+          <a href="#media"><span class="index-num">04</span>影音專區</a>
+          <a href="#ebook"><span class="index-num">05</span>電子書專區</a>
+        </nav>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">臺灣古海膽圖錄</div>
+    </header>
+
+    <!-- KEY METRICS -->
+    <section aria-label="圖冊核心摘要">
+      <div class="washi-grid">
+        <article class="washi-card">
+          <div class="label-mono">K–Pg SURVIVAL · ~66 MA</div>
+          <div class="metric-val">白堊紀末大滅絕存續</div>
+          <p class="metric-note">歪形海膽藉由潛沙與潛泥棲位避過表層生態浩劫，於新生代迅速擴展。</p>
+        </article>
+        <article class="washi-card">
+          <div class="label-mono">CLYPEASTER RADIATION</div>
+          <div class="metric-val">350+ 化石種記錄</div>
+          <p class="metric-note">楯海膽屬為全球新生代最具代表性的沙錢支系，兼有約 50 種現生類群。</p>
+        </article>
+        <article class="washi-card">
+          <div class="label-mono">WSJE COLLECTION</div>
+          <div class="metric-val">臺灣北中南標本脈絡</div>
+          <p class="metric-note">收錄正形、沙錢與心形海膽標本，映照淺海砂灘至濁流泥沙之古環境差異。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 01: EVOLUTIONARY DIVERGENCE -->
+    <section id="evolution" class="chapter reveal-section">
+      <div class="chapter-head">
+        <div>
+          <div class="label-mono">CHAPTER 01 · EVOLUTIONARY MORPHOLOGY</div>
+          <h2 class="chapter-title">演化分異：從礁石五輻對稱到潛沙兩側對稱</h2>
+        </div>
+      </div>
+      <p class="chapter-summary">早侏羅紀歪形海膽自正形海膽祖先分出後，逐步由海底基質表層轉向潛沙穴居。體殼演化出前後主軸、扁平化或心形輪廓，並特化呼吸瓣帶與帶線以維持泥沙中的氣體交換與水流循環。</p>
+
+      <div class="split-asymmetric">
+        <div class="table-wrap">
+          <table class="monograph-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>正形海膽 Regularia</th>
+                <th>歪形海膽 Irregularia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>體殼對稱性</strong></td>
+                <td>五輻對稱，呈圓球或半球形</td>
+                <td>兩側對稱疊加於五輻構造之上，具前後軸向</td>
+              </tr>
+              <tr>
+                <td><strong>口圍與肛圍</strong></td>
+                <td>口圍位於底面中心，肛圍位於頂系中央</td>
+                <td>肛圍移出頂系向後緣遷移，口圍常前移或呈腎形</td>
+              </tr>
+              <tr>
+                <td><strong>攝食構造</strong></td>
+                <td>發達五齒亞里斯多德提燈，刮食硬底藻類</td>
+                <td>多數心形海膽退化提燈，改以有機碎屑沉積物為食</td>
+              </tr>
+              <tr>
+                <td><strong>步帶與呼吸</strong></td>
+                <td>五條完整步帶沿體殼延伸，供移動與附著</td>
+                <td>反口面特化為五瓣狀呼吸瓣帶，或伴隨穿透型月孔</td>
+              </tr>
+              <tr>
+                <td><strong>典型棲地</strong></td>
+                <td>岩礁、珊瑚礁等堅硬淺海基質</td>
+                <td>淺海砂灘、平靜細泥或混濁砂泥沉積底質</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="plate-frame" style="margin: 0;">
+          <svg class="plate-svg" viewBox="0 0 460 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="正形海膽與歪形海膽演化形態對照圖版">
+            <rect x="0" y="0" width="460" height="310" fill="var(--surface-plate)"/>
+            <!-- Grid frame -->
+            <rect x="12" y="12" width="436" height="286" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="230" y1="24" x2="230" y2="264" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 3"/>
+
+            <!-- Left: Regular Echinoid (5-fold radial) -->
+            <g transform="translate(120, 122)">
+              <circle cx="0" cy="0" r="64" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.6"/>
+              <circle cx="0" cy="0" r="56" fill="none" stroke="var(--outline-variant)" stroke-width="0.9"/>
+              <!-- 5 ambulacral rays -->
+              <g stroke="var(--secondary)" stroke-width="1.2" fill="none">
+                <path d="M 0,-12 L 0,-60"/>
+                <path d="M 11,-4 L 57,-19"/>
+                <path d="M 7,10 L 35,49"/>
+                <path d="M -7,10 L -35,49"/>
+                <path d="M -11,-4 L -57,-19"/>
+              </g>
+              <!-- Pore pairs hints -->
+              <g fill="var(--secondary)">
+                <circle cx="-4" cy="-30" r="1.4"/><circle cx="4" cy="-30" r="1.4"/>
+                <circle cx="-4" cy="-42" r="1.4"/><circle cx="4" cy="-42" r="1.4"/>
+                <circle cx="28" cy="-14" r="1.4"/><circle cx="31" cy="-6" r="1.4"/>
+                <circle cx="-28" cy="-14" r="1.4"/><circle cx="-31" cy="-6" r="1.4"/>
+                <circle cx="17" cy="28" r="1.4"/><circle cx="24" cy="23" r="1.4"/>
+                <circle cx="-17" cy="28" r="1.4"/><circle cx="-24" cy="23" r="1.4"/>
+              </g>
+              <!-- Apical center -->
+              <circle cx="0" cy="0" r="11" fill="var(--surface-plate)" stroke="var(--outline)" stroke-width="1.2"/>
+              <circle cx="0" cy="0" r="4" fill="var(--tertiary)"/>
+              <!-- Tubercles -->
+              <g fill="none" stroke="var(--on-surface-variant)" stroke-width="0.9">
+                <circle cx="18" cy="-28" r="3"/><circle cx="-18" cy="-28" r="3"/>
+                <circle cx="34" cy="12" r="3"/><circle cx="-34" cy="12" r="3"/>
+                <circle cx="0" cy="38" r="3"/>
+              </g>
+            </g>
+            <text x="120" y="214" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">正形海膽</text>
+            <text x="120" y="232" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="10">五輻對稱 · 肛圍居中</text>
+            <text x="120" y="248" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="10">岩礁底質表層棲息</text>
+
+            <!-- Right: Irregular Echinoid (Bilateral + Anterior groove + Petaloids) -->
+            <g transform="translate(340, 122)">
+              <!-- Heart-shaped test with anterior notch -->
+              <path d="M 0,-56 C 18,-58 54,-38 56,-2 C 58,34 34,58 0,62 C -34,58 -58,34 -56,-2 C -54,-38 -18,-58 0,-56 Z"
+                    fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.6"/>
+              <!-- Anterior groove -->
+              <path d="M -8,-55 L -5,-12 L 5,-12 L 8,-55" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.2"/>
+              <!-- Four paired sunken petals -->
+              <g fill="var(--surface-plate)" stroke="var(--tertiary)" stroke-width="1.2">
+                <ellipse cx="23" cy="-20" rx="8" ry="22" transform="rotate(42 23 -20)"/>
+                <ellipse cx="-23" cy="-20" rx="8" ry="22" transform="rotate(-42 -23 -20)"/>
+                <ellipse cx="18" cy="24" rx="7" ry="18" transform="rotate(142 18 24)"/>
+                <ellipse cx="-18" cy="24" rx="7" ry="18" transform="rotate(-142 -18 24)"/>
+              </g>
+              <!-- Periproct migrated posteriorly -->
+              <ellipse cx="0" cy="53" rx="5" ry="3.5" fill="var(--tertiary)"/>
+              <!-- Apical system slightly posterior -->
+              <circle cx="0" cy="4" r="4" fill="var(--outline)"/>
+              <!-- Axis arrow -->
+              <line x1="0" y1="70" x2="0" y2="-66" stroke="var(--data-4)" stroke-width="1" stroke-dasharray="2 2"/>
+              <polygon points="0,-70 -3,-63 3,-63" fill="var(--data-4)"/>
+            </g>
+            <text x="340" y="214" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">歪形海膽</text>
+            <text x="340" y="232" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">兩側對稱 · 肛圍後移</text>
+            <text x="340" y="248" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="10">泥沙潛穴與特化瓣帶</text>
+
+            <!-- Bottom caption -->
+            <text x="24" y="284" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">PLATE I · 體軸與對稱性演化示意（依據 Smith, 1984；Lee et al., 2023 整理繪製）</text>
+          </svg>
+          <div class="plate-caption-bar">
+            <span>圖版 I｜正形與歪形海膽構造對比</span>
+            <span class="label-mono">FIG. 1.1</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 02: INTERACTIVE ANATOMY PLATE -->
+    <section id="anatomy" class="chapter reveal-section">
+      <div class="chapter-head">
+        <div>
+          <div class="label-mono">CHAPTER 02 · INTERACTIVE ANATOMICAL ATLAS</div>
+          <h2 class="chapter-title">互動解剖圖譜：高鎂方解石裝甲與器官構造</h2>
+        </div>
+        <div class="button-row" role="group" aria-label="解剖圖版切換">
+          <button type="button" class="btn btn-tab" id="plate-btn-regular" aria-pressed="true" onclick="switchAnatomyPlate('regular')">正形海膽與提燈</button>
+          <button type="button" class="btn btn-tab" id="plate-btn-irregular" aria-pressed="false" onclick="switchAnatomyPlate('irregular')">歪形海膽與瓣帶</button>
+          <button type="button" class="btn btn-tab" id="plate-btn-crystal" aria-pressed="false" onclick="switchAnatomyPlate('crystal')">高鎂方解石晶格</button>
+        </div>
+      </div>
+
+      <div class="split-equal">
+        <div class="plate-frame">
+          <div id="anatomy-svg-stage" style="min-height: 360px;"></div>
+          <div class="plate-caption-bar">
+            <span id="anatomy-plate-caption">圖版 II-A｜正形海膽體殼及口器解剖示意（點選圖面標記檢視構造）</span>
+            <span class="label-mono" id="anatomy-plate-code">PLATE II-A</span>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="washi-card" id="anatomy-detail-card">
+            <div class="label-mono" id="anatomy-detail-badge">STRUCTURE · 01</div>
+            <h3 id="anatomy-detail-title" style="font-family: var(--font-headline); font-weight: 600; margin: var(--space-xs) 0;">高鎂方解石內骨骼</h3>
+            <p id="anatomy-detail-desc" style="margin: 0 0 var(--space-sm); color: var(--on-surface);">海膽活體時硬殼外側包覆表皮膜，屬於內骨骼。結晶過程中鎂離子嵌入方解石晶格，大幅提升抗壓與耐地層擠壓能力，使其容易完整保存為化石。</p>
+            <div class="tag-square" id="anatomy-detail-evidence">化石證據層級：硬殼骨板可直接於化石觀察</div>
+          </div>
+
+          <div>
+            <div class="label-cjk" style="margin-bottom: var(--space-xs);">點選構造項目切換圖版焦點</div>
+            <div class="anatomy-list" id="anatomy-selector-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: TAIWAN WSJE SPECIMENS & GEOLOGICAL MAP -->
+    <section id="specimens" class="chapter reveal-section">
+      <div class="chapter-head">
+        <div>
+          <div class="label-mono">CHAPTER 03 · TAIWAN WSJE FOSSIL CATALOGUE</div>
+          <h2 class="chapter-title">臺灣 WSJE 館藏標本圖鑑與地層採集脈絡</h2>
+        </div>
+        <div class="button-row" role="group" aria-label="標本分類篩選">
+          <button type="button" class="btn btn-tab" data-filter="all" aria-pressed="true" onclick="filterSpecimens('all')">全部標本</button>
+          <button type="button" class="btn btn-tab" data-filter="regular" aria-pressed="false" onclick="filterSpecimens('regular')">正形海膽</button>
+          <button type="button" class="btn btn-tab" data-filter="sanddollar" aria-pressed="false" onclick="filterSpecimens('sanddollar')">沙錢海膽</button>
+          <button type="button" class="btn btn-tab" data-filter="heart" aria-pressed="false" onclick="filterSpecimens('heart')">心形海膽</button>
+        </div>
+      </div>
+
+      <div class="washi-card">
+        <div class="label-cjk">科學判讀說明</div>
+        <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem; color: var(--on-surface-variant);">各地點係依臺灣由北至南地理排列，並非演化先後或地層年代排序；「呼吸瓣帶」為便於科普之稱呼，正式分類與產地層位出版前仍須逐件核對採集紀錄卡。</p>
+      </div>
+
+      <div class="catalogue-layout">
+        <div class="catalogue-container" style="display: grid; gap: var(--space-md);">
+          <div class="specimen-grid" id="specimen-grid"></div>
+        </div>
+
+        <aside class="inspector-sticky" aria-label="標本詳錄與產地分佈圖">
+          <!-- Specimen Inspector -->
+          <div class="washi-card" id="specimen-inspector">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+              <span class="label-mono" id="insp-id">WSJE083</span>
+              <span class="tag-square" id="insp-group">正形海膽 · 球海膽科</span>
+            </div>
+            <h3 id="insp-name" style="font-family: var(--font-headline); font-weight: 600; font-size: var(--subhead-size); margin: var(--space-xs) 0 0;">光棘北紫海膽</h3>
+            <p id="insp-latin" class="specimen-latin" style="margin-bottom: var(--space-sm);">Mesocentrotus nudus</p>
+
+            <div id="insp-svg-box" class="specimen-thumb" style="height: 150px; margin-bottom: var(--space-sm);"></div>
+
+            <dl style="display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-xs) var(--space-md); margin: 0 0 var(--space-sm); font-size: 0.9375rem;">
+              <dt class="label-cjk">採集地點</dt>
+              <dd id="insp-locality" style="margin: 0;">高雄大崗山</dd>
+              <dt class="label-cjk">殼長尺寸</dt>
+              <dd id="insp-size" style="margin: 0; font-family: var(--font-label);">70 mm</dd>
+              <dt class="label-cjk">棲地脈絡</dt>
+              <dd id="insp-env" style="margin: 0;">岩礁與珊瑚礁淺海環境</dd>
+            </dl>
+            <p id="insp-desc" style="margin: 0 0 var(--space-sm); font-size: 0.9375rem; color: var(--on-surface-variant);"></p>
+            <div class="label-cjk" id="insp-note" style="color: var(--tertiary);"></div>
+          </div>
+
+          <!-- Taiwan Geological Schematic Map -->
+          <div class="plate-frame">
+            <div class="label-mono">LOCALITY SCHEMATIC · NORTH TO SOUTH</div>
+            <svg class="plate-svg" style="min-height: 300px;" viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="臺灣古海膽主要標本產地分佈示意圖">
+              <rect x="0" y="0" width="320" height="360" fill="var(--surface-plate)"/>
+              <!-- Subtle coordinate grid -->
+              <g stroke="var(--outline-variant)" stroke-width="0.6" stroke-dasharray="3 3">
+                <line x1="0" y1="90" x2="320" y2="90"/>
+                <line x1="0" y1="180" x2="320" y2="180"/>
+                <line x1="0" y1="270" x2="320" y2="270"/>
+                <line x1="160" y1="0" x2="160" y2="360"/>
+              </g>
+              <!-- Taiwan simplified island vector outline (schematic) -->
+              <path d="M 192,34 L 222,44 L 236,56 L 230,78 L 226,112 L 222,158 L 210,208 L 194,264 L 180,318 L 166,334 L 154,316 L 138,274 L 116,232 L 106,184 L 114,132 L 132,88 L 158,52 L 176,36 Z"
+                    fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <!-- Central mountain spine schematic -->
+              <path d="M 198,68 C 194,126 184,196 172,276" fill="none" stroke="var(--outline-variant)" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+              <!-- Clickable Locality Pins -->
+              <g class="locality-pin" id="pin-north-keelung" onclick="selectSpecimen('WSJE078')" onkeydown="handleKeyAction(event, function(){ selectSpecimen('WSJE078'); })" tabindex="0" role="button" aria-label="基隆八斗子 WSJE078">
+                <circle class="pin-outer" cx="212" cy="40" r="8"/>
+                <circle class="pin-inner" cx="212" cy="40" r="3.2"/>
+                <text x="225" y="43" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11">基隆八斗子</text>
+              </g>
+
+              <g class="locality-pin" id="pin-north-sanxia" onclick="selectSpecimen('WSJE073')" onkeydown="handleKeyAction(event, function(){ selectSpecimen('WSJE073'); })" tabindex="0" role="button" aria-label="臺北三峽與濱海 WSJE073">
+                <circle class="pin-outer" cx="172" cy="56" r="8"/>
+                <circle class="pin-inner" cx="172" cy="56" r="3.2"/>
+                <text x="102" y="54" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11">三峽／濱海</text>
+              </g>
+
+              <g class="locality-pin" id="pin-north-yingge" onclick="selectSpecimen('WSJE121')" onkeydown="handleKeyAction(event, function(){ selectSpecimen('WSJE121'); })" tabindex="0" role="button" aria-label="新北鶯歌 WSJE121">
+                <circle class="pin-outer" cx="158" cy="70" r="8"/>
+                <circle class="pin-inner" cx="158" cy="70" r="3.2"/>
+                <text x="90" y="75" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11">新北鶯歌</text>
+              </g>
+
+              <g class="locality-pin" id="pin-miaoli" onclick="selectSpecimen('WSJE061')" onkeydown="handleKeyAction(event, function(){ selectSpecimen('WSJE061'); })" tabindex="0" role="button" aria-label="苗栗龍港 WSJE061">
+                <circle class="pin-outer" cx="132" cy="108" r="8"/>
+                <circle class="pin-inner" cx="132" cy="108" r="3.2"/>
+                <text x="58" y="112" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11">苗栗龍港</text>
+              </g>
+
+              <g class="locality-pin" id="pin-nantou" onclick="selectSpecimen('WSJE090')" onkeydown="handleKeyAction(event, function(){ selectSpecimen('WSJE090'); })" tabindex="0" role="button" aria-label="南投鹿谷 WSJE090">
+                <circle class="pin-outer" cx="162" cy="164" r="8"/>
+                <circle class="pin-inner" cx="162" cy="164" r="3.2"/>
+                <text x="176" y="168" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11">南投鹿谷</text>
+              </g>
+
+              <g class="locality-pin" id="pin-chiayi" onclick="selectSpecimen('WSJE119')" onkeydown="handleKeyAction(event, function(){ selectSpecimen('WSJE119'); })" tabindex="0" role="button" aria-label="嘉義中埔與牛埔 WSJE119">
+                <circle class="pin-outer" cx="134" cy="208" r="8"/>
+                <circle class="pin-inner" cx="134" cy="208" r="3.2"/>
+                <text x="28" y="212" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11">嘉義中埔／牛埔</text>
+              </g>
+
+              <g class="locality-pin" id="pin-tainan" onclick="selectSpecimen('WSJE055')" onkeydown="handleKeyAction(event, function(){ selectSpecimen('WSJE055'); })" tabindex="0" role="button" aria-label="臺南玉井與二重溪 WSJE055">
+                <circle class="pin-outer" cx="130" cy="242" r="8"/>
+                <circle class="pin-inner" cx="130" cy="242" r="3.2"/>
+                <text x="26" y="246" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11">臺南玉井／二重溪</text>
+              </g>
+
+              <g class="locality-pin is-active" id="pin-kaohsiung" onclick="selectSpecimen('WSJE083')" onkeydown="handleKeyAction(event, function(){ selectSpecimen('WSJE083'); })" tabindex="0" role="button" aria-label="高雄大崗山 WSJE083">
+                <circle class="pin-outer" cx="138" cy="276" r="8"/>
+                <circle class="pin-inner" cx="138" cy="276" r="3.2"/>
+                <text x="48" y="282" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11">高雄大崗山</text>
+              </g>
+            </svg>
+            <div class="plate-caption-bar">
+              <span>點選圖面產地標記可直接切換檢索對應標本</span>
+              <span class="label-mono">SCHEMATIC</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 04: YOUTUBE PLAYLIST VIDEO HUB -->
+    <section id="media" class="chapter reveal-section">
+      <div class="chapter-head">
+        <div>
+          <div class="label-mono">CHAPTER 04 · VIDEO MONOGRAPH</div>
+          <h2 class="chapter-title">影音專區：古海膽科普播放清單</h2>
+        </div>
+        <span class="tag-square">LIST ID: PLZRwx_d78M8E</span>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="plate-frame">
+          <div class="video-embed-box">
+            <iframe
+              id="yt-playlist-frame"
+              src="https://www.youtube.com/embed/videoseries?list=PLZRwx_d78M8E"
+              title="古海膽圖冊 YouTube 專屬播放清單"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="plate-caption-bar">
+            <span>點擊播放器即可依序觀看專屬頻道播放清單單元</span>
+            <span class="label-mono">16:9 EMBED</span>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="washi-card">
+            <div class="label-mono">YOUTUBE PLAYLIST SOURCE</div>
+            <h3 style="font-family: var(--font-headline); font-weight: 600; margin: var(--space-xs) 0;">專屬頻道播放清單</h3>
+            <p style="margin: 0 0 var(--space-md); font-size: 0.9375rem; color: var(--on-surface-variant);">本專區直接串接古海膽科普頻道整理完成之單一播放清單，支援站內連續播映與清單選集切換。</p>
+            <div class="code-readout" id="yt-url-readout">https://www.youtube.com/playlist?list=PLZRwx_d78M8E</div>
+            <div class="button-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="copyPlaylistUrl()">
+                <i data-lucide="copy" aria-hidden="true"></i>
+                複製播放清單網址
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="reloadPlaylistEmbed()">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                重新載入播放器
+              </button>
+            </div>
+            <p class="inline-feedback" id="yt-copy-status" aria-live="polite" style="margin-top: var(--space-xs);"></p>
+          </div>
+
+          <div class="washi-card">
+            <div class="label-cjk">觀看脈絡建議</div>
+            <ul style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg); font-size: 0.9375rem; color: var(--on-surface-variant); display: grid; gap: var(--space-xs);">
+              <li>搭配本圖冊第二章對照高鎂方解石與呼吸瓣帶構造。</li>
+              <li>依清單序列檢視臺灣不同地層出產的化石實物特徵。</li>
+              <li>留意影片中「現生解剖示意」與「化石實物觀察」的區分。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: INTERACTIVE HTML E-BOOK INTEGRATION -->
+    <section id="ebook" class="chapter reveal-section">
+      <div class="chapter-head">
+        <div>
+          <div class="label-mono">CHAPTER 05 · INTERACTIVE HTML E-BOOK</div>
+          <h2 class="chapter-title">電子書專區：互動式數位圖鑑串接</h2>
+        </div>
+        <span class="tag-square">GITHUB PAGES READY</span>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="washi-card" style="display: grid; gap: var(--space-md);">
+          <div>
+            <div class="label-mono">RELATIVE PATH CONFIGURATION</div>
+            <h3 style="font-family: var(--font-headline); font-weight: 600; margin: var(--space-xs) 0;">電子書路徑設定與開啟</h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">預設以相對路徑指向同儲存庫內的電子書入口頁，部署至 GitHub Pages 後無須更改主網域即可直接開啟或內嵌預覽。</p>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="ebook-path-input">電子書相對路徑（預設 ./ebook/index.html）</label>
+              <input type="text" id="ebook-path-input" value="./ebook/index.html" autocomplete="off">
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="applyEbookPath()">套用路徑</button>
+          </div>
+
+          <div class="button-row">
+            <a id="ebook-open-link" class="btn btn-primary" href="https://lillianlee2003.github.io/dinoGame/">
+              <i data-lucide="book-open" aria-hidden="true"></i>
+              開啟電子書閱讀
+            </a>
+            <button type="button" class="btn btn-secondary" id="ebook-toggle-btn" onclick="toggleEbookPreview()">
+              <i data-lucide="layers" aria-hidden="true"></i>
+              <span id="ebook-toggle-label">展開站內預覽</span>
+            </button>
+          </div>
+          <p class="inline-feedback" id="ebook-status-msg" aria-live="polite"></p>
+        </div>
+
+        <div style="display: grid; gap: var(--space-sm);">
+          <div class="label-cjk">GitHub Pages 靜態檔案配置示意</div>
+          <pre class="repo-tree">repository-root/
+├── index.html          # 古海膽圖冊主站
+└── ebook/
+    ├── index.html      # 互動式 HTML 電子書入口
+    └── assets/         # 電子書插圖與樣式資源</pre>
+          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">若於本機或未放置 <code>ebook/index.html</code> 之環境測試，展開預覽時瀏覽器將顯示路徑未找到提示，上傳完整目錄至 GitHub Pages 即可正常運作。</p>
+        </div>
+      </div>
+
+      <div id="ebook-preview-shell" class="ebook-preview-shell is-hidden">
+        <div class="ebook-preview-bar">
+          <span>內嵌預覽：<code id="ebook-preview-label">./ebook/index.html</code></span>
+          <button type="button" class="btn btn-tab" style="min-height: 36px;" onclick="toggleEbookPreview()">收合預覽</button>
+        </div>
+        <iframe id="ebook-preview-frame" class="ebook-iframe" title="古海膽圖冊互動式電子書預覽" src="about:blank"></iframe>
+      </div>
+    </section>
+
+    <!-- COLOPHON / SOURCES -->
+    <footer class="colophon">
+      <div class="label-mono">SOURCES & CURATORIAL NOTE</div>
+      <p style="margin: 0;">資料基礎彙整自臺灣古海膽化石圖鑑內文初稿、WSJE 館藏標本紀錄脈絡、古海膽解剖與演化專題筆記，並參照 Smith (1984)、Mihaljević et al. (2011) 與 Lee et al. (2023) 之系統演化研究架構。</p>
+      <p style="margin: 0;">古海膽圖冊 · 靜態科學圖鑑與數位出版介面</p>
+    </footer>
+  </main>
+
+  <script>
+    const ANATOMY_PLATES = {
+      regular: {
+        code: `PLATE II-A`,
+        caption: `圖版 II-A｜正形海膽體殼及口器解剖示意（點選圖面標記檢視構造）`,
+        items: [
+          {
+            id: `calcite`,
+            badge: `STRUCTURE · 01`,
+            title: `高鎂方解石內骨骼`,
+            en: `High-Mg Calcite Test`,
+            desc: `海膽活體時硬殼外側包覆表皮膜，屬於真正的內骨骼。結晶時鎂原子進入碳酸鈣晶格，提高抗壓強度，使骨板縫合與殼疣得以於地層中長期保存。`,
+            evidence: `化石證據層級：硬殼骨板與晶體結構可直接於化石觀察`,
+            cx: 132, cy: 118
+          },
+          {
+            id: `lantern`,
+            badge: `STRUCTURE · 02`,
+            title: `亞里斯多德提燈`,
+            en: `Aristotle's Lantern`,
+            desc: `正形海膽口圍內側的五齒咀嚼器，由五組方解石齒骨與肌肉韌帶協同牽引，可強力刮食礁石表面的海藻與附著有機物。`,
+            evidence: `化石證據層級：多數化石僅留口圍開口，內部齒器多以現生解剖示意輔助說明`,
+            cx: 230, cy: 256
+          },
+          {
+            id: `apical`,
+            badge: `STRUCTURE · 03`,
+            title: `頂系與篩板`,
+            en: `Apical System & Madreporite`,
+            desc: `位於反口面中央頂端，包含生殖板、生殖孔與具微水孔的篩板。篩板為水管系統的入口之一，調節體內液體循環以驅動管足活動。`,
+            evidence: `化石證據層級：頂系骨板、生殖孔數目與篩板微孔可於保存良好標本中辨識`,
+            cx: 230, cy: 84
+          },
+          {
+            id: `tubercle`,
+            badge: `STRUCTURE · 04`,
+            title: `殼疣與球窩關節`,
+            en: `Tubercles & Ball-and-Socket`,
+            desc: `體殼表面的圓突結節即為棘刺基部之球窩關節，使活體棘刺得以多方向擺動防衛與輔助移動；死亡後棘刺脫落，化石上則留下清晰的一級與次級殼疣。`,
+            evidence: `化石證據層級：殼疣排列與大小分級為種別鑑定重要依據`,
+            cx: 320, cy: 158
+          }
+        ]
+      },
+      irregular: {
+        code: `PLATE II-B`,
+        caption: `圖版 II-B｜歪形海膽呼吸瓣帶、月孔與帶線適應構造示意`,
+        items: [
+          {
+            id: `petaloids`,
+            badge: `STRUCTURE · 01`,
+            title: `呼吸瓣帶與步帶孔列`,
+            en: `Petaloids & Pore Pairs`,
+            desc: `反口面呈五瓣花紋排列的步帶區，每一瓣兩側為成對步帶孔列，專責伸出特化管足參與氣體交換。典型五瓣構造為五組，非六瓣。`,
+            evidence: `化石證據層級：瓣帶輪廓與成對步帶孔可直接於沙錢與心形海膽化石量測`,
+            cx: 170, cy: 118
+          },
+          {
+            id: `sunken`,
+            badge: `STRUCTURE · 02`,
+            title: `深陷瓣帶與前凹槽`,
+            en: `Sunken Petals & Anterior Groove`,
+            desc: `裂星海膽等心形類群的反口面瓣帶深陷於體殼溝槽中，可能有助於在潛沙移動時保護脆弱管足免於砂粒直接刮擦；前端奇數步帶常位於深前凹槽內。`,
+            evidence: `化石證據層級：溝槽深度可觀察，生態功能須配合沉積環境綜合推論`,
+            cx: 230, cy: 64
+          },
+          {
+            id: `lunules`,
+            badge: `STRUCTURE · 03`,
+            title: `穿透型月孔`,
+            en: `Lunules`,
+            desc: `星盾海膽等部分沙錢體殼上貫穿背腹兩面的長形或橢圓孔洞，研究假說指出其與穩定水流、降低抬升力及潛沙攝食相關，實際作用因類群而異。`,
+            evidence: `化石證據層級：完整標本可直接確認月孔數量與位置，殘件則需謹慎保留判讀`,
+            cx: 312, cy: 192
+          },
+          {
+            id: `fascioles`,
+            badge: `STRUCTURE · 04`,
+            title: `帶線`,
+            en: `Fascioles`,
+            desc: `心形海膽體殼表面由極細密微疣構成的帶狀區域，活體時著生纖毛棘，協助在泥沙洞穴內推動水流並排除碎屑。`,
+            evidence: `化石證據層級：保存精良的心形海膽化石可辨識環瓣帶線與側肛帶線軌跡`,
+            cx: 230, cy: 236
+          }
+        ]
+      },
+      crystal: {
+        code: `PLATE II-C`,
+        caption: `圖版 II-C｜高鎂方解石晶格強化與立體海綿狀骨板構造示意`,
+        items: [
+          {
+            id: `stereom`,
+            badge: `MICROSTRUCTURE · 01`,
+            title: `立體網孔骨針架構`,
+            en: `Stereom Meshwork`,
+            desc: `海膽每一片鈣質骨板並非實心石塊，而是由單晶方解石構成的三維多孔網格（Stereom），兼顧輕量化與抗折斷韌性。`,
+            evidence: `化石證據層級：微觀網孔可於化石斷面或成岩礦物充填後觀察`,
+            cx: 152, cy: 145
+          },
+          {
+            id: `mg-lattice`,
+            badge: `MICROSTRUCTURE · 02`,
+            title: `鎂離子置換晶格`,
+            en: `Mg-Substituted Calcite`,
+            desc: `生物礦化過程中，鎂原子取代部分鈣位點進入方解石晶格，使高鎂方解石骨板獲得遠高於一般純方解石的硬度與抗壓強度。`,
+            evidence: `化石證據層級：說明海膽體殼比軟組織更易歷經數百萬年壓實仍保持立體外型`,
+            cx: 296, cy: 132
+          },
+          {
+            id: `suture`,
+            badge: `MICROSTRUCTURE · 03`,
+            title: `骨板縫合線與生長期`,
+            en: `Plate Sutures`,
+            desc: `五組步帶板與五組間步帶板彼此精密嵌合，隨個體成長於板片邊緣持續增生方解石，形成化石表面清晰可辨的幾何接縫。`,
+            evidence: `化石證據層級：板片排列與接縫幾何為正形、歪形海膽分類關鍵指標`,
+            cx: 230, cy: 230
+          }
+        ]
+      }
+    };
+
+    const SPECIMENS = [
+      {
+        id: `WSJE083`,
+        groupKey: `regular`,
+        groupLabel: `正形海膽 · 球海膽科`,
+        name: `光棘北紫海膽`,
+        latin: `Mesocentrotus nudus`,
+        locality: `高雄大崗山`,
+        size: `70 mm`,
+        env: `溫暖岩礁與珊瑚礁淺海環境`,
+        desc: `殼體呈規則半球形，口面平坦；步帶板具 6–7 對呈弧狀排列之步帶孔對，間步帶板具清晰一級與次級殼疣，口圍呈圓形至十角形。`,
+        note: `高鎂方解石結構完整保存微細殼疣，採集脈絡對應大崗山石灰岩淺礁環境。`,
+        pinId: `pin-kaohsiung`,
+        svgType: `regular-large`
+      },
+      {
+        id: `WSJE119`,
+        groupKey: `regular`,
+        groupLabel: `正形海膽 · 刻肋海膽科`,
+        name: `刻肋海膽科標本`,
+        latin: `Temnopleuridae`,
+        locality: `嘉義中埔（六重溪層）`,
+        size: `33 mm`,
+        env: `平緩沉積之淺海砂泥底質`,
+        desc: `具正形半球狀體殼，口面平坦，步帶區呈現顯著雙孔對排列，殼表保存細密殼疣與骨板縫隙細節。`,
+        note: `個體層位細部歸屬與完整種名仍須依原始採集卡核對確認。`,
+        pinId: `pin-chiayi`,
+        svgType: `regular-small`
+      },
+      {
+        id: `WSJE073`,
+        groupKey: `sanddollar`,
+        groupLabel: `沙錢海膽 · 星盾海膽科`,
+        name: `星盾海膽屬（073／104）`,
+        latin: `Astriclypeus sp.`,
+        locality: `臺北三峽（073）、濱海公路（104）`,
+        size: `46–118 mm`,
+        env: `北臺灣中新世南港層淺海沙灘`,
+        desc: `扁平低矮之沙錢體殼，反口面呈典型五瓣狀呼吸瓣帶，並具穿透型月孔構造，適合在適中水流之淺沙環境活動。`,
+        note: `WSJE073 與 WSJE104 為兩件不同標本，殘件不可直接視為同一個體之完整還原。`,
+        pinId: `pin-north-sanxia`,
+        svgType: `sanddollar-lunule`
+      },
+      {
+        id: `WSJE055`,
+        groupKey: `sanddollar`,
+        groupLabel: `沙錢海膽 · 盾海膽科`,
+        name: `闊體盾海膽`,
+        latin: `Clypeaster latissimus`,
+        locality: `臺南玉井斗六子`,
+        size: `117 mm`,
+        env: `水流穩定、沙質細軟之平靜海底`,
+        desc: `體型大型厚實，輪廓呈亞八角形且兩側對稱，立體保存程度極高，五瓣步帶花紋與微細步帶孔列皆清晰可辨。`,
+        note: `內部鈣質抗壓支柱構造須搭配獨立剖面示意，不可僅由外觀直接推繪內部。`,
+        pinId: `pin-tainan`,
+        svgType: `clypeaster-wide`
+      },
+      {
+        id: `WSJE121`,
+        groupKey: `sanddollar`,
+        groupLabel: `沙錢海膽 · 微型扣海膽`,
+        name: `馬氏扣海膽（121／137）`,
+        latin: `Fibulariidae (Ma's Button Urchin)`,
+        locality: `新北鶯歌橋下（121）、臺南二重溪（137）`,
+        size: `5–10 mm`,
+        env: `臺灣古海洋微型底棲沙泥環境`,
+        desc: `微型扁平鈕扣狀體殼，雖僅數毫米大小，仍完整具備頂系 4 個生殖孔與口面密佈殼疣，需配合比例尺與顯微觀察比對形態。`,
+        note: `臺灣化石研究支持馬氏扣海膽分類歸屬；個體地層確切段位仍以採集卡為準。`,
+        pinId: `pin-north-yingge`,
+        svgType: `tiny-button`
+      },
+      {
+        id: `WSJE078`,
+        groupKey: `heart`,
+        groupLabel: `心形海膽 · 裂星海膽科`,
+        name: `裂星海膽標本`,
+        latin: `Schizaster sp.`,
+        locality: `基隆八斗子`,
+        size: `33 mm`,
+        env: `泥沙較厚之平靜淺海穴居底質`,
+        desc: `兩側對稱卵圓形，後端微收縮，前端具深前凹槽。頂系偏後具四個生殖孔，反口面具五深陷瓣帶，並發育環瓣帶線與側肛帶線，口圍呈橫向腎形。`,
+        note: `依據圖鑑殼體描述建檔，提供北臺灣泥沙底質古海洋之直接形態線索。`,
+        pinId: `pin-north-keelung`,
+        svgType: `heart-sunken`
+      },
+      {
+        id: `WSJE048`,
+        groupKey: `heart`,
+        groupLabel: `心形海膽 · 裂星海膽科`,
+        name: `凹裂星海膽`,
+        latin: `Schizaster lacunosus`,
+        locality: `嘉義牛埔`,
+        size: `標準中型心形體殼`,
+        env: `細泥沉積底質`,
+        desc: `反口面具顯著深陷之呼吸瓣帶（Sunken Petals），溝槽結構可能有助於潛沙移動時保護管足，避免泥沙顆粒直接刮傷。`,
+        note: `WSJE048 詳細採集層位仍待原始紀錄卡進一步補齊核實。`,
+        pinId: `pin-chiayi`,
+        svgType: `heart-sunken`
+      },
+      {
+        id: `WSJE061`,
+        groupKey: `heart`,
+        groupLabel: `心形海膽 · 心形海膽目`,
+        name: `心形布萊恩海膽`,
+        latin: `Breynia cordata`,
+        locality: `苗栗龍港（卓蘭層／頭嵙山層脈絡）`,
+        size: `89 mm`,
+        env: `造山運動期間混濁多泥沙之淺海`,
+        desc: `體型碩大厚重，具強壯前凹槽與發達帶線，硬殼厚實度明顯高於微型類群，反映在混濁高能沉積物中的潛沙與耐壓適應。`,
+        note: `為中臺灣蓬萊造山脈絡下最具代表性的大型心形海膽實物標本之一。`,
+        pinId: `pin-miaoli`,
+        svgType: `heart-heavy`
+      },
+      {
+        id: `WSJE090`,
+        groupKey: `heart`,
+        groupLabel: `心形海膽 · 輔助對照標本`,
+        name: `海壺海膽與史丟得海膽（090／063）`,
+        latin: `Irregularia Reference Specimens`,
+        locality: `南投鹿谷（090）、嘉義石弄（063）`,
+        size: `中至大型膨大卵形／壺形`,
+        env: `中南部造山帶砂泥至細泥底質`,
+        desc: `包含膨大卵形之史丟得海膽（WSJE063）與南投鹿谷採集之海壺海膽（WSJE090），補充中南部不同底質下歪形海膽的殼體多樣性。`,
+        note: `部分樣本僅呈現局部保存面，判讀時應區分實際觀察特徵與整體形態復原。`,
+        pinId: `pin-nantou`,
+        svgType: `heart-ovate`
+      }
+    ];
+
+    let activePlateKey = `regular`;
+    let activePartIndex = 0;
+    let activeFilter = `all`;
+    let activeSpecimenId = `WSJE083`;
+
+    function buildSpecimenSvg(type, isLarge) {
+      const strokeW = isLarge ? 1.8 : 1.5;
+      if (type === `regular-large` || type === `regular-small`) {
+        const r = type === `regular-large` ? 38 : 31;
+        return `<svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="90" cy="52" r="${r}" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="${strokeW}"/>
+          <circle cx="90" cy="52" r="${r - 6}" fill="none" stroke="var(--outline-variant)" stroke-width="0.9"/>
+          <g stroke="var(--secondary)" stroke-width="1.2">
+            <line x1="90" y1="${52 - r + 4}" x2="90" y2="44"/>
+            <line x1="90" y1="60" x2="90" y2="${52 + r - 4}"/>
+            <line x1="${90 - r + 5}" y1="44" x2="82" y2="49"/>
+            <line x1="98" y1="49" x2="${90 + r - 5}" y2="44"/>
+            <line x1="${90 - r + 12}" y1="${52 + r - 10}" x2="84" y2="57"/>
+            <line x1="96" y1="57" x2="${90 + r - 12}" y2="${52 + r - 10}"/>
+          </g>
+          <circle cx="90" cy="52" r="7" fill="var(--surface-plate)" stroke="var(--outline)" stroke-width="1.2"/>
+          <circle cx="90" cy="52" r="2.5" fill="var(--tertiary)"/>
+          <line x1="128" y1="98" x2="164" y2="98" stroke="var(--outline)" stroke-width="1.4"/>
+          <text x="146" y="94" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="8">10 mm</text>
+        </svg>`;
+      }
+      if (type === `sanddollar-lunule`) {
+        return `<svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="90" cy="52" rx="46" ry="40" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="${strokeW}"/>
+          <g fill="none" stroke="var(--secondary)" stroke-width="1.2">
+            <ellipse cx="90" cy="34" rx="5" ry="13"/>
+            <ellipse cx="107" cy="46" rx="5" ry="13" transform="rotate(68 107 46)"/>
+            <ellipse cx="73" cy="46" rx="5" ry="13" transform="rotate(-68 73 46)"/>
+            <ellipse cx="101" cy="66" rx="5" ry="13" transform="rotate(140 101 66)"/>
+            <ellipse cx="79" cy="66" rx="5" ry="13" transform="rotate(-140 79 66)"/>
+          </g>
+          <!-- Lunules -->
+          <g fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.3">
+            <ellipse cx="118" cy="40" rx="2.5" ry="7" transform="rotate(55 118 40)"/>
+            <ellipse cx="62" cy="40" rx="2.5" ry="7" transform="rotate(-55 62 40)"/>
+            <ellipse cx="109" cy="74" rx="2.5" ry="7" transform="rotate(142 109 74)"/>
+            <ellipse cx="71" cy="74" rx="2.5" ry="7" transform="rotate(-142 71 74)"/>
+          </g>
+          <circle cx="90" cy="52" r="3" fill="var(--outline)"/>
+          <line x1="128" y1="98" x2="164" y2="98" stroke="var(--outline)" stroke-width="1.4"/>
+          <text x="146" y="94" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="8">10 mm</text>
+        </svg>`;
+      }
+      if (type === `clypeaster-wide`) {
+        return `<svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 90,11 L 128,24 L 142,54 L 126,84 L 90,94 L 54,84 L 38,54 L 52,24 Z"
+                fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="${strokeW}"/>
+          <g fill="none" stroke="var(--secondary)" stroke-width="1.3">
+            <ellipse cx="90" cy="33" rx="6" ry="15"/>
+            <ellipse cx="109" cy="46" rx="6" ry="14" transform="rotate(66 109 46)"/>
+            <ellipse cx="71" cy="46" rx="6" ry="14" transform="rotate(-66 71 46)"/>
+            <ellipse cx="103" cy="68" rx="6" ry="14" transform="rotate(138 103 68)"/>
+            <ellipse cx="77" cy="68" rx="6" ry="14" transform="rotate(-138 77 68)"/>
+          </g>
+          <circle cx="90" cy="52" r="3.2" fill="var(--tertiary)"/>
+          <line x1="128" y1="98" x2="164" y2="98" stroke="var(--outline)" stroke-width="1.4"/>
+          <text x="146" y="94" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="8">20 mm</text>
+        </svg>`;
+      }
+      if (type === `tiny-button`) {
+        return `<svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="90" cy="52" r="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="${strokeW}"/>
+          <circle cx="90" cy="52" r="13" fill="none" stroke="var(--outline-variant)" stroke-width="0.9"/>
+          <g fill="var(--tertiary)">
+            <circle cx="87" cy="49" r="1.4"/><circle cx="93" cy="49" r="1.4"/>
+            <circle cx="87" cy="55" r="1.4"/><circle cx="93" cy="55" r="1.4"/>
+          </g>
+          <line x1="118" y1="88" x2="154" y2="88" stroke="var(--outline)" stroke-width="1.4"/>
+          <text x="136" y="84" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="8">5 mm</text>
+        </svg>`;
+      }
+      if (type === `heart-heavy`) {
+        return `<svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 90,14 C 110,13 134,26 135,52 C 136,76 116,92 90,94 C 64,92 44,76 45,52 C 46,26 70,13 90,14 Z"
+                fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.1"/>
+          <path d="M 85,15 L 87,46 L 93,46 L 95,15" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.2"/>
+          <g fill="none" stroke="var(--tertiary)" stroke-width="1.3">
+            <ellipse cx="108" cy="40" rx="5" ry="16" transform="rotate(48 108 40)"/>
+            <ellipse cx="72" cy="40" rx="5" ry="16" transform="rotate(-48 72 40)"/>
+            <ellipse cx="104" cy="68" rx="4.5" ry="13" transform="rotate(144 104 68)"/>
+            <ellipse cx="76" cy="68" rx="4.5" ry="13" transform="rotate(-144 76 68)"/>
+          </g>
+          <line x1="128" y1="98" x2="164" y2="98" stroke="var(--outline)" stroke-width="1.4"/>
+          <text x="146" y="94" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="8">15 mm</text>
+        </svg>`;
+      }
+      if (type === `heart-ovate`) {
+        return `<svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="90" cy="52" rx="34" ry="41" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="${strokeW}"/>
+          <g fill="none" stroke="var(--secondary)" stroke-width="1.2">
+            <ellipse cx="90" cy="31" rx="4" ry="14"/>
+            <ellipse cx="105" cy="44" rx="4.5" ry="14" transform="rotate(52 105 44)"/>
+            <ellipse cx="75" cy="44" rx="4.5" ry="14" transform="rotate(-52 75 44)"/>
+            <ellipse cx="101" cy="67" rx="4" ry="12" transform="rotate(145 101 67)"/>
+            <ellipse cx="79" cy="67" rx="4" ry="12" transform="rotate(-145 79 67)"/>
+          </g>
+          <circle cx="90" cy="52" r="2.8" fill="var(--tertiary)"/>
+          <line x1="128" y1="98" x2="164" y2="98" stroke="var(--outline)" stroke-width="1.4"/>
+          <text x="146" y="94" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="8">10 mm</text>
+        </svg>`;
+      }
+      // Default: heart-sunken
+      return `<svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M 90,15 C 106,15 128,28 128,52 C 128,74 108,89 90,91 C 72,89 52,74 52,52 C 52,28 74,15 90,15 Z"
+              fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="${strokeW}"/>
+        <path d="M 86,16 L 87,48 L 93,48 L 94,16" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.2"/>
+        <g fill="var(--surface-plate)" stroke="var(--tertiary)" stroke-width="1.2">
+          <ellipse cx="106" cy="41" rx="4.5" ry="14" transform="rotate(42 106 41)"/>
+          <ellipse cx="74" cy="41" rx="4.5" ry="14" transform="rotate(-42 74 41)"/>
+          <ellipse cx="101" cy="68" rx="4" ry="11" transform="rotate(142 101 68)"/>
+          <ellipse cx="79" cy="68" rx="4" ry="11" transform="rotate(-142 79 68)"/>
+        </g>
+        <circle cx="90" cy="54" r="2.6" fill="var(--outline)"/>
+        <line x1="128" y1="98" x2="164" y2="98" stroke="var(--outline)" stroke-width="1.4"/>
+        <text x="146" y="94" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="8">10 mm</text>
+      </svg>`;
+    }
+
+    function renderAnatomyPlate() {
+      const plate = ANATOMY_PLATES[activePlateKey];
+      const stage = document.getElementById(`anatomy-svg-stage`);
+      const list = document.getElementById(`anatomy-selector-list`);
+      const captionEl = document.getElementById(`anatomy-plate-caption`);
+      const codeEl = document.getElementById(`anatomy-plate-code`);
+      if (!plate || !stage || !list || !captionEl || !codeEl) return;
+
+      captionEl.textContent = plate.caption;
+      codeEl.textContent = plate.code;
+
+      let illustrationMarkup = ``;
+      if (activePlateKey === `regular`) {
+        illustrationMarkup = `
+          <!-- Cross-section / top-bottom combined scientific engraving -->
+          <path d="M 110,190 C 110,104 162,74 230,74 C 298,74 350,104 350,190 C 350,236 312,268 230,268 C 148,268 110,236 110,190 Z"
+                fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+          <path d="M 128,190 C 128,120 172,92 230,92 C 288,92 332,120 332,190"
+                fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- Plate suture arcs -->
+          <g stroke="var(--secondary)" stroke-width="1.1" fill="none">
+            <path d="M 230,84 L 230,248"/>
+            <path d="M 218,86 C 180,126 168,186 188,258"/>
+            <path d="M 242,86 C 280,126 292,186 272,258"/>
+          </g>
+          <!-- Aristotle's lantern 5-tooth jaw inside oral cavity -->
+          <g transform="translate(230, 244)">
+            <polygon points="-24,-18 24,-18 14,16 -14,16" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.3"/>
+            <line x1="-10" y1="-16" x2="-4" y2="20" stroke="var(--tertiary)" stroke-width="1.4"/>
+            <line x1="0" y1="-18" x2="0" y2="22" stroke="var(--tertiary)" stroke-width="1.4"/>
+            <line x1="10" y1="-16" x2="4" y2="20" stroke="var(--tertiary)" stroke-width="1.4"/>
+          </g>
+          <!-- Apical Madreporite -->
+          <circle cx="230" cy="84" r="14" fill="var(--surface-plate)" stroke="var(--outline)" stroke-width="1.3"/>
+          <circle cx="230" cy="84" r="5" fill="var(--secondary)"/>
+          <!-- Tubercles & Spines hint -->
+          <g stroke="var(--on-surface-variant)" stroke-width="1">
+            <circle cx="320" cy="158" r="5" fill="var(--surface-plate)"/>
+            <line x1="324" y1="156" x2="386" y2="132"/>
+            <circle cx="332" cy="184" r="4" fill="var(--surface-plate)"/>
+            <line x1="336" y1="184" x2="388" y2="180"/>
+          </g>
+          <text x="24" y="324" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">比例示意 · 正形海膽切面及殼表構造（活體內部構造屬科學示意）</text>
+        `;
+      } else if (activePlateKey === `irregular`) {
+        illustrationMarkup = `
+          <!-- Dorsal Irregular Sand Dollar / Heart Composite Plate -->
+          <path d="M 230,52 C 288,52 346,96 348,162 C 350,226 298,274 230,276 C 162,274 110,226 112,162 C 114,96 172,52 230,52 Z"
+                fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+          <!-- Anterior Groove -->
+          <path d="M 218,53 L 222,126 L 238,126 L 242,53" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.3"/>
+          <!-- Petaloids -->
+          <g fill="var(--surface-plate)" stroke="var(--secondary)" stroke-width="1.3">
+            <ellipse cx="170" cy="118" rx="14" ry="38" transform="rotate(-48 170 118)"/>
+            <ellipse cx="290" cy="118" rx="14" ry="38" transform="rotate(48 290 118)"/>
+            <ellipse cx="182" cy="202" rx="13" ry="34" transform="rotate(-138 182 202)"/>
+            <ellipse cx="278" cy="202" rx="13" ry="34" transform="rotate(138 278 202)"/>
+          </g>
+          <!-- Lunules (reference illustration) -->
+          <g fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.4" stroke-dasharray="3 2">
+            <ellipse cx="312" cy="192" rx="6" ry="18" transform="rotate(136 312 192)"/>
+            <ellipse cx="148" cy="192" rx="6" ry="18" transform="rotate(-136 148 192)"/>
+          </g>
+          <!-- Fasciole track -->
+          <path d="M 156,162 C 156,222 194,244 230,244 C 266,244 304,222 304,162"
+                fill="none" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="2 3"/>
+          <circle cx="230" cy="144" r="5" fill="var(--outline)"/>
+          <text x="24" y="324" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">比例示意 · 歪形海膽反口面瓣帶與潛沙適應特徵整合圖版</text>
+        `;
+      } else {
+        illustrationMarkup = `
+          <!-- Stereom Mesh & Mg-Calcite Crystal Lattice -->
+          <rect x="64" y="64" width="168" height="196" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <g fill="var(--surface-plate)" stroke="var(--secondary)" stroke-width="1.2">
+            <circle cx="104" cy="106" r="14"/><circle cx="148" cy="106" r="14"/><circle cx="192" cy="106" r="14"/>
+            <circle cx="126" cy="146" r="14"/><circle cx="170" cy="146" r="14"/>
+            <circle cx="104" cy="186" r="14"/><circle cx="148" cy="186" r="14"/><circle cx="192" cy="186" r="14"/>
+            <circle cx="126" cy="224" r="14"/><circle cx="170" cy="224" r="14"/>
+          </g>
+          <!-- Crystal Lattice on right -->
+          <g transform="translate(296, 152)">
+            <polygon points="0,-64 56,-32 56,32 0,64 -56,32 -56,-32" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="0" y1="-64" x2="0" y2="64" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="-56" y1="-32" x2="56" y2="32" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="56" y1="-32" x2="-56" y2="32" stroke="var(--outline-variant)" stroke-width="1"/>
+            <circle cx="0" cy="-20" r="8" fill="var(--tertiary)"/>
+            <circle cx="-26" cy="16" r="6" fill="var(--secondary)"/>
+            <circle cx="26" cy="16" r="6" fill="var(--secondary)"/>
+            <circle cx="0" cy="36" r="6" fill="var(--secondary)"/>
+          </g>
+          <!-- Plate suture below -->
+          <path d="M 164,230 L 210,230 L 230,214 L 250,230 L 296,230" fill="none" stroke="var(--outline)" stroke-width="1.6"/>
+          <text x="24" y="324" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">科學示意 · 骨板立體網孔與高鎂方解石晶格（橘紅節點示鎂離子置換）</text>
+        `;
+      }
+
+      const nodesMarkup = plate.items.map((item, idx) => {
+        const isActive = idx === activePartIndex;
+        return `<g class="hotspot-node ${isActive ? `is-active` : ``}" onclick="selectAnatomyPart(${idx})" onkeydown="handleKeyAction(event, function(){ selectAnatomyPart(${idx}); })" tabindex="0" role="button" aria-label="${item.title}">
+          <circle class="ring" cx="${item.cx}" cy="${item.cy}" r="14" fill="var(--surface-plate)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <circle class="dot" cx="${item.cx}" cy="${item.cy}" r="4.5" fill="var(--secondary)"/>
+          <text x="${item.cx + 18}" y="${item.cy + 4}" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">${item.title}</text>
+        </g>`;
+      }).join(``);
+
+      stage.innerHTML = `<svg class="plate-svg" viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${plate.caption}">
+        <rect x="0" y="0" width="460" height="340" fill="var(--surface-plate)"/>
+        <rect x="10" y="10" width="440" height="320" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+        ${illustrationMarkup}
+        ${nodesMarkup}
+      </svg>`;
+
+      list.innerHTML = plate.items.map((item, idx) => {
+        const isSelected = idx === activePartIndex;
+        return `<button type="button" class="anatomy-btn" aria-selected="${isSelected}" onclick="selectAnatomyPart(${idx})">
+          <span><strong>${item.title}</strong></span>
+          <span class="term-en">${item.en}</span>
+        </button>`;
+      }).join(``);
+
+      const currentItem = plate.items[activePartIndex] || plate.items[0];
+      const badgeEl = document.getElementById(`anatomy-detail-badge`);
+      const titleEl = document.getElementById(`anatomy-detail-title`);
+      const descEl = document.getElementById(`anatomy-detail-desc`);
+      const evEl = document.getElementById(`anatomy-detail-evidence`);
+      if (badgeEl) badgeEl.textContent = `${currentItem.badge} · ${currentItem.en}`;
+      if (titleEl) titleEl.textContent = currentItem.title;
+      if (descEl) descEl.textContent = currentItem.desc;
+      if (evEl) evEl.textContent = currentItem.evidence;
+    }
+
+    function switchAnatomyPlate(plateKey) {
+      if (!ANATOMY_PLATES[plateKey]) return;
+      activePlateKey = plateKey;
+      activePartIndex = 0;
+
+      const btnMap = {
+        regular: `plate-btn-regular`,
+        irregular: `plate-btn-irregular`,
+        crystal: `plate-btn-crystal`
+      };
+      Object.keys(btnMap).forEach((key) => {
+        const btn = document.getElementById(btnMap[key]);
+        if (btn) btn.setAttribute(`aria-pressed`, key === plateKey ? `true` : `false`);
+      });
+
+      renderAnatomyPlate();
+    }
+
+    function selectAnatomyPart(index) {
+      const plate = ANATOMY_PLATES[activePlateKey];
+      if (!plate || index < 0 || index >= plate.items.length) return;
+      activePartIndex = index;
+      renderAnatomyPlate();
+    }
+
+    function renderSpecimens() {
+      const grid = document.getElementById(`specimen-grid`);
+      if (!grid) return;
+
+      const filtered = activeFilter === `all`
+        ? SPECIMENS
+        : SPECIMENS.filter((s) => s.groupKey === activeFilter);
+
+      grid.innerHTML = filtered.map((spec) => {
+        const isSelected = spec.id === activeSpecimenId;
+        return `<button type="button" class="specimen-card" aria-selected="${isSelected}" onclick="selectSpecimen('${spec.id}')">
+          <div class="specimen-thumb">${buildSpecimenSvg(spec.svgType, false)}</div>
+          <div class="label-mono">${spec.id}</div>
+          <h3 class="specimen-title">${spec.name}</h3>
+          <p class="specimen-latin">${spec.latin}</p>
+          <div class="specimen-meta">
+            <span>${spec.locality.split(`（`)[0]}</span>
+            <span>${spec.size}</span>
+          </div>
+        </button>`;
+      }).join(``);
+
+      updateSpecimenInspector();
+    }
+
+    function updateSpecimenInspector() {
+      const spec = SPECIMENS.find((s) => s.id === activeSpecimenId) || SPECIMENS[0];
+      if (!spec) return;
+
+      const idEl = document.getElementById(`insp-id`);
+      const groupEl = document.getElementById(`insp-group`);
+      const nameEl = document.getElementById(`insp-name`);
+      const latinEl = document.getElementById(`insp-latin`);
+      const svgBox = document.getElementById(`insp-svg-box`);
+      const locEl = document.getElementById(`insp-locality`);
+      const sizeEl = document.getElementById(`insp-size`);
+      const envEl = document.getElementById(`insp-env`);
+      const descEl = document.getElementById(`insp-desc`);
+      const noteEl = document.getElementById(`insp-note`);
+
+      if (idEl) idEl.textContent = spec.id;
+      if (groupEl) groupEl.textContent = spec.groupLabel;
+      if (nameEl) nameEl.textContent = spec.name;
+      if (latinEl) latinEl.textContent = spec.latin;
+      if (svgBox) svgBox.innerHTML = buildSpecimenSvg(spec.svgType, true);
+      if (locEl) locEl.textContent = spec.locality;
+      if (sizeEl) sizeEl.textContent = spec.size;
+      if (envEl) envEl.textContent = spec.env;
+      if (descEl) descEl.textContent = spec.desc;
+      if (noteEl) noteEl.textContent = `圖鑑註記：${spec.note}`;
+
+      document.querySelectorAll(`.locality-pin`).forEach((pin) => {
+        pin.classList.toggle(`is-active`, pin.id === spec.pinId);
+      });
+    }
+
+    function filterSpecimens(groupKey) {
+      activeFilter = groupKey;
+      document.querySelectorAll(`[data-filter]`).forEach((btn) => {
+        btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-filter`) === groupKey ? `true` : `false`);
+      });
+      const visibleList = activeFilter === `all`
+        ? SPECIMENS
+        : SPECIMENS.filter((s) => s.groupKey === activeFilter);
+      if (visibleList.length && !visibleList.some((s) => s.id === activeSpecimenId)) {
+        activeSpecimenId = visibleList[0].id;
+      }
+      renderSpecimens();
+    }
+
+    function selectSpecimen(specId) {
+      const target = SPECIMENS.find((s) => s.id === specId);
+      if (!target) return;
+      activeSpecimenId = specId;
+
+      if (activeFilter !== `all` && target.groupKey !== activeFilter) {
+        activeFilter = `all`;
+        document.querySelectorAll(`[data-filter]`).forEach((btn) => {
+          btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-filter`) === `all` ? `true` : `false`);
+        });
+      }
+      renderSpecimens();
+    }
+
+    function copyPlaylistUrl() {
+      const readout = document.getElementById(`yt-url-readout`);
+      const statusEl = document.getElementById(`yt-copy-status`);
+      if (!readout || !statusEl) return;
+      const urlText = readout.textContent.trim();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(urlText).then(() => {
+          statusEl.textContent = `已複製播放清單網址至剪貼簿。`;
+        }).catch(() => {
+          statusEl.textContent = `請直接選取上方網址文字進行複製。`;
+        });
+      } else {
+        statusEl.textContent = `請直接選取上方網址文字進行複製。`;
+      }
+    }
+
+    function reloadPlaylistEmbed() {
+      const frame = document.getElementById(`yt-playlist-frame`);
+      const statusEl = document.getElementById(`yt-copy-status`);
+      if (!frame) return;
+      const currentSrc = frame.getAttribute(`src`);
+      frame.setAttribute(`src`, currentSrc);
+      if (statusEl) statusEl.textContent = `已重新載入 YouTube 播放清單播放器。`;
+    }
+
+    function applyEbookPath() {
+      const input = document.getElementById(`ebook-path-input`);
+      const openLink = document.getElementById(`ebook-open-link`);
+      const previewLabel = document.getElementById(`ebook-preview-label`);
+      const previewFrame = document.getElementById(`ebook-preview-frame`);
+      const previewShell = document.getElementById(`ebook-preview-shell`);
+      const statusMsg = document.getElementById(`ebook-status-msg`);
+      if (!input || !openLink || !statusMsg) return;
+
+      const raw = input.value.trim();
+      if (!raw) {
+        statusMsg.textContent = `請輸入相對路徑，例如 ./ebook/index.html。`;
+        return;
+      }
+      if (/^https?:/i.test(raw)) {
+        statusMsg.textContent = `建議填寫同網域相對路徑（如 ./ebook/index.html），以利 GitHub Pages 靜態串接。`;
+        return;
+      }
+
+      openLink.setAttribute(`href`, raw);
+      if (previewLabel) previewLabel.textContent = raw;
+      if (previewShell && !previewShell.classList.contains(`is-hidden`) && previewFrame) {
+        previewFrame.setAttribute(`src`, raw);
+      }
+      statusMsg.textContent = `已更新電子書目標路徑為：${raw}`;
+    }
+
+    function handleKeyAction(event, callback) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        callback();
+      }
+    }
+
+    function toggleEbookPreview() {
+      const shell = document.getElementById(`ebook-preview-shell`);
+      const frame = document.getElementById(`ebook-preview-frame`);
+      const input = document.getElementById(`ebook-path-input`);
+      const toggleLabel = document.getElementById(`ebook-toggle-label`);
+      const previewLabel = document.getElementById(`ebook-preview-label`);
+      if (!shell || !frame || !input || !toggleLabel) return;
+
+      const targetPath = input.value.trim() || `./ebook/index.html`;
+      const willShow = shell.classList.contains(`is-hidden`);
+
+      if (willShow) {
+        shell.classList.remove(`is-hidden`);
+        if (previewLabel) previewLabel.textContent = targetPath;
+        frame.setAttribute(`src`, targetPath);
+        toggleLabel.textContent = `收合站內預覽`;
+      } else {
+        shell.classList.add(`is-hidden`);
+        frame.setAttribute(`src`, `about:blank`);
+        toggleLabel.textContent = `展開站內預覽`;
+      }
+    }
+
+    function initScrollReveals() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach((sec) => sec.classList.add(`is-visible`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      renderAnatomyPlate();
+      renderSpecimens();
+      initScrollReveals();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
