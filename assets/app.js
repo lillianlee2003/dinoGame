@@ -733,6 +733,35 @@
       pEl.className = "mag-para-body" + (item.indent ? " indent-2em" : "");
       const rendered = highlightQueryHtml(item.displayText);
       pEl.innerHTML = pno === 99 ? rendered.replace(/\n/g, "<br />") : rendered;
+
+      // Recommendation page (p.5): link only the first visible "黃大一".
+      // Stop propagation so the paragraph's narration click handler is not triggered.
+      if (pno === 5 && !state.ui?.recommendationHuangDayiLinked) {
+        const walker = document.createTreeWalker(pEl, NodeFilter.SHOW_TEXT);
+        let textNode;
+        while ((textNode = walker.nextNode())) {
+          const at = textNode.nodeValue.indexOf("黃大一");
+          if (at < 0) continue;
+          const before = textNode.nodeValue.slice(0, at);
+          const after = textNode.nodeValue.slice(at + 3);
+          const link = document.createElement("a");
+          link.className = "recommendation-wiki-link";
+          link.href = "https://zh.wikipedia.org/zh-tw/%E9%BB%83%E5%A4%A7%E4%B8%80";
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "黃大一";
+          link.title = "在新分頁開啟維基百科：黃大一";
+          link.addEventListener("click", (ev) => ev.stopPropagation());
+          const fragment = document.createDocumentFragment();
+          if (before) fragment.appendChild(document.createTextNode(before));
+          fragment.appendChild(link);
+          if (after) fragment.appendChild(document.createTextNode(after));
+          textNode.parentNode.replaceChild(fragment, textNode);
+          state.ui = state.ui || {};
+          state.ui.recommendationHuangDayiLinked = true;
+          break;
+        }
+      }
       card.appendChild(pEl);
 
       card.addEventListener("click", (ev) => {
