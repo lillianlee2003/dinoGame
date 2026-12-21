@@ -2404,3 +2404,28 @@ body.lang-en .mag-folio {
 body.lang-en .mag-meta-item.nowrap {
   white-space: normal;
 }
+
+
+/* Recommendation Wikipedia link: compact frame, one shared bottom line. */
+.recommendation-wiki-link {
+  color: #276b84;
+  text-decoration: none;
+  border-bottom: 1px solid #568899;
+  padding: 0 1px;
+  margin: 0;
+  font-weight: inherit;
+  line-height: 1;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.recommendation-wiki-link:hover,
+.recommendation-wiki-link:focus-visible {
+  color: #174d69;
+  background: rgba(39, 107, 132, 0.07);
+  border-bottom-color: rgba(39, 107, 132, 0.5);
+  box-shadow: inset 1px 1px 0 rgba(39, 107, 132, 0.35),
+              inset -1px 0 0 rgba(39, 107, 132, 0.35);
+  outline: none;
+  border-radius: 1px 1px 0 0;
+}
