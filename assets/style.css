@@ -123,7 +123,7 @@ html, body {
   background: rgba(24, 28, 36, 0.90);
   color: #f6d591;
   border: 1.5px solid rgba(212, 166, 86, 0.72);
-  font-size: 32px;
+  font-size: 0;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -132,6 +132,22 @@ html, body {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(4px);
   padding: 0;
+}
+
+.side-nav-arrow svg {
+  width: 22px;
+  height: 38px;
+  display: block;
+  overflow: visible;
+  flex: 0 0 auto;
+}
+
+.side-nav-arrow svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .side-nav-left {
@@ -2421,11 +2437,34 @@ body.lang-en .mag-meta-item.nowrap {
 }
 .recommendation-wiki-link:hover,
 .recommendation-wiki-link:focus-visible {
-  color: #174d69;
-  background: rgba(39, 107, 132, 0.07);
-  border-bottom-color: rgba(39, 107, 132, 0.5);
-  box-shadow: inset 1px 1px 0 rgba(39, 107, 132, 0.35),
-              inset -1px 0 0 rgba(39, 107, 132, 0.35);
-  outline: none;
-  border-radius: 1px 1px 0 0;
+  color: #6f4c09;
+  background: rgba(238, 190, 78, 0.13);
+  border-bottom-color: #c68a18;
+  outline: 2px solid #d8a12f;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.diagram-labels {
+  margin: 0.32rem auto 0;
+  max-width: 96%;
+  color: #e8d8b0;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.diagram-labels summary {
+  color: #edc773;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+  padding: 0.2rem 0.35rem;
+}
+
+.diagram-labels p {
+  margin: 0.25rem 0 0;
+  padding: 0.45rem 0.6rem;
+  border-left: 2px solid rgba(237, 199, 115, 0.62);
+  background: rgba(8, 20, 24, 0.58);
 }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>黃大一博士捐贈海膽化石圖冊 — 雜誌書本版與自然語音電子書</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261222-1" />
+  <link rel="stylesheet" href="assets/style.css?v=20261222-2" />
 </head>
 <body>
   <div class="app-shell">
@@ -29,7 +29,9 @@
       </aside>
 
       <!-- Dedicated Outer Left Arrow (outside paper margin, 1-page strict step) -->
-      <button id="btnPrev" class="side-nav-arrow side-nav-left" title="上一頁（方向鍵 ←）" aria-label="上一頁">‹</button>
+      <button id="btnPrev" class="side-nav-arrow side-nav-left" title="上一頁（方向鍵 ←）" aria-label="上一頁">
+        <svg viewBox="0 0 24 40" aria-hidden="true" focusable="false"><path d="M19 4 5 20l14 16" /></svg>
+      </button>
       <button id="btnSideFirst" class="side-nav-jump side-nav-left" title="回到封面（首頁）" aria-label="回到封面">⏮</button>
 
       <!-- Unobstructed Top-to-Bottom Center Reading Stage -->
@@ -40,7 +42,9 @@
       </main>
 
       <!-- Dedicated Outer Right Arrow (outside paper margin, 1-page strict step) -->
-      <button id="btnNext" class="side-nav-arrow side-nav-right" title="下一頁（方向鍵 →）" aria-label="下一頁">›</button>
+      <button id="btnNext" class="side-nav-arrow side-nav-right" title="下一頁（方向鍵 →）" aria-label="下一頁">
+        <svg viewBox="0 0 24 40" aria-hidden="true" focusable="false"><path d="m5 4 14 16L5 36" /></svg>
+      </button>
       <button id="btnSideLast" class="side-nav-jump side-nav-right" title="跳至封底（末頁）" aria-label="跳至封底">⏭</button>
 
       <!-- Optional Side Plain-Text Panel -->
@@ -117,10 +121,6 @@
 
         <label class="chk-label" title="翻頁時播放擬真紙本翻書聲">
           <input id="chkFlipSfx" type="checkbox" checked /> 🔊 翻頁音效
-        </label>
-
-        <label class="chk-label" title="唸完本頁所有段落後自動翻往下一頁（預設關閉以免自動跳頁）">
-          <input id="chkAutoContinue" type="checkbox" /> 🔁 自動連播
         </label>
 
         <label class="chk-label" title="系統備援朗讀時套用海膽術語讀音校正">
@@ -215,10 +215,10 @@
     </div>
   </div>
 
-  <script src="data/book_data.js?v=20261222-1"></script>
-  <script src="data/book_data_en.js?v=20261222-1"></script>
-  <script src="assets/pronunciation.js?v=20261222-1"></script>
-  <script src="assets/app.js?v=20261222-1"></script>
+  <script src="data/book_data.js?v=20261222-2"></script>
+  <script src="data/book_data_en.js?v=20261222-2"></script>
+  <script src="assets/pronunciation.js?v=20261222-2"></script>
+  <script src="assets/app.js?v=20261222-2"></script>
 </body>
 </html>
 

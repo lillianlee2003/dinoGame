@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const ASSET_VERSION = "20261222-1";
+  const ASSET_VERSION = "20261222-2";
   function versionedAssetUrl(src) {
     const raw = String(src || "").trim();
     if (!raw || /^(?:data:|blob:|https?:\/\/)/i.test(raw)) return raw;
@@ -23,6 +23,40 @@
   const TOTAL = DATA.pages.length;
   function isEn() { return state && state.lang === "en" && Boolean(DATA_EN); }
   const ENHANCED_SET = new Set(DATA.enhanced_pages || []);
+
+  // These searchable/readable indexes describe labels embedded in the original
+  // figure images. The artwork itself is never redrawn or altered.
+  const FIGURE_LABELS = {
+    9: {
+      zh: "反口面、棘刺；反口面圖：生殖孔、圍肛板、篩板、肛門、輻板、生殖板、間步帶、輻板孔、殼疣；側面：步帶板、間步帶板、殼體；口面：提燈（咀嚼器）、冠部、口緣板、裂隙、步帶孔；頂系定向圖：篩板、輻板 I 至 V、輔板 1 至 5。",
+      en: "Aboral surface and spines. Aboral-view labels: genital pore, periproctal plates, madreporite, anus, ocular plate, genital plate, interambulacrum, ocular pore, and test tubercle. Lateral view: ambulacral plates, interambulacral plates, and test. Oral view: Aristotle's lantern (jaw apparatus), corona, buccal plates, fissure, and ambulacral pore. Apical-system orientation: madreporite, ocular plates I to V, and terminal plates 1 to 5."
+    },
+    10: {
+      zh: "反口面：瓣狀步帶（瓣帶）、頂系、環邊縫合線、側步帶縫合線、軸步帶縫合線、軸間步帶縫合線；口面：葉狀步帶（葉帶）、口緣板孔、不連續間步帶、冠唇、口圍、基冠板、後基冠板、肛圍；側面：頂系、殼線。",
+      en: "Aboral view: petaloid ambulacrum (petal), apical system, circumferential suture, lateral ambulacral suture, axial ambulacral suture, and axial interambulacral suture. Oral view: phyllode, buccal plate pore, discontinuous interambulacrum, labrum, peristome, basicoronal plates, posterior basicoronal plates, and periproct. Lateral view: apical system and test outline."
+    },
+    11: {
+      zh: "反口面放大圖：結合溝、孔間帶、外步帶孔、內步帶孔、軸步帶縫合線、半板；頂系局部：生殖孔、水孔、輻板孔、放射溝；口面：圍口膜、月孔、口、食物溝、肛門、圍肛膜、殼緣、間步帶區拱壁、咀嚼器（口器）、固頜環、步帶區拱壁（拱柱）。",
+      en: "Aboral plate detail: articulation groove, interporiferous zone, outer ambulacral pore, inner ambulacral pore, axial ambulacral suture, and half-plate. Apical-system detail: genital pore, hydropore, ocular pore, and radial groove. Oral view: peristomial membrane, lunule, mouth, food groove, anus, periproctal membrane, test margin, interambulacral vault, Aristotle's lantern (jaw apparatus), perignathic girdle, and ambulacral vault (pillar)."
+    },
+    12: {
+      zh: "心形海膽帶線標籤：環瓣帶線、側帶線、肛帶線、肛下帶線、內帶線。英文圖解保留原圖名稱所指的帶線位置；「環瓣帶線」與「肛帶線」的精確英文分類名稱未能由本書詞彙表確認。",
+      en: "Fasciole labels in the heart-urchin diagrams: fasciole around the petals (literal description; exact specialist term unconfirmed), lateral fasciole, anal fasciole (literal description; exact specialist term unconfirmed), subanal fasciole, and internal fasciole."
+    },
+    13: {
+      zh: "海膽化石記錄圖標籤：時間單位 Ma（百萬年前）；地質時代依序為寒武紀、奧陶紀、志留紀、泥盆紀、石炭紀、二疊紀、三疊紀、侏羅紀、白堊紀、古近紀、始新世、漸新世、中新世、上新世、更新世與全新世。原圖分類欄依序為頭帕總目、柔海膽總目、冠海膽總目、古頜口總目、新頜口總目、不全口總目及海膽總目；此處按原圖字面整理，不將歷史分類改寫成現行分類。",
+      en: "Fossil-record chart labels: Ma means million years ago. Geological intervals, from oldest to youngest: Cambrian, Ordovician, Silurian, Devonian, Carboniferous, Permian, Triassic, Jurassic, Cretaceous, Paleogene, Eocene, Oligocene, Miocene, Pliocene, Pleistocene, and Holocene. The source chart's group labels are Head-shield, Soft-urchin, Crown-urchin, Paleo-jawed, Neo-jawed, Incomplete-mouth, and Echinoid superorders. These are literal renderings of the historical labels in the figure, not updated taxonomy."
+    },
+    14: {
+      zh: "原圖內嵌英文標籤依圖中由上而下整理：Luminacea、Cassidulidae、Echinolampadidae、Clypeasteridae、Fibulariidae、Laganidae、Astriclypeidae、Taiwanasteridae、Dendrasteridae、Echinarachniidae、Scutellidae、Mellitidae；屬名包括 Rhyncholampas、Echinolampas、Conolampas、Arachnoides、Clypeaster、Echinocyamus、Laganum、Peronella、Astriclypeus、Sculpsitechinus、Echinodiscus、Sinaechinocyamus、Dendraster、Echinarachnius、Scaphechinus、Mellitella、Leodia、Encope、Lanthonia、Mellita。",
+      en: "The original figure's embedded English labels, listed from top to bottom: Luminacea, Cassidulidae, Echinolampadidae, Clypeasteridae, Fibulariidae, Laganidae, Astriclypeidae, Taiwanasteridae, Dendrasteridae, Echinarachniidae, Scutellidae, and Mellitidae. Genera shown include Rhyncholampas, Echinolampas, Conolampas, Arachnoides, Clypeaster, Echinocyamus, Laganum, Peronella, Astriclypeus, Sculpsitechinus, Echinodiscus, Sinaechinocyamus, Dendraster, Echinarachnius, Scaphechinus, Mellitella, Leodia, Encope, Lanthonia, and Mellita."
+    }
+  };
+
+  function getFigureLabelText(pno) {
+    const labels = FIGURE_LABELS[pno];
+    return labels ? (isEn() ? labels.en : labels.zh) : "";
+  }
 
   // State
   const state = {
@@ -58,7 +92,6 @@
       pitch: 0.96,
       volume: 0.94,
       pauseBetweenMs: 600,
-      autoContinue: false,
       usePronunciation: true,
       useAuthorVoice: typeof window.EBOOK_DEFAULT_AUTHOR_VOICE === "boolean" ? window.EBOOK_DEFAULT_AUTHOR_VOICE : true,
       useNeuralVoice: true,
@@ -74,6 +107,8 @@
       speaking: false,
       paused: false,
       paragraphs: [],
+      spreadParagraphs: [],
+      activePage: null,
       paraIndex: 0,
       subChunks: [],
       subIndex: 0,
@@ -82,6 +117,8 @@
   };
 
   try {
+    const savedPage = Number(window.localStorage.getItem("urchinAtlasLastPage"));
+    if (Number.isInteger(savedPage) && savedPage >= 1 && savedPage <= TOTAL) state.page = savedPage;
     const savedTocPage = Number(window.sessionStorage.getItem("urchinAtlasLastTocPage"));
     if (savedTocPage >= 2 && savedTocPage <= 4) state.lastTocPage = savedTocPage;
     const savedLang = window.sessionStorage.getItem("urchinAtlasLang");
@@ -151,7 +188,6 @@
     pitchLabel: document.getElementById("pitchLabel"),
     pauseBetweenSelect: document.getElementById("pauseBetweenSelect"),
     sleepTimerSelect: document.getElementById("sleepTimerSelect"),
-    chkAutoContinue: document.getElementById("chkAutoContinue"),
     chkPronounce: document.getElementById("chkPronounce"),
     chkAuthorVoice: document.getElementById("chkAuthorVoice"),
     chkNeuralVoice: document.getElementById("chkNeuralVoice"),
@@ -254,7 +290,6 @@
     const chkMap = [
       ["#chkNeuralVoice", " 🗣️ 廣播女聲", " 🗣️ Voiceover"],
       ["#chkFlipSfx", " 🔊 翻頁音效", " 🔊 Page Flip"],
-      ["#chkAutoContinue", " 🔁 自動連播", " 🔁 Auto-turn"],
       ["#chkPronounce", " 術語校正", " Term Fix"],
       ["#chkEnhanced", " 掃描強化", " Enhance"],
     ];
@@ -445,7 +480,7 @@
   function getActiveSpeakingPage() {
     if (!state.tts.speaking) return null;
     const cur = state.tts.paragraphs[state.tts.paraIndex];
-    return (cur && cur.page) || state.page;
+    return state.tts.activePage || (cur && cur.page) || null;
   }
 
   function syncPlayButtonsUI() {
@@ -660,21 +695,13 @@
         });
         if (Array.isArray(ed.figures)) {
           ed.figures.forEach((fig, fIdx) => {
-            if (fig && fig.caption_audio && !fig.caption_audio.endsWith("_head.mp3")) {
-              const capTxt = (fig.caption || (isEn() ? `Figure p. ${pno}` : `第 ${pno} 頁圖解`)).trim();
-              list.push({
-                uid: `p${pno}_cap_${fIdx}`,
-                page: pno,
-                label: isEn() ? "Caption" : "圖說",
-                displayText: capTxt,
-                speakText: capTxt,
-                audio: fig.caption_audio,
-                voiceKind: vKind,
-                isHeaderCard: false,
-                indent: false,
-                isCaptionItem: true,
-              });
-            }
+            const figureItems = makeFigureNarrationItems(pno, fig, fIdx, vKind);
+            figureItems.forEach((item) => {
+              // A *_head.mp3 is already used by this page's heading. Keep it
+              // out of whole-page playback, but include its text in figure-only playback.
+              if (item.isFigureCaption && fig.caption_audio && fig.caption_audio.endsWith("_head.mp3")) return;
+              list.push(item);
+            });
           });
         }
       } else if (pdata.reading_text && pdata.reading_text.trim()) {
@@ -693,27 +720,90 @@
     return list;
   }
 
+  function makeFigureNarrationItems(pno, fig, fIdx, voiceKind = "neural") {
+    if (!fig) return [];
+    const items = [];
+    const caption = String(fig.caption || (isEn() ? `Figure p. ${pno}` : `第 ${pno} 頁圖解`)).trim();
+    if (caption) {
+      items.push({
+        uid: `p${pno}_cap_${fIdx}`,
+        page: pno,
+        label: isEn() ? "Figure caption" : "圖說",
+        displayText: caption,
+        speakText: caption,
+        audio: fig.caption_audio && !fig.caption_audio.endsWith("_head.mp3") ? fig.caption_audio : "",
+        voiceKind,
+        isHeaderCard: false,
+        indent: false,
+        isCaptionItem: true,
+        isFigureCaption: true,
+      });
+    }
+    const labelText = getFigureLabelText(pno);
+    if (labelText) {
+      items.push({
+        uid: `p${pno}_labels_${fIdx}`,
+        page: pno,
+        label: isEn() ? "Diagram labels" : "圖解構造標籤",
+        displayText: labelText,
+        speakText: labelText,
+        audio: "",
+        voiceKind: "web",
+        isHeaderCard: false,
+        indent: false,
+        isCaptionItem: true,
+        isFigureLabels: true,
+      });
+    }
+    return items;
+  }
+
   // Tap specific paragraph/row -> ALWAYS jump and speak right from THAT paragraph
   // (tapping the active paragraph or blank whitespace toggles Pause/Resume)
-  function handlePageCenterInteraction(pno, specificParaIdx) {
+  function startSpeechQueue(pno, sourceItems, startUid = null) {
+    const pageItems = (sourceItems || []).filter((item) => item.page === pno);
+    stopSpeech();
+    if (!pageItems.length) {
+      el.footerTts.textContent = isEn() ? "No readable text on this page" : "本頁無可朗讀文字";
+      return;
+    }
+    state.tts.paragraphs = pageItems;
+    state.tts.activePage = pno;
+    const startIndex = startUid ? pageItems.findIndex((item) => item.uid === startUid) : 0;
+    speakFromParagraph(startIndex >= 0 ? startIndex : 0);
+  }
+
+  function handleFigureNarration(pno, fig, fIdx) {
+    const figureItems = makeFigureNarrationItems(pno, fig, fIdx);
+    startSpeechQueue(pno, figureItems, figureItems[0]?.uid || null);
+  }
+
+  function handlePageCenterInteraction(pno, specificParaRef) {
     const sel = window.getSelection();
     if (sel && sel.toString().trim().length > 0) return;
 
-    if (typeof specificParaIdx === "number" && specificParaIdx >= 0) {
-      if (state.tts.speaking && state.tts.paraIndex === specificParaIdx) {
+    const sourceItems = state.tts.spreadParagraphs || state.tts.paragraphs || [];
+    const sourceItem = typeof specificParaRef === "string"
+      ? sourceItems.find((item) => item.uid === specificParaRef)
+      : (typeof specificParaRef === "number" && specificParaRef >= 0 ? sourceItems[specificParaRef] : null);
+    if (sourceItem) {
+      const sameItemIsActive = state.tts.speaking
+        && state.tts.activePage === pno
+        && state.tts.paragraphs[state.tts.paraIndex]?.uid === sourceItem.uid;
+      if (sameItemIsActive) {
         togglePauseSpeech();
         showTapToast(isEn() ? (state.tts.paused ? "⏸ Paused (click again to resume)" : "▶ Resuming narration") : (state.tts.paused ? "⏸ 已暫停朗讀（再點一下即可繼續）" : "▶ 繼續朗讀"));
       } else {
-        speakFromParagraph(specificParaIdx);
+        startSpeechQueue(pno, sourceItems, sourceItem.uid);
       }
       return;
     }
 
     if (state.tts.speaking) {
       const activePg = getActiveSpeakingPage();
-      const targetPgIdx = (state.tts.paragraphs || []).findIndex((x) => x.page === pno);
-      if (activePg !== pno && targetPgIdx >= 0) {
-        speakFromParagraph(targetPgIdx);
+      const pageHasText = sourceItems.some((item) => item.page === pno);
+      if (activePg !== pno && pageHasText) {
+        startSpeechQueue(pno, sourceItems);
         return;
       }
       togglePauseSpeech();
@@ -727,9 +817,9 @@
   // View Mode 1: Clean Editorial Magazine Book Page
   // =========================================================
   function renderParagraphCards(container, pno, pageParas, spreadParas) {
+    let recommendationLinkAdded = false;
     for (const item of pageParas) {
       if (item.isSignoff || item.isCaptionItem) continue;
-      const globalIdx = spreadParas.indexOf(item);
       const card = document.createElement("article");
       card.className = "mag-para-block";
       card.dataset.uid = item.uid;
@@ -748,7 +838,7 @@
 
       // Recommendation page (p.5): link only the first visible "黃大一".
       // Stop propagation so the paragraph's narration click handler is not triggered.
-      if (pno === 5 && !state.ui?.recommendationHuangDayiLinked) {
+      if (pno === 5 && !recommendationLinkAdded) {
         const walker = document.createTreeWalker(pEl, NodeFilter.SHOW_TEXT);
         let textNode;
         while ((textNode = walker.nextNode())) {
@@ -769,8 +859,7 @@
           fragment.appendChild(link);
           if (after) fragment.appendChild(document.createTextNode(after));
           textNode.parentNode.replaceChild(fragment, textNode);
-          state.ui = state.ui || {};
-          state.ui.recommendationHuangDayiLinked = true;
+          recommendationLinkAdded = true;
           break;
         }
       }
@@ -778,7 +867,7 @@
 
       card.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        handlePageCenterInteraction(pno, globalIdx);
+        handlePageCenterInteraction(pno, item.uid);
       });
       container.appendChild(card);
     }
@@ -973,7 +1062,7 @@
     magEl.appendChild(div);
   }
 
-  function renderFigureBlock(container, fig, modeTag, pno, spreadParas) {
+  function renderFigureBlock(container, fig, modeTag, pno, spreadParas, fIdx = 0) {
     if (!fig || !fig.src) return;
     const figBox = document.createElement("figure");
     let extra = "";
@@ -1005,12 +1094,24 @@
         + (fig.subnote ? `<div class="mag-fig-subnote">${escapeHtml(fig.subnote).replace(/\n/g, "<br />")}</div>` : "");
       capEl.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        const foundIdx = Array.isArray(spreadParas)
-          ? spreadParas.findIndex((it) => it.uid === targetUid)
-          : -1;
-        handlePageCenterInteraction(pno, foundIdx >= 0 ? foundIdx : 0);
+        handlePageCenterInteraction(pno, targetUid);
       });
       figBox.appendChild(capEl);
+    }
+    const labelText = getFigureLabelText(pno);
+    if (labelText) {
+      const details = document.createElement("details");
+      details.className = "diagram-labels";
+      details.addEventListener("click", (ev) => ev.stopPropagation());
+      const summary = document.createElement("summary");
+      summary.textContent = isEn() ? "Read diagram labels" : "朗讀圖解構造標籤";
+      const label = document.createElement("p");
+      label.textContent = labelText;
+      details.append(summary, label);
+      details.addEventListener("toggle", () => {
+        if (details.open) handleFigureNarration(pno, fig, fIdx);
+      });
+      figBox.appendChild(details);
     }
     container.appendChild(figBox);
   }
@@ -1243,7 +1344,7 @@
           renderParagraphCards(wrap, pno, pageParas, spreadParas);
         }
         if (sp.figure && sp.figure.src) {
-          renderFigureBlock(wrap, sp.figure, false);
+          renderFigureBlock(wrap, sp.figure, false, pno, spreadParas, sp.figureIndex || 0);
         }
         inner.appendChild(wrap);
       }
@@ -1267,7 +1368,7 @@
       const figs = ed.figures || [];
       const isPurePlate = pageParas.length === 0 || (pageParas.length <= 1 && cm.is_continuation);
       if (figs.length > 0) {
-        renderFigureBlock(inner, figs[0], isPurePlate);
+        renderFigureBlock(inner, figs[0], isPurePlate, pno, spreadParas, 0);
       }
     } else if (pno >= 92 && pno <= 96 && Array.isArray(ed.glossary_rows)) {
       if (!ed.hide_title) {
@@ -1631,6 +1732,7 @@
 
   function renderSpread() {
     const pages = getSpreadPages(state.page, state.mode);
+    try { window.localStorage.setItem("urchinAtlasLastPage", String(state.page)); } catch {}
     const pageChanged = state.lastRenderPage !== state.page;
     state.lastRenderPage = state.page;
 
@@ -1639,6 +1741,7 @@
 
     const spreadParas = collectSpreadParagraphs(pages);
     state.tts.paragraphs = spreadParas;
+    state.tts.spreadParagraphs = spreadParas;
 
     el.spread.innerHTML = "";
     el.spread.classList.toggle("double-mode", state.mode === "double" && pages.length === 2);
@@ -1896,9 +1999,6 @@
         if (underShadow.parentNode) underShadow.remove();
         if (ctrl.leaf.parentNode) ctrl.leaf.remove();
         state.isFlipping = false;
-        if (keepSpeaking && state.tts.speaking) {
-          speakFromParagraph(0);
-        }
       }, 1280);
       return;
     }
@@ -1917,17 +2017,11 @@
       setTimeout(() => {
         if (sweep.parentNode) sweep.remove();
         state.isFlipping = false;
-        if (keepSpeaking && state.tts.speaking) {
-          speakFromParagraph(0);
-        }
       }, 1180);
       return;
     }
 
     state.isFlipping = false;
-    if (keepSpeaking && state.tts.speaking) {
-      speakFromParagraph(0);
-    }
   }
 
   function rememberTocPage(targetPage, tocSourcePage = null) {
@@ -2389,20 +2483,21 @@
   }
 
   function speakPage(pno) {
+    const pageItems = (state.tts.spreadParagraphs || state.tts.paragraphs || []).filter((p) => p.page === pno);
     const customUrl = state.tts.customPageAudio[pno];
     if (customUrl) {
-      clearPauseTimeout();
-      stopAudioPlayer();
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      stopSpeech();
       state.tts.speaking = true;
       state.tts.paused = false;
       state.tts.ttsMode = "custom_audio";
+      state.tts.activePage = pno;
+      state.tts.paragraphs = pageItems;
+      state.tts.paraIndex = 0;
       el.btnPause.textContent = "暫停";
       playAudioTrack(customUrl, `第 ${pno} 頁個人錄音`, true, "custom_audio");
       return;
     }
-    const idx = (state.tts.paragraphs || []).findIndex((p) => p.page === pno);
-    speakFromParagraph(idx >= 0 ? idx : 0);
+    startSpeechQueue(pno, state.tts.spreadParagraphs || state.tts.paragraphs || []);
   }
 
   function speakFromParagraph(startIndex) {
@@ -2412,7 +2507,8 @@
       window.speechSynthesis.cancel();
     }
 
-    const customUrl = state.tts.customPageAudio[state.page];
+    const activePage = state.tts.activePage ?? state.page;
+    const customUrl = state.tts.customPageAudio[activePage];
     if (customUrl) {
       state.tts.speaking = true;
       state.tts.paused = false;
@@ -2443,7 +2539,7 @@
 
   function playAudioTrack(srcUrl, voiceLabel, isWholePageCustom, modeTag) {
     stopAudioPlayer();
-    const audio = new Audio(srcUrl);
+    const audio = new Audio(versionedAssetUrl(srcUrl));
     audio.playbackRate = getEffectiveAudioPlaybackRate(modeTag);
     audio.volume = state.tts.volume;
     state.tts.audioPlayer = audio;
@@ -2462,17 +2558,8 @@
       if (!state.tts.speaking) return;
       stopAudioPlayer();
       if (isWholePageCustom) {
-        if (state.tts.autoContinue) {
-          const nextPage = getNextPageTarget();
-          if (nextPage !== null) {
-            clearPauseTimeout();
-            state.tts.pauseTimeoutId = setTimeout(() => {
-              if (state.tts.speaking) animateFlipTo(nextPage, "next", true);
-            }, state.tts.pauseBetweenMs);
-            return;
-          }
-        }
         stopSpeech();
+        el.footerTts.textContent = isEn() ? "Finished reading page" : "本頁朗讀完成";
         return;
       }
       el.footerTts.textContent = isEn() ? `Paragraph ${curNum}/${totalP} done, pausing…${formatSleepRemaining()}` : `段落 ${curNum}/${totalP} 結束，自然停頓中…${formatSleepRemaining()}`;
@@ -2511,20 +2598,9 @@
 
     const paras = state.tts.paragraphs;
     if (state.tts.paraIndex >= paras.length) {
-      if (state.tts.autoContinue) {
-        const nextPage = getNextPageTarget();
-        if (nextPage !== null) {
-          el.footerTts.textContent = isEn() ? "End of page, turning to next page…" : "本頁結束，輕柔翻往下一頁…";
-          clearPauseTimeout();
-          state.tts.pauseTimeoutId = setTimeout(() => {
-            if (!state.tts.speaking) return;
-            animateFlipTo(nextPage, "next", true);
-          }, Math.min(1800, state.tts.pauseBetweenMs + 300));
-          return;
-        }
-      }
+      const finishedPage = state.tts.activePage;
       stopSpeech();
-      el.footerTts.textContent = isEn() ? "Finished reading atlas" : "全本朗讀完成";
+      el.footerTts.textContent = isEn() ? `Finished reading page ${finishedPage || ""}` : `第 ${finishedPage || ""} 頁朗讀完成`;
       return;
     }
 
@@ -2659,6 +2735,9 @@
     state.tts.ttsMode = "idle";
     state.tts.subChunks = [];
     state.tts.subIndex = 0;
+    state.tts.paragraphs = [];
+    state.tts.activePage = null;
+    state.tts.paraIndex = 0;
     syncPlayButtonsUI();
     highlightSpeakingParagraph();
     el.footerTts.textContent = isEn() ? "Audio ready" : "語音就緒";
@@ -2671,12 +2750,10 @@
     if (enable) {
       state.tts.rate = 0.86;
       state.tts.pauseBetweenMs = 1500;
-      state.tts.autoContinue = true;
 
       el.rateSlider.value = "0.86";
       el.rateLabel.textContent = "0.86x";
       el.pauseBetweenSelect.value = "1500";
-      el.chkAutoContinue.checked = true;
       if (state.tts.sleepMinutes === 0) {
         el.sleepTimerSelect.value = "30";
         startSleepTimer(30);
@@ -2841,11 +2918,6 @@
       togglePauseSpeech();
       return;
     }
-    const pages = getSpreadPages(state.page, state.mode);
-    if (pages.includes(5)) {
-      speakPage(5);
-      return;
-    }
     speakPage(state.page);
   });
 
@@ -2876,9 +2948,6 @@
   });
   el.sleepTimerSelect.addEventListener("change", () => {
     startSleepTimer(Number(el.sleepTimerSelect.value));
-  });
-  el.chkAutoContinue.addEventListener("change", () => {
-    state.tts.autoContinue = el.chkAutoContinue.checked;
   });
   el.chkPronounce.addEventListener("change", () => {
     state.tts.usePronunciation = el.chkPronounce.checked;
