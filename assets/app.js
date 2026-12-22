@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const ASSET_VERSION = "20261222-2";
+  const ASSET_VERSION = "20261222-3";
   function versionedAssetUrl(src) {
     const raw = String(src || "").trim();
     if (!raw || /^(?:data:|blob:|https?:\/\/)/i.test(raw)) return raw;
@@ -63,7 +63,15 @@
     lang: "zh",
     page: 1,
     lastTocPage: 2,
-    mode: "double", // "single" | "double"
+    mode: (function () {
+      const portraitPhone = window.matchMedia && window.matchMedia("(max-width: 700px) and (orientation: portrait)").matches;
+      if (portraitPhone) return "single";
+      try {
+        const saved = window.localStorage.getItem("urchinAtlasMode");
+        if (saved === "single" || saved === "double") return saved;
+      } catch {}
+      return "double";
+    })(), // "single" | "double"
     viewMode: "magazine", // "magazine" | "scan"
     zoomMode: "fitPage", // "fitPage" | "fitWidth" | "custom"
     zoom: 1.0,
@@ -113,6 +121,10 @@
       subChunks: [],
       subIndex: 0,
       hasZhTw: false,
+      fastReadHeld: false,
+      currentUtterance: null,
+      currentChunkText: "",
+      currentChunkOffset: 0,
     },
   };
 
@@ -178,6 +190,7 @@
     btnSearch: document.getElementById("btnSearch"),
     voiceSelect: document.getElementById("voiceSelect"),
     btnSpeak: document.getElementById("btnSpeak"),
+    btnFastForward: document.getElementById("btnFastForward"),
     btnPrevPara: document.getElementById("btnPrevPara"),
     btnNextPara: document.getElementById("btnNextPara"),
     btnPause: document.getElementById("btnPause"),
@@ -212,6 +225,7 @@
     btnLbZoomIn: document.getElementById("btnLbZoomIn"),
     btnLbFit: document.getElementById("btnLbFit"),
     btnCloseLightbox: document.getElementById("btnCloseLightbox"),
+    btnLbFullscreen: document.getElementById("btnLbFullscreen"),
   };
 
   function showBanner(msg, isError) {
@@ -492,6 +506,10 @@
       el.btnSpeak.title = isEn()
         ? (state.tts.speaking ? (state.tts.paused ? "Resume narration" : "Pause narration") : "Play page narration")
         : (state.tts.speaking ? (state.tts.paused ? "繼續朗讀" : "暫停朗讀") : "播放本頁朗讀");
+    }
+    if (el.btnFastForward) {
+      el.btnFastForward.classList.toggle("active", state.tts.fastReadHeld);
+      el.btnFastForward.setAttribute("aria-pressed", state.tts.fastReadHeld ? "true" : "false");
     }
     if (el.btnPause) {
       el.btnPause.textContent = state.tts.paused ? "▶" : "⏸";
@@ -2540,7 +2558,7 @@
   function playAudioTrack(srcUrl, voiceLabel, isWholePageCustom, modeTag) {
     stopAudioPlayer();
     const audio = new Audio(versionedAssetUrl(srcUrl));
-    audio.playbackRate = getEffectiveAudioPlaybackRate(modeTag);
+    audio.playbackRate = Math.min(2.0, getEffectiveAudioPlaybackRate(modeTag) * (state.tts.fastReadHeld ? 1.75 : 1));
     audio.volume = state.tts.volume;
     state.tts.audioPlayer = audio;
     state.tts.authorAudioSrc = srcUrl;
@@ -2663,7 +2681,15 @@
     }
 
     const chunkText = state.tts.subChunks[state.tts.subIndex];
+    speakWebSpeechChunk(chunkText);
+  }
+
+  function speakWebSpeechChunk(chunkText) {
+    if (!state.tts.speaking || !chunkText) return;
     const utter = new SpeechSynthesisUtterance(chunkText);
+    state.tts.currentUtterance = utter;
+    state.tts.currentChunkText = chunkText;
+    state.tts.currentChunkOffset = 0;
     const chosen = state.tts.voices.find((v) => v.voiceURI === state.tts.selectedVoiceURI);
     if (chosen) {
       utter.voice = chosen;
@@ -2671,10 +2697,13 @@
     } else {
       utter.lang = isEn() ? "en-US" : "zh-TW";
     }
-    utter.rate = state.tts.rate;
+    utter.rate = Math.min(2.0, state.tts.rate * (state.tts.fastReadHeld ? 1.75 : 1));
     utter.pitch = state.tts.pitch;
     utter.volume = state.tts.volume;
 
+    utter.onboundary = function (ev) {
+      if (Number.isFinite(ev.charIndex)) state.tts.currentChunkOffset = Math.max(0, Math.min(chunkText.length, ev.charIndex));
+    };
     utter.onstart = function () {
       const totalP = state.tts.paragraphs.length;
       const curNum = state.tts.paraIndex + 1;
@@ -2692,6 +2721,31 @@
     };
 
     window.speechSynthesis.speak(utter);
+  }
+
+  function setFastReadHeld(held) {
+    const next = !!held;
+    if (state.tts.fastReadHeld === next) return;
+    state.tts.fastReadHeld = next;
+    if (el.btnFastForward) {
+      el.btnFastForward.classList.toggle("active", next);
+      el.btnFastForward.setAttribute("aria-pressed", next ? "true" : "false");
+    }
+    const multiplier = next ? 1.75 : 1;
+    if (state.tts.audioPlayer) {
+      state.tts.audioPlayer.playbackRate = Math.min(2.0, getEffectiveAudioPlaybackRate(state.tts.ttsMode) * multiplier);
+      return;
+    }
+    if (state.tts.speaking && state.tts.ttsMode === "web_speech" && state.tts.currentUtterance && "speechSynthesis" in window) {
+      const text = state.tts.currentChunkText || "";
+      const rest = text.slice(state.tts.currentChunkOffset || 0);
+      if (!rest) return;
+      try { window.speechSynthesis.cancel(); } catch {}
+      state.tts.currentChunkOffset = 0;
+      window.setTimeout(() => {
+        if (state.tts.speaking && state.tts.ttsMode === "web_speech") speakWebSpeechChunk(rest);
+      }, 25);
+    }
   }
 
   function togglePauseSpeech() {
@@ -2735,6 +2789,10 @@
     state.tts.ttsMode = "idle";
     state.tts.subChunks = [];
     state.tts.subIndex = 0;
+    state.tts.fastReadHeld = false;
+    state.tts.currentUtterance = null;
+    state.tts.currentChunkText = "";
+    state.tts.currentChunkOffset = 0;
     state.tts.paragraphs = [];
     state.tts.activePage = null;
     state.tts.paraIndex = 0;
@@ -2839,10 +2897,12 @@
 
   el.btnModeSingle.addEventListener("click", () => {
     state.mode = "single";
+    try { window.localStorage.setItem("urchinAtlasMode", state.mode); } catch {}
     renderSpread();
   });
   el.btnModeDouble.addEventListener("click", () => {
     state.mode = "double";
+    try { window.localStorage.setItem("urchinAtlasMode", state.mode); } catch {}
     renderSpread();
   });
 
@@ -2921,6 +2981,30 @@
     speakPage(state.page);
   });
 
+  if (el.btnFastForward) {
+    const releaseFast = () => setFastReadHeld(false);
+    el.btnFastForward.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault();
+      if (!state.tts.speaking) speakPage(state.page);
+      setFastReadHeld(true);
+      try { el.btnFastForward.setPointerCapture(ev.pointerId); } catch {}
+    });
+    ["pointerup", "pointercancel", "lostpointercapture", "pointerleave"].forEach((eventName) => el.btnFastForward.addEventListener(eventName, releaseFast));
+    el.btnFastForward.addEventListener("keydown", (ev) => {
+      if ((ev.key === " " || ev.key === "Enter") && !ev.repeat) {
+        ev.preventDefault();
+        if (!state.tts.speaking) speakPage(state.page);
+        setFastReadHeld(true);
+      }
+    });
+    el.btnFastForward.addEventListener("keyup", (ev) => {
+      if (ev.key === " " || ev.key === "Enter") releaseFast();
+    });
+    window.addEventListener("blur", releaseFast);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) releaseFast(); });
+    el.btnFastForward.addEventListener("contextmenu", (ev) => ev.preventDefault());
+  }
+
   el.btnPrevPara.addEventListener("click", () => {
     const prevIdx = Math.max(0, state.tts.paraIndex - 1);
     speakFromParagraph(prevIdx);
@@ -2992,6 +3076,34 @@
     el.btnLbFit.addEventListener("click", () => applyLightboxZoom(0));
   }
   if (el.lightboxBody) {
+    const lbPointers = new Map();
+    let lbPinchStartDistance = 0;
+    let lbPinchStartZoom = 1;
+    const pointDistance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+    el.lightboxBody.addEventListener("pointerdown", (ev) => {
+      if (ev.pointerType !== "touch") return;
+      lbPointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      if (lbPointers.size === 2) {
+        ev.preventDefault();
+        const [a, b] = [...lbPointers.values()];
+        lbPinchStartDistance = Math.max(1, pointDistance(a, b));
+        lbPinchStartZoom = lbZoom > 0 ? lbZoom : 1;
+        applyLightboxZoom(lbPinchStartZoom);
+      }
+    }, { passive: false });
+    el.lightboxBody.addEventListener("pointermove", (ev) => {
+      if (!lbPointers.has(ev.pointerId) || lbPointers.size !== 2) return;
+      ev.preventDefault();
+      lbPointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      const points = [...lbPointers.values()];
+      const next = lbPinchStartZoom * pointDistance(points[0], points[1]) / lbPinchStartDistance;
+      applyLightboxZoom(next <= 0.72 ? 0 : next);
+    }, { passive: false });
+    const clearLbPointer = (ev) => {
+      lbPointers.delete(ev.pointerId);
+      if (lbPointers.size < 2) lbPinchStartDistance = 0;
+    };
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach((eventName) => el.lightboxBody.addEventListener(eventName, clearLbPointer));
     el.lightboxBody.addEventListener(
       "wheel",
       (ev) => {
@@ -3037,6 +3149,12 @@
       }
     });
   }
+  if (el.btnLbFullscreen) el.btnLbFullscreen.addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (el.lightbox.requestFullscreen) await el.lightbox.requestFullscreen();
+    } catch {}
+  });
   el.lightbox.addEventListener("click", (ev) => {
     if (ev.target === el.lightbox) closeLightbox();
   });

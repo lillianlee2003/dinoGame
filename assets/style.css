@@ -2262,6 +2262,37 @@ input:focus-visible, select:focus-visible {
   letter-spacing: 0.02em;
 }
 
+/* Compact dock for pages, while preserving comfortable touch targets on mobile. */
+.bottom-dock { padding: 3px 7px; gap: 2px; }
+.dock-controls { gap: 3px; }
+.tool-group { gap: 3px; padding-right: 5px; }
+.bottom-dock button, .settings-drawer button,
+.sidebar-tabs button, .sidebar-header button,
+.text-panel-actions button {
+  min-height: 36px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+#btnSpeak, .btn-speak-primary { min-width: 42px; min-height: 40px; font-size: 17px; }
+.btn-fast-read { min-width: 38px; font-size: 20px !important; font-weight: 800; touch-action: none; }
+.bottom-dock .tts-group { gap: 2px; }
+.lightbox-body { touch-action: pan-x pan-y; }
+@media (max-width: 900px) {
+  .bottom-dock { padding: 3px 5px; }
+  .dock-controls { gap: 3px; }
+  .tool-group { gap: 2px; padding-right: 3px; }
+  .bottom-dock button, .settings-drawer button,
+  .sidebar-tabs button, .sidebar-header button,
+  .text-panel-actions button { min-height: 44px; font-size: 13px; padding: 5px 7px; }
+  #btnSpeak, .btn-speak-primary { min-width: 46px; min-height: 46px; }
+  #btnFastForward { min-width: 42px; min-height: 46px; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .bottom-dock { max-height: 22vh; overflow-y: auto; }
+  .dock-controls { justify-content: center; }
+  .tool-group { border-right: 0; }
+}
+
 .btn-return-toc:hover:not(:disabled) {
   background: #fff0c9;
   border-color: #fff0c9;
