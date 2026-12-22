@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const ASSET_VERSION = "20261222-3";
+  const ASSET_VERSION = "20261222-4";
   function versionedAssetUrl(src) {
     const raw = String(src || "").trim();
     if (!raw || /^(?:data:|blob:|https?:\/\/)/i.test(raw)) return raw;
@@ -40,8 +40,8 @@
       en: "Aboral plate detail: articulation groove, interporiferous zone, outer ambulacral pore, inner ambulacral pore, axial ambulacral suture, and half-plate. Apical-system detail: genital pore, hydropore, ocular pore, and radial groove. Oral view: peristomial membrane, lunule, mouth, food groove, anus, periproctal membrane, test margin, interambulacral vault, Aristotle's lantern (jaw apparatus), perignathic girdle, and ambulacral vault (pillar)."
     },
     12: {
-      zh: "心形海膽帶線標籤：環瓣帶線、側帶線、肛帶線、肛下帶線、內帶線。英文圖解保留原圖名稱所指的帶線位置；「環瓣帶線」與「肛帶線」的精確英文分類名稱未能由本書詞彙表確認。",
-      en: "Fasciole labels in the heart-urchin diagrams: fasciole around the petals (literal description; exact specialist term unconfirmed), lateral fasciole, anal fasciole (literal description; exact specialist term unconfirmed), subanal fasciole, and internal fasciole."
+      zh: "心形海膽帶線標籤（沿用原圖）：周花瓣帶線（亦稱周花帶線）、側帶線、肛帶線、肛下帶線、內帶線。肛帶線圍繞肛門；肛下帶線位於肛門下方。",
+      en: "Fasciole labels in the heart-urchin diagrams: peripetalous fasciole (the band around the petals), lateral fasciole, anal fasciole, subanal fasciole, and internal fasciole. The anal fasciole surrounds the anal opening; the subanal fasciole lies below it."
     },
     13: {
       zh: "海膽化石記錄圖標籤：時間單位 Ma（百萬年前）；地質時代依序為寒武紀、奧陶紀、志留紀、泥盆紀、石炭紀、二疊紀、三疊紀、侏羅紀、白堊紀、古近紀、始新世、漸新世、中新世、上新世、更新世與全新世。原圖分類欄依序為頭帕總目、柔海膽總目、冠海膽總目、古頜口總目、新頜口總目、不全口總目及海膽總目；此處按原圖字面整理，不將歷史分類改寫成現行分類。",
@@ -2736,14 +2736,14 @@
       state.tts.audioPlayer.playbackRate = Math.min(2.0, getEffectiveAudioPlaybackRate(state.tts.ttsMode) * multiplier);
       return;
     }
-    if (state.tts.speaking && state.tts.ttsMode === "web_speech" && state.tts.currentUtterance && "speechSynthesis" in window) {
+    if (state.tts.speaking && !state.tts.paused && state.tts.ttsMode === "web_speech" && state.tts.currentUtterance && "speechSynthesis" in window) {
       const text = state.tts.currentChunkText || "";
       const rest = text.slice(state.tts.currentChunkOffset || 0);
       if (!rest) return;
       try { window.speechSynthesis.cancel(); } catch {}
       state.tts.currentChunkOffset = 0;
       window.setTimeout(() => {
-        if (state.tts.speaking && state.tts.ttsMode === "web_speech") speakWebSpeechChunk(rest);
+        if (state.tts.speaking && !state.tts.paused && state.tts.ttsMode === "web_speech") speakWebSpeechChunk(rest);
       }, 25);
     }
   }
@@ -2789,7 +2789,7 @@
     state.tts.ttsMode = "idle";
     state.tts.subChunks = [];
     state.tts.subIndex = 0;
-    state.tts.fastReadHeld = false;
+    setFastReadHeld(false);
     state.tts.currentUtterance = null;
     state.tts.currentChunkText = "";
     state.tts.currentChunkOffset = 0;
@@ -2989,7 +2989,8 @@
       setFastReadHeld(true);
       try { el.btnFastForward.setPointerCapture(ev.pointerId); } catch {}
     });
-    ["pointerup", "pointercancel", "lostpointercapture", "pointerleave"].forEach((eventName) => el.btnFastForward.addEventListener(eventName, releaseFast));
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach((eventName) => el.btnFastForward.addEventListener(eventName, releaseFast));
+    ["pointerup", "pointercancel"].forEach((eventName) => window.addEventListener(eventName, releaseFast, true));
     el.btnFastForward.addEventListener("keydown", (ev) => {
       if ((ev.key === " " || ev.key === "Enter") && !ev.repeat) {
         ev.preventDefault();

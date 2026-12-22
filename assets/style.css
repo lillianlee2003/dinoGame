@@ -879,8 +879,8 @@ body.bedtime-theme .mag-sig-img {
   background: #ffffff;
   border: 1px solid var(--paper-border);
   border-radius: 6px;
-  padding: 5px;
-  margin: 5px 0 3px;
+  padding: 8px;
+  margin: 9px 0 7px;
   text-align: center;
   cursor: zoom-in;
 }
@@ -914,8 +914,8 @@ body.bedtime-theme .mag-figure-frame img {
 }
 
 .mag-fig-caption {
-  margin-top: 5px;
-  padding: 3px 8px;
+  margin-top: 8px;
+  padding: 5px 10px;
   font-size: 0.86em;
   line-height: 1.38;
   color: #2f2820;
@@ -2288,6 +2288,9 @@ input:focus-visible, select:focus-visible {
   #btnFastForward { min-width: 42px; min-height: 46px; }
 }
 @media (max-width: 700px) and (orientation: portrait) {
+  .mag-figure-frame { padding: 6px; margin: 7px 0 6px; }
+  .mag-fig-caption { margin-top: 7px; padding: 4px 8px; }
+  .diagram-labels { margin-top: 0.45rem; }
   .bottom-dock { max-height: 22vh; overflow-y: auto; }
   .dock-controls { justify-content: center; }
   .tool-group { border-right: 0; }
@@ -2477,7 +2480,7 @@ body.lang-en .mag-meta-item.nowrap {
 }
 
 .diagram-labels {
-  margin: 0.32rem auto 0;
+  margin: 0.55rem auto 0;
   max-width: 96%;
   color: #e8d8b0;
   font-size: 0.76rem;
@@ -2494,8 +2497,8 @@ body.lang-en .mag-meta-item.nowrap {
 }
 
 .diagram-labels p {
-  margin: 0.25rem 0 0;
-  padding: 0.45rem 0.6rem;
+  margin: 0.4rem 0 0;
+  padding: 0.55rem 0.7rem;
   border-left: 2px solid rgba(237, 199, 115, 0.62);
   background: rgba(8, 20, 24, 0.58);
 }
