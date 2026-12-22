@@ -1772,12 +1772,12 @@
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(urlText).then(() => {
-          statusEl.textContent = `已複製播放清單網址至剪貼簿。`;
+          statusEl.textContent = siteLanguage === `en` ? `Playlist URL copied to the clipboard.` : `已複製播放清單網址至剪貼簿。`;
         }).catch(() => {
-          statusEl.textContent = `請直接選取上方網址文字進行複製。`;
+          statusEl.textContent = siteLanguage === `en` ? `Select and copy the URL shown above.` : `請直接選取上方網址文字進行複製。`;
         });
       } else {
-        statusEl.textContent = `請直接選取上方網址文字進行複製。`;
+        statusEl.textContent = siteLanguage === `en` ? `Select and copy the URL shown above.` : `請直接選取上方網址文字進行複製。`;
       }
     }
 
@@ -1787,7 +1787,7 @@
       if (!frame) return;
       const currentSrc = frame.getAttribute(`src`);
       frame.setAttribute(`src`, currentSrc);
-      if (statusEl) statusEl.textContent = `已重新載入 YouTube 播放清單播放器。`;
+      if (statusEl) statusEl.textContent = siteLanguage === `en` ? `YouTube playlist player reloaded.` : `已重新載入 YouTube 播放清單播放器。`;
     }
 
     const VIDEO_ITEMS = [
@@ -1943,6 +1943,11 @@
           node.nodeValue = `${leading}${SITE_EN.get(key)}${trailing}`;
         } else if (lang !== `en`) node.nodeValue = original;
       }
+      const previewOpen = !document.getElementById(`ebook-preview-shell`)?.classList.contains(`is-hidden`);
+      const previewToggle = document.getElementById(`ebook-toggle-label`);
+      const previewClose = document.querySelector(`#ebook-preview-shell .ebook-preview-bar button`);
+      if (previewToggle) previewToggle.textContent = siteLanguage === `en` ? (previewOpen ? `Close preview` : `Preview here`) : (previewOpen ? `收合預覽` : `站內預覽`);
+      if (previewClose) previewClose.textContent = siteLanguage === `en` ? `Close preview` : `收合預覽`;
       renderAnatomyPlate();
       renderSpecimens();
       const toggle = document.getElementById(`site-lang-toggle`);
@@ -1971,14 +1976,16 @@
 
       if (willShow) {
         shell.classList.remove(`is-hidden`);
-        if (previewLabel) previewLabel.textContent = targetPath;
+        if (previewLabel) previewLabel.textContent = siteLanguage === `en` ? `Interactive e-book preview` : `互動式電子書預覽`;
         frame.setAttribute(`src`, targetPath);
-        toggleLabel.textContent = `收合站內預覽`;
+        toggleLabel.textContent = siteLanguage === `en` ? `Close preview` : `收合預覽`;
       } else {
         shell.classList.add(`is-hidden`);
         frame.setAttribute(`src`, `about:blank`);
-        toggleLabel.textContent = `展開站內預覽`;
+        toggleLabel.textContent = siteLanguage === `en` ? `Preview here` : `站內預覽`;
       }
+      const closeButton = document.querySelector(`#ebook-preview-shell .ebook-preview-bar button`);
+      if (closeButton) closeButton.textContent = siteLanguage === `en` ? `Close preview` : `收合預覽`;
     }
 
     function initScrollReveals() {
