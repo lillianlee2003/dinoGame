@@ -20,22 +20,22 @@ environmental upheaval.
 
 5
 00:00:29,920 --> 00:00:35,150
-Traditional regular sea urchins have
-pentaradial symmetry to sense all around,
+Regular sea urchins have pentaradial
+symmetry, with no distinct front or back.
 
 6
 00:00:35,180 --> 00:00:39,230
-making directional travel very difficult.
+That makes directional travel difficult.
 As habitats deteriorated,
 
 7
 00:00:39,260 --> 00:00:43,950
 they had to burrow into sand to survive—
-yet a sphere cannot push through
+but a sphere cannot push through
 
 8
 00:00:43,980 --> 00:00:47,190
-high-resistance mud and sediment.
+dense mud and sediment.
 To break this barrier,
 
 9
@@ -295,17 +295,16 @@ a muscular pump called the ampulla.
 
 62
 00:04:39,799 --> 00:04:44,789
-Contracting like a syringe plunger,
-it forces hydraulic water pressure
+When the ampulla contracts,
+it pushes fluid into the tube foot,
 
 63
 00:04:44,819 --> 00:04:49,729
-outward to extend each tube foot,
-pressing its terminal sucker onto stone
+extending the foot so its sucker
+can grip the surface.
 
 64
 00:04:49,759 --> 00:04:54,649
-with negative suction.
 Thousands of tube feet act in concert—
 
 65
@@ -438,7 +437,7 @@ Deep ocean trenches blocked the way.
 
 92
 00:06:47,255 --> 00:06:51,545
-direct migration was severed.
+Direct migration was cut off.
 To bypass the deep ocean,
 
 93
@@ -556,7 +555,7 @@ they whip up steady micro-currents—
 
 116
 00:08:28,182 --> 00:08:31,612
-acting like a miniature jet ventilator
+acting like a tiny water pump
 
 117
 00:08:31,642 --> 00:08:36,032
@@ -570,7 +569,7 @@ Combining armored sunken grooves
 
 119
 00:08:40,382 --> 00:08:43,332
-with this microscopic air pump,
+with this microscopic water pump,
 suffocating mud turned into
 
 120
@@ -928,8 +927,8 @@ high-tech armored machines.
 
 193
 00:14:07,198 --> 00:14:12,528
-Taiwan's fossils unveil five survival
-systems. First: high-Mg calcite skeleton.
+Taiwan's fossils reveal five survival
+systems: first, a high-Mg calcite test.
 
 194
 00:14:12,578 --> 00:14:15,668
@@ -987,8 +986,8 @@ deep sunken grooves to block fine silt.
 205
 00:15:02,918 --> 00:15:08,068
 From hydraulic pumps to recessed shields,
-these stone imprints preserve the
+these stone imprints preserve a
 
 206
 00:15:08,098 --> 00:15:09,458
-a blueprint of ancient seas.
+record of ancient seas.

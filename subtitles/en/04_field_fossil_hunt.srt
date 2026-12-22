@@ -64,7 +64,7 @@ what pattern will appear?
 
 14
 00:01:12,867 --> 00:01:15,833
-Trace the lines in slowly—look!
+Trace the lines slowly—look!
 
 15
 00:01:15,833 --> 00:01:19,067

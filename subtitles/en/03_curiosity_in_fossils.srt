@@ -64,7 +64,7 @@ what pattern will appear?
 
 14
 00:01:08,367 --> 00:01:11,333
-Trace the lines in slowly—look!
+Trace the lines slowly—look!
 
 15
 00:01:11,333 --> 00:01:14,567
@@ -116,8 +116,8 @@ pieced together from small plates.
 
 25
 00:01:53,800 --> 00:01:58,600
-Its plates are made of calcite
-that contains magnesium.
+Its plates are made of
+high-magnesium calcite.
 
 26
 00:01:59,333 --> 00:02:02,967
@@ -205,8 +205,8 @@ a bulb called an ampulla.
 
 43
 00:03:07,533 --> 00:03:12,100
-When the ampulla squeezes fluid
-in, the tube foot stretches out.
+When the ampulla contracts,
+fluid pushes the tube foot out.
 
 44
 00:03:12,600 --> 00:03:17,467
