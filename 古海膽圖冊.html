@@ -1121,8 +1121,8 @@
 
           <div class="form-row">
             <div class="field-group">
-              <label for="ebook-path-input">電子書相對路徑（預設 ./ebook/index.html）</label>
-              <input type="text" id="ebook-path-input" value="./ebook/index.html" autocomplete="off">
+              <label for="ebook-path-input">電子書相對路徑（預設 ./index.html）</label>
+              <input type="text" id="ebook-path-input" value="./index.html" autocomplete="off">
             </div>
             <button type="button" class="btn btn-secondary" onclick="applyEbookPath()">套用路徑</button>
           </div>
@@ -1143,17 +1143,20 @@
         <div style="display: grid; gap: var(--space-sm);">
           <div class="label-cjk">GitHub Pages 靜態檔案配置示意</div>
           <pre class="repo-tree">repository-root/
-├── index.html          # 古海膽圖冊主站
-└── ebook/
-    ├── index.html      # 互動式 HTML 電子書入口
-    └── assets/         # 電子書插圖與樣式資源</pre>
-          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">若於本機或未放置 <code>ebook/index.html</code> 之環境測試，展開預覽時瀏覽器將顯示路徑未找到提示，上傳完整目錄至 GitHub Pages 即可正常運作。</p>
+├── index.html          # 互動式 HTML 電子書入口
+├── 古海膽圖冊.html     # 主站導覽頁
+├── assets/             # CSS 與朗讀程式
+├── data/               # 中英文書籍資料
+├── figures/            # 插圖與圖說
+├── pages/              # 掃描頁
+└── audio/              # 預錄朗讀</pre>
+          <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">若於本機或未放置 <code>index.html</code> 之環境測試，展開預覽時瀏覽器將顯示路徑未找到提示，上傳完整目錄至 GitHub Pages 即可正常運作。</p>
         </div>
       </div>
 
       <div id="ebook-preview-shell" class="ebook-preview-shell is-hidden">
         <div class="ebook-preview-bar">
-          <span>內嵌預覽：<code id="ebook-preview-label">./ebook/index.html</code></span>
+          <span>內嵌預覽：<code id="ebook-preview-label">./index.html</code></span>
           <button type="button" class="btn btn-tab" style="min-height: 36px;" onclick="toggleEbookPreview()">收合預覽</button>
         </div>
         <iframe id="ebook-preview-frame" class="ebook-iframe" title="古海膽圖冊互動式電子書預覽" src="about:blank"></iframe>
@@ -1818,11 +1821,11 @@
 
       const raw = input.value.trim();
       if (!raw) {
-        statusMsg.textContent = `請輸入相對路徑，例如 ./ebook/index.html。`;
+        statusMsg.textContent = `請輸入相對路徑，例如 ./index.html。`;
         return;
       }
       if (/^https?:/i.test(raw)) {
-        statusMsg.textContent = `建議填寫同網域相對路徑（如 ./ebook/index.html），以利 GitHub Pages 靜態串接。`;
+        statusMsg.textContent = `建議填寫同網域相對路徑（如 ./index.html），以利 GitHub Pages 靜態串接。`;
         return;
       }
 
@@ -1849,7 +1852,7 @@
       const previewLabel = document.getElementById(`ebook-preview-label`);
       if (!shell || !frame || !input || !toggleLabel) return;
 
-      const targetPath = input.value.trim() || `./ebook/index.html`;
+      const targetPath = input.value.trim() || `./index.html`;
       const willShow = shell.classList.contains(`is-hidden`);
 
       if (willShow) {

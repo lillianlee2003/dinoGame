@@ -1,6 +1,18 @@
 (function () {
   "use strict";
 
+  const ASSET_VERSION = "20261222-1";
+  function versionedAssetUrl(src) {
+    const raw = String(src || "").trim();
+    if (!raw || /^(?:data:|blob:|https?:\/\/)/i.test(raw)) return raw;
+    const hashAt = raw.indexOf("#");
+    const path = hashAt >= 0 ? raw.slice(0, hashAt) : raw;
+    const hash = hashAt >= 0 ? raw.slice(hashAt) : "";
+    if (path.includes(`v=${ASSET_VERSION}`)) return raw;
+    const joiner = path.includes("?") ? "&" : "?";
+    return `${path}${joiner}v=${ASSET_VERSION}${hash}`;
+  }
+
   const DATA_ZH = window.BOOK_DATA;
   const DATA_EN = window.BOOK_DATA_EN || null;
   if (!DATA_ZH || !Array.isArray(DATA_ZH.pages) || DATA_ZH.pages.length === 0) {
@@ -373,7 +385,7 @@
         lbBaseW = el.lightboxImg.clientWidth;
       }
     };
-    el.lightboxImg.src = src;
+    el.lightboxImg.src = versionedAssetUrl(src);
     el.lightboxCaption.textContent = caption || (isEn() ? "Plate Zoom View" : "圖版放大檢視");
     if (el.lbZoomLabel) el.lbZoomLabel.textContent = "100%";
     el.lightbox.hidden = false;
@@ -539,9 +551,9 @@
   function getImageSrc(pno) {
     const pad = String(pno).padStart(3, "0");
     if (state.useEnhanced && ENHANCED_SET.has(pno)) {
-      return `pages_enhanced/page_${pad}.jpg`;
+      return versionedAssetUrl(`pages_enhanced/page_${pad}.jpg`);
     }
-    return `pages/page_${pad}.jpg`;
+    return versionedAssetUrl(`pages/page_${pad}.jpg`);
   }
 
   function computeFitPageZoom(pagesInSpread) {
@@ -970,7 +982,7 @@
     else if (modeTag) extra = " plate-large";
     figBox.className = "mag-figure-frame" + extra;
     figBox.title = isEn() ? "Click image to zoom" : "點擊圖片可放大檢視";
-    figBox.innerHTML = `<img src="${escapeHtml(fig.src)}" alt="${escapeHtml(fig.caption || (isEn() ? "Plate" : "圖版"))}" loading="eager" />`;
+    figBox.innerHTML = `<img src="${escapeHtml(versionedAssetUrl(fig.src))}" alt="${escapeHtml(fig.caption || (isEn() ? "Plate" : "圖版"))}" loading="eager" decoding="async" fetchpriority="high" />`;
     const imgEl = figBox.querySelector("img");
     if (imgEl) {
       imgEl.addEventListener("load", () => {
@@ -979,7 +991,7 @@
     }
     figBox.addEventListener("click", (ev) => {
       ev.stopPropagation();
-      openLightbox(fig.src, fig.caption);
+      openLightbox(versionedAssetUrl(fig.src), fig.caption);
     });
     if (fig.show_caption && fig.caption) {
       const capEl = document.createElement("figcaption");
@@ -1080,13 +1092,13 @@
       const bcWrap = document.createElement("div");
       bcWrap.className = "mag-back-cover-wrap";
       const bcImg = document.createElement("img");
-      bcImg.src = fig.src;
+      bcImg.src = versionedAssetUrl(fig.src);
       bcImg.alt = fig.caption || (isEn() ? "Back Cover" : "封底");
       bcImg.title = isEn() ? "Click to zoom back cover" : "點擊放大檢視封底";
       bcImg.addEventListener("load", () => autoFitMagazinePages());
       bcImg.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        openLightbox(fig.src, fig.caption || (isEn() ? "Back Cover — Atlas of Fossil Sea Urchins" : "《黃大一博士捐贈海膽化石圖冊》原書封底"));
+        openLightbox(versionedAssetUrl(fig.src), fig.caption || (isEn() ? "Back Cover — Atlas of Fossil Sea Urchins" : "《黃大一博士捐贈海膽化石圖冊》原書封底"));
       });
       bcWrap.appendChild(bcImg);
       const colophonTxt = ed.colophon || (isEn() ? "R111 Laboratory, Department of Geosciences, National Taiwan University" : "國立臺灣大學地質科學系 R111 研究室");
@@ -1102,13 +1114,13 @@
       const fig = (ed.figures && ed.figures[0]) || { src: "figures/fig_p001.jpg", caption: ed.heading };
       const img = document.createElement("img");
       img.className = "mag-cover-art";
-      img.src = fig.src;
+      img.src = versionedAssetUrl(fig.src);
       img.alt = ed.heading || (isEn() ? "Atlas of Fossil Sea Urchins Donated by Dr. Huang Dayi" : "黃大一博士捐贈海膽化石圖冊");
       img.title = isEn() ? "Click to zoom cover artwork" : "點擊放大封面原畫";
       img.addEventListener("load", () => autoFitMagazinePages());
       img.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        openLightbox(fig.src, ed.heading);
+        openLightbox(versionedAssetUrl(fig.src), ed.heading);
       });
       wrap.appendChild(img);
 
@@ -1204,7 +1216,7 @@
         const artWrap = document.createElement("div");
         artWrap.className = "mag-toc-art";
         const artImg = document.createElement("img");
-        artImg.src = ed.figures[0].src;
+        artImg.src = versionedAssetUrl(ed.figures[0].src);
         artImg.alt = isEn() ? "Watercolor illustration of fossil sea urchin" : "古海膽水彩插圖";
         artImg.title = isEn() ? "Click to zoom (up to 400%)" : "點擊放大（滾輪可縮放至 400%）";
         artImg.addEventListener("load", () => autoFitMagazinePages());
@@ -1289,7 +1301,7 @@
       if (ed.glossary_watermark && ed.glossary_watermark.src) {
         const uWrap = document.createElement("div");
         uWrap.className = "mag-glossary-urchin-wrap";
-        uWrap.innerHTML = `<img class="mag-glossary-urchin-bg" src="${escapeHtml(ed.glossary_watermark.src)}" alt="${escapeHtml(ed.glossary_watermark.alt || "海膽化石插圖")}" loading="eager" />`;
+        uWrap.innerHTML = `<img class="mag-glossary-urchin-bg" src="${escapeHtml(versionedAssetUrl(ed.glossary_watermark.src))}" alt="${escapeHtml(ed.glossary_watermark.alt || "海膽化石插圖")}" loading="eager" />`;
         const uImg = uWrap.querySelector("img");
         if (uImg) uImg.addEventListener("load", () => autoFitMagazinePages());
         inner.appendChild(uWrap);
@@ -1370,14 +1382,14 @@
             <div class="mag-qr-title">${escapeHtml(ed.qr_card.title || "")}</div>
             <a class="mag-qr-link" href="${escapeHtml(ed.qr_card.url || "#")}" target="_blank" rel="noopener noreferrer">${escapeHtml(ed.qr_card.hint || (isEn() ? "Click to listen" : "點擊收聽"))}</a>
           </div>
-          <img class="mag-qr-img" src="${escapeHtml(ed.qr_card.image)}" alt="${isEn() ? "Audio guide QR code" : "語音解說二維碼"}" title="${isEn() ? "Click to enlarge QR code" : "點擊放大掃描二維碼"}" />
+          <img class="mag-qr-img" src="${escapeHtml(versionedAssetUrl(ed.qr_card.image))}" alt="${isEn() ? "Audio guide QR code" : "語音解說二維碼"}" title="${isEn() ? "Click to enlarge QR code" : "點擊放大掃描二維碼"}" />
         `;
         const qrImgEl = qrCard.querySelector(".mag-qr-img");
         if (qrImgEl) {
           qrImgEl.addEventListener("load", () => autoFitMagazinePages());
           qrImgEl.addEventListener("click", (ev) => {
             ev.stopPropagation();
-            openLightbox(ed.qr_card.image, `${ed.qr_card.kicker || ""}${ed.qr_card.title || ""}`);
+            openLightbox(versionedAssetUrl(ed.qr_card.image), `${ed.qr_card.kicker || ""}${ed.qr_card.title || ""}`);
           });
         }
         inner.appendChild(qrCard);
@@ -1414,7 +1426,7 @@
       if (pno === 99 && ed.bib_corner_fig && ed.bib_corner_fig.src) {
         const bibWrap = document.createElement("div");
         bibWrap.className = "mag-bib-urchin-wrap";
-        bibWrap.innerHTML = `<img class="mag-bib-corner-urchin" src="${escapeHtml(ed.bib_corner_fig.src)}" alt="${escapeHtml(ed.bib_corner_fig.alt || "五孔沙錢海膽化石插圖")}" loading="eager" />`;
+        bibWrap.innerHTML = `<img class="mag-bib-corner-urchin" src="${escapeHtml(versionedAssetUrl(ed.bib_corner_fig.src))}" alt="${escapeHtml(ed.bib_corner_fig.alt || "五孔沙錢海膽化石插圖")}" loading="eager" />`;
         const bImg = bibWrap.querySelector("img");
         if (bImg) bImg.addEventListener("load", () => autoFitMagazinePages());
         inner.appendChild(bibWrap);
@@ -1427,7 +1439,7 @@
         sigRow.innerHTML = `
           <span class="mag-p05-page-mark">${escapeHtml(bookPgLabel)}</span>
           <div class="mag-p05-sig-right">
-            <img class="mag-sig-img" src="${escapeHtml(ed.signature.image)}" alt="${escapeHtml(ed.signature.alt || "李蓮英")}" />
+            <img class="mag-sig-img" src="${escapeHtml(versionedAssetUrl(ed.signature.image))}" alt="${escapeHtml(ed.signature.alt || "李蓮英")}" />
             <span class="mag-p05-sig-date">${escapeHtml(ed.signature.date || "")}</span>
           </div>
         `;
@@ -1835,7 +1847,7 @@
   function animateFlipTo(targetPage, direction, keepSpeaking, tocSourcePage = null) {
     if (state.isFlipping || targetPage === null || targetPage === state.page) return;
     rememberTocPage(targetPage, tocSourcePage);
-    if (!keepSpeaking) stopSpeech();
+    stopSpeech();
     playPageFlipSound();
     state.isFlipping = true;
 
@@ -2167,7 +2179,7 @@
         card.className = "thumb-card";
         card.dataset.page = String(p.page);
         const pad = String(p.page).padStart(3, "0");
-        card.innerHTML = `<img loading="lazy" src="pages/page_${pad}.jpg" alt="${escapeHtml(formatCleanBookPage(p.page))}"/><div class="thumb-num">${escapeHtml(formatCleanBookPage(p.page))}</div>`;
+        card.innerHTML = `<img loading="lazy" decoding="async" src="${escapeHtml(versionedAssetUrl(`pages/page_${pad}.jpg`))}" alt="${escapeHtml(formatCleanBookPage(p.page))}"/><div class="thumb-num">${escapeHtml(formatCleanBookPage(p.page))}</div>`;
         card.addEventListener("click", () => {
           goToPage(p.page);
           setSidebarOpen(false);
@@ -2641,6 +2653,9 @@
     stopAudioPlayer();
     state.tts.speaking = false;
     state.tts.paused = false;
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
     state.tts.ttsMode = "idle";
     state.tts.subChunks = [];
     state.tts.subIndex = 0;
