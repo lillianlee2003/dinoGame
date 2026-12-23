@@ -766,6 +766,8 @@
       html:lang(zh) table.monograph-table tbody td {text-wrap:balance}
     }
   </style>
+  <link href="assets/museum/gallery.css?v=1" rel="stylesheet">
+  <script defer src="assets/museum/gallery.js?v=1"></script>
 </head>
 <body>
   <div class="language-bar"><button id="site-lang-toggle" class="btn btn-secondary site-lang-toggle" type="button" aria-label="Switch site language">English</button></div>
@@ -783,6 +785,8 @@
           <a href="#specimens"><span class="index-num">03</span>館藏標本</a>
           <a href="#media"><span class="index-num">04</span>影音專區</a>
           <a href="#ebook"><span class="index-num">05</span>電子書專區</a>
+          <a href="#museum"><span class="index-num">06</span><span id="museum-nav">玩石家博物館</span></a>
+          <a href="#classroom"><span class="index-num">07</span><span id="classroom-nav">遠端教室</span></a>
         </nav>
       </div>
     </header>
@@ -1180,6 +1184,9 @@
       </div>
     </section>
 
+    <section id="museum" class="chapter" aria-labelledby="museum-nav"></section>
+    <section id="classroom" class="chapter" aria-labelledby="classroom-nav"></section>
+    <dialog id="specimen-window" aria-labelledby="case-title"></dialog>
     <!-- COLOPHON / SOURCES -->
     <footer class="colophon">
       <div class="label-mono">SOURCES & CURATORIAL NOTE</div>
