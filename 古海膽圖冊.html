@@ -712,16 +712,69 @@
         scroll-behavior: auto !important;
       }
     }
+      .language-bar {max-width:1320px;margin:auto;padding:1rem 4% 0;display:flex;justify-content:flex-end}
+    .language-bar .site-lang-toggle {position:static;box-shadow:none;min-height:44px}
+    header.folio-header {grid-template-columns:minmax(0,1fr);padding-top:1rem}
+    .display-title {font-size:clamp(2.05rem,5vw,4.65rem);line-height:1.23}
+    .alternate-title {font:500 clamp(1.12rem,2.3vw,1.8rem)/1.45 var(--font-serif,serif);color:var(--secondary);margin:.4rem 0 1rem;letter-spacing:.02em}
+    h1,h2,h3,h4,.alternate-title,.subhead-moss,.btn,.index-nav a {text-wrap:balance;line-break:strict}
+    p,li,figcaption {text-wrap:pretty;line-break:strict}
+    .index-nav a {white-space:nowrap}
+    .btn.video-select-button {display:grid;grid-template-columns:2.4ch minmax(0,1fr);justify-content:start;text-align:left;align-items:baseline;white-space:normal;text-wrap:pretty;line-height:1.45;padding:.8rem 1rem}
+    .btn.video-select-button>* {justify-self:start}
+    .plate-key {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.55rem;margin:1rem 0}
+    .plate-key button {font:inherit;line-height:1.4;display:flex;text-align:left;align-items:center;gap:.6rem;background:transparent;color:inherit;border:1px solid var(--outline-variant);border-radius:5px;padding:.65rem;min-height:46px;cursor:pointer}
+    .plate-key button[aria-pressed=true],.plate-key button:hover {background:var(--surface-container-high);border-color:var(--secondary)}
+    html:lang(en) :is(h1,h2,h3,.hero-title,.specimen-title) {text-wrap:balance;hyphens:manual}
+    html:lang(en) :is(.specimen-title,.specimen-latin) {font-family:Georgia,serif}
+    html:lang(en) .plate-key button,html:lang(en) .btn {font-family:Arial,sans-serif}
+    .plate-key b {color:var(--secondary);padding:0 .2rem}
+    .hotspot-node.narrating .ring {fill:#ffe29b;stroke:#993912;stroke-width:2.4;filter:drop-shadow(0 0 5px #f0c34d)}
+    .hotspot-node text {fill:#20291d}
+    .anatomy-list,#stop-part[hidden] {display:none}
+    .plate-svg {display:block;margin:auto;height:auto}
+    .locality-pin text {fill:var(--on-surface)}
+    .locality-pin.is-active text {fill:#9f3720;font-weight:bold}
+    .locality-pin line {stroke:#847e6a}
+    #stop-part {margin-bottom:1rem}
+    .plate-frame {min-width:0}
+    @media(max-width:640px){.language-bar{padding:.8rem 1rem 0}.index-nav a{white-space:normal}.btn.video-select-button{padding:.7rem .5rem}.plate-frame{padding:.65rem}}
+    .folio-header .display-title {max-width:none}
+    :lang(en) {word-break:normal;line-break:auto}
+    .plate-frame,.washi-card,.plate-key button,.btn,.specimen-card,.specimen-title {overflow-wrap:anywhere;min-width:0}
+    @media (max-width:650px){.plate-svg{min-height:0!important}.plate-key button{font-size:1rem}}
+    .hotspot-node.narrating circle.ring {fill:#ffdf90;stroke:#9b421e;stroke-width:2.6}
+    .index-nav a,.btn {text-wrap:balance}
+    .reveal-section {transform:none;opacity:1}
+    .language-bar {position:relative;z-index:1}
+    .language-bar button {touch-action:manipulation;transition:none}
+    /* V05 compact comparison. Preserve all three column headings. */
+    .plate-caption-bar {flex-wrap:wrap;align-items:baseline}
+    .plate-caption-bar>:first-child {flex:1 1 14rem}
+    .plate-caption-bar>.label-mono {white-space:nowrap;flex:none}
+    .table-wrap {min-width:0}
+    table.monograph-table thead th {white-space:normal}
+    @media(max-width:600px){
+      table.monograph-table {display:block}
+      table.monograph-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      table.monograph-table tbody {display:block}
+      table.monograph-table tbody tr {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:.65rem .25rem;gap:.4rem 1rem;border-bottom:var(--rule-linen)}
+      table.monograph-table tbody td {text-wrap:pretty;border:0;padding:0;line-height:1.55;overflow-wrap:anywhere}
+      table.monograph-table tbody td:first-child {grid-column:1/-1;font-size:1.04rem}
+      table.monograph-table tbody td[data-col]::before {display:block;content:attr(data-col);color:var(--secondary);font-weight:650;font-size:.91rem;margin-bottom:.22rem}
+      .plate-caption-bar .label-mono {margin-inline-start:auto}
+      html:lang(zh) table.monograph-table tbody td {text-wrap:balance}
+    }
   </style>
 </head>
 <body>
-  <button id="site-lang-toggle" class="btn btn-secondary site-lang-toggle" type="button" aria-label="Switch site language">English</button>
+  <div class="language-bar"><button id="site-lang-toggle" class="btn btn-secondary site-lang-toggle" type="button" aria-label="Switch site language">English</button></div>
   <main class="page-grid">
     <!-- HEADER / FOLIO COVER -->
     <header class="folio-header">
       <div>
         <div class="label-mono">ECHINOIDEA FOSSIL MONOGRAPH · TAIWAN</div>
-        <h1 class="display-title">古海膽圖冊</h1>
+        <h1 class="display-title">臺灣古海膽圖冊</h1><div class="alternate-title" lang="en">Atlas of Fossil Sea Urchins of Taiwan</div>
         <p class="subhead-moss">古海膽演化特徵、解剖構造與臺灣 WSJE 館藏標本圖譜</p>
         <p class="lede-copy">本圖冊聚焦棘皮動物門海膽綱的骨骼構造與演化分異，結合臺灣各地層採集之 WSJE 系列海膽化石標本、影音播放清單與互動式電子書串接，供自然史研究與科普閱覽使用。</p>
         <nav class="index-nav" aria-label="圖冊章節導覽">
@@ -732,7 +785,6 @@
           <a href="#ebook"><span class="index-num">05</span>電子書專區</a>
         </nav>
       </div>
-      <div class="seal-stamp" aria-hidden="true">臺灣古海膽圖錄</div>
     </header>
 
     <!-- KEY METRICS -->
@@ -741,7 +793,7 @@
         <article class="washi-card">
           <div class="label-mono">K–Pg SURVIVAL · ~66 MA</div>
           <div class="metric-val">白堊紀末大滅絕存續</div>
-          <p class="metric-note">歪形海膽藉由潛沙與潛泥棲位避過表層生態浩劫，於新生代迅速擴展。</p>
+          <p class="metric-note">歪形海膽在新生代逐漸多樣化，許多種類能潛入砂泥中生活。</p>
         </article>
         <article class="washi-card">
           <div class="label-mono">CLYPEASTER RADIATION</div>
@@ -779,7 +831,7 @@
             <tbody>
               <tr>
                 <td><strong>體殼對稱性</strong></td>
-                <td>五輻對稱，呈圓球或半球形</td>
+                <td>五輻對稱，常呈球形或半球形</td>
                 <td>兩側對稱疊加於五輻構造之上，具前後軸向</td>
               </tr>
               <tr>
@@ -790,7 +842,7 @@
               <tr>
                 <td><strong>攝食構造</strong></td>
                 <td>發達五齒亞里斯多德提燈，刮食硬底藻類</td>
-                <td>多數心形海膽退化提燈，改以有機碎屑沉積物為食</td>
+                <td>成年心形海膽沒有提燈，主要攝取沉積物中的有機質</td>
               </tr>
               <tr>
                 <td><strong>步帶與呼吸</strong></td>
@@ -917,7 +969,9 @@
           </div>
 
           <div>
-            <div class="label-cjk" style="margin-bottom: var(--space-xs);">點選構造項目切換圖版焦點</div>
+            <div class="label-cjk" style="margin-bottom: var(--space-xs);">點選編號，聆聽構造說明</div>
+            <button type="button" class="btn btn-secondary" id="stop-part" hidden onclick="endPartReading()">停止朗讀</button>
+            <span role="status" id="part-status"></span>
             <div class="anatomy-list" id="anatomy-selector-list"></div>
           </div>
         </div>
@@ -941,7 +995,7 @@
 
       <div class="washi-card">
         <div class="label-cjk">科學判讀說明</div>
-        <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem; color: var(--on-surface-variant);">各地點係依臺灣由北至南地理排列，並非演化先後或地層年代排序；「呼吸瓣帶」為便於科普之稱呼，正式分類與產地層位出版前仍須逐件核對採集紀錄卡。</p>
+        <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem; color: var(--on-surface-variant);">各地點係依臺灣由北至南地理排列，並非演化先後或地層年代排序；「呼吸瓣帶」為便於科普之稱呼，正式分類與產地層位仍須逐件核對採集紀錄卡。</p>
       </div>
 
       <div class="catalogue-layout">
@@ -976,7 +1030,7 @@
           <!-- Taiwan Geological Schematic Map -->
           <div class="plate-frame">
             <div class="label-mono">LOCALITY SCHEMATIC · NORTH TO SOUTH</div>
-            <svg class="plate-svg" style="min-height: 300px;" viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="臺灣古海膽主要標本產地分佈示意圖">
+            <svg class="plate-svg" style="min-height: 300px;" viewBox="-36 0 396 338" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="臺灣古海膽主要標本產地分佈示意圖">
               <rect x="0" y="0" width="320" height="360" fill="var(--surface-plate)"/>
               <!-- Subtle coordinate grid -->
               <g stroke="var(--outline-variant)" stroke-width="0.6" stroke-dasharray="3 3">
@@ -1056,7 +1110,6 @@
           <div class="label-mono">CHAPTER 04 · VIDEO MONOGRAPH</div>
           <h2 class="chapter-title">影音專區：古海膽科普播放清單</h2>
         </div>
-        <span class="tag-square">LIST ID: PLZRwx_d78M8E</span>
       </div>
 
       <div class="split-asymmetric">
@@ -1073,7 +1126,6 @@
           </div>
           <div class="plate-caption-bar">
             <span id="video-caption">第 1 部｜臺灣古海膽｜從海底到化石</span>
-            <span class="label-mono">16:9 EMBED</span>
           </div>
         </div>
 
@@ -1083,20 +1135,6 @@
             <h3 style="font-family: var(--font-headline); font-weight: 600; margin: var(--space-xs) 0;">選擇影片</h3>
             <p style="margin: 0 0 var(--space-md); font-size: 0.9375rem; color: var(--on-surface-variant);">選取任一影片播放；每部播完即停止，不會自動連播。</p>
             <div id="video-select-list" class="video-select-list" role="listbox" aria-label="選擇古海膽影片"></div>
-            <div class="label-mono" style="margin-top:.8rem">ORIGINAL PLAYLIST</div>
-            <h3 style="font-family: var(--font-headline); font-weight: 600; margin: var(--space-xs) 0;">原始播放清單</h3>
-            <div class="code-readout" id="yt-url-readout">https://www.youtube.com/playlist?list=PLZRwx_d78M8E</div>
-            <div class="button-row" style="margin-top: var(--space-sm);">
-              <button type="button" class="btn btn-primary" onclick="copyPlaylistUrl()">
-                <i data-lucide="copy" aria-hidden="true"></i>
-                複製播放清單網址
-              </button>
-              <button type="button" class="btn btn-secondary" onclick="reloadPlaylistEmbed()">
-                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
-                重新載入播放器
-              </button>
-            </div>
-            <p class="inline-feedback" id="yt-copy-status" aria-live="polite" style="margin-top: var(--space-xs);"></p>
           </div>
 
           <div class="washi-card">
@@ -1118,7 +1156,7 @@
           <div class="label-mono">CHAPTER 05 · INTERACTIVE HTML E-BOOK</div>
           <h2 class="chapter-title">電子書專區：互動式數位圖鑑串接</h2>
         </div>
-        <span class="tag-square">GITHUB PAGES READY</span>
+
       </div>
 
       <div class="split-asymmetric">
@@ -1160,7 +1198,7 @@
             id: `calcite`,
             badge: `STRUCTURE · 01`,
             title: `高鎂方解石內骨骼`,
-            en: `High-Mg Calcite Test`,
+            en: `High-magnesium calcite test`,
             desc: `海膽活體時硬殼外側包覆表皮膜，屬於真正的內骨骼。結晶時鎂原子進入碳酸鈣晶格，提高抗壓強度，使骨板縫合與殼疣得以於地層中長期保存。`,
             evidence: `化石證據層級：硬殼骨板與晶體結構可直接於化石觀察`,
             cx: 132, cy: 118
@@ -1178,7 +1216,7 @@
             id: `apical`,
             badge: `STRUCTURE · 03`,
             title: `頂系與篩板`,
-            en: `Apical System & Madreporite`,
+            en: `Apical system and madreporite`,
             desc: `位於反口面中央頂端，包含生殖板、生殖孔與具微水孔的篩板。篩板為水管系統的入口之一，調節體內液體循環以驅動管足活動。`,
             evidence: `化石證據層級：頂系骨板、生殖孔數目與篩板微孔可於保存良好標本中辨識`,
             cx: 230, cy: 84
@@ -1187,7 +1225,7 @@
             id: `tubercle`,
             badge: `STRUCTURE · 04`,
             title: `殼疣與球窩關節`,
-            en: `Tubercles & Ball-and-Socket`,
+            en: `Tubercles and spine joints`,
             desc: `體殼表面的圓突結節即為棘刺基部之球窩關節，使活體棘刺得以多方向擺動防衛與輔助移動；死亡後棘刺脫落，化石上則留下清晰的一級與次級殼疣。`,
             evidence: `化石證據層級：殼疣排列與大小分級為種別鑑定重要依據`,
             cx: 320, cy: 158
@@ -1523,6 +1561,57 @@
       </svg>`;
     }
 
+    let readingPart = null;
+    function endPartReading() {
+      if (!readingPart) return;
+      const active = readingPart;
+      readingPart = null;
+      if (active instanceof HTMLAudioElement) {
+        active.onplaying = active.onerror = active.onended = null;
+        active.pause();
+        active.removeAttribute("src");
+      } else window.speechSynthesis?.cancel();
+      document.querySelectorAll('.narrating').forEach(n => n.classList.remove('narrating'));
+      document.querySelector('#stop-part').hidden = true;
+    }
+    function readPart(index) {
+      endPartReading();
+      const item = ANATOMY_PLATES[activePlateKey].items[index];
+      const en = siteLanguage === 'en';
+      const msg = document.querySelector('#part-status');
+      const error = () => { msg.textContent = en ? 'Speech unavailable. Check your device voices.' : '語音暫時無法使用，請檢查裝置語音。'; };
+      msg.textContent = '';
+      const mark = document.querySelectorAll('.hotspot-node')[index];
+      const track = new Audio('./assets/voice-v05/' + (en ? 'en' : 'zh') + '_site_' + activePlateKey + '_' + index + '.mp3');
+      readingPart = track;
+      track.onplaying = () => { if (readingPart === track) mark.classList.add('narrating'); };
+      track.onended = () => { if (readingPart === track) endPartReading(); };
+      track.onerror = () => {
+        if (readingPart !== track) return;
+        endPartReading();
+        if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return error();
+        speakSiteFallback(item, en, mark, error);
+      };
+      document.querySelector('#stop-part').hidden = false;
+      track.play().catch(() => track.onerror?.());
+    }
+    function speakSiteFallback(item, en, mark, error) {
+      const phrase = [en ? item.en : item.title, translateSiteText(item.desc), translateSiteText(item.evidence)].join(en ? '. ' : '。').replace(/([.。])[.。]/g,'$1');
+      const u = new SpeechSynthesisUtterance(en ? phrase : phrase.replace(/殼/g,"咳").replace(/疣/g,"由"));
+      u.lang = en ? 'en-US' : 'zh-TW';
+      readingPart = u;
+      u.onstart = () => { if (readingPart === u) mark.classList.add('narrating'); };
+      u.onend = u.onerror = e => {
+        if (readingPart !== u) return;
+        mark.classList.remove('narrating');
+        document.querySelector('#stop-part').hidden = true;
+        readingPart = null;
+        if (e.type === 'error') error();
+      };
+      document.querySelector('#stop-part').hidden = false;
+      window.speechSynthesis.speak(u);
+    }
+    window.addEventListener('pagehide', endPartReading);
     function renderAnatomyPlate() {
       const plate = ANATOMY_PLATES[activePlateKey];
       const stage = document.getElementById(`anatomy-svg-stage`);
@@ -1531,7 +1620,10 @@
       const codeEl = document.getElementById(`anatomy-plate-code`);
       if (!plate || !stage || !list || !captionEl || !codeEl) return;
 
-      captionEl.textContent = translateSiteText(plate.caption);
+      endPartReading();
+      document.querySelector('#stop-part').textContent = siteLanguage === 'en' ? 'Stop reading' : '停止朗讀';
+      document.querySelector('#part-status').textContent = '';
+      captionEl.textContent = translateSiteText(plate.caption).replace(/^Plate II-[ABC] *[|] *|^圖版 II-[ABC]｜/i,'');
       codeEl.textContent = plate.code;
 
       let illustrationMarkup = ``;
@@ -1565,7 +1657,6 @@
             <circle cx="332" cy="184" r="4" fill="var(--surface-plate)"/>
             <line x1="336" y1="184" x2="388" y2="180"/>
           </g>
-          <text x="24" y="324" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">比例示意 · 正形海膽切面及殼表構造（活體內部構造屬科學示意）</text>
         `;
       } else if (activePlateKey === `irregular`) {
         illustrationMarkup = `
@@ -1590,7 +1681,6 @@
           <path d="M 156,162 C 156,222 194,244 230,244 C 266,244 304,222 304,162"
                 fill="none" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="2 3"/>
           <circle cx="230" cy="144" r="5" fill="var(--outline)"/>
-          <text x="24" y="324" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">比例示意 · 歪形海膽反口面瓣帶與潛沙適應特徵整合圖版</text>
         `;
       } else {
         illustrationMarkup = `
@@ -1615,7 +1705,6 @@
           </g>
           <!-- Plate suture below -->
           <path d="M 164,230 L 210,230 L 230,214 L 250,230 L 296,230" fill="none" stroke="var(--outline)" stroke-width="1.6"/>
-          <text x="24" y="324" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">科學示意 · 骨板立體網孔與高鎂方解石晶格（橘紅節點示鎂離子置換）</text>
         `;
       }
 
@@ -1624,18 +1713,28 @@
         const itemLabel = siteLanguage === `en` ? item.en : item.title;
         return `<g class="hotspot-node ${isActive ? `is-active` : ``}" onclick="selectAnatomyPart(${idx})" onkeydown="handleKeyAction(event, function(){ selectAnatomyPart(${idx}); })" tabindex="0" role="button" aria-label="${itemLabel}">
           <circle class="ring" cx="${item.cx}" cy="${item.cy}" r="14" fill="var(--surface-plate)" stroke="var(--secondary)" stroke-width="1.5"/>
-          <circle class="dot" cx="${item.cx}" cy="${item.cy}" r="4.5" fill="var(--secondary)"/>
-          <text x="${item.cx + 18}" y="${item.cy + 4}" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11" font-weight="600">${itemLabel}</text>
+          <text x="${item.cx}" y="${item.cy + 4.6}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">${idx+1}</text>
         </g>`;
       }).join(``);
 
-      stage.innerHTML = `<svg class="plate-svg" viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${plate.caption}">
+      stage.innerHTML = `<svg class="plate-svg" viewBox="44 14 372 304" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${translateSiteText(plate.caption)}">
         <rect x="0" y="0" width="460" height="340" fill="var(--surface-plate)"/>
         <rect x="10" y="10" width="440" height="320" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
         ${illustrationMarkup}
         ${nodesMarkup}
       </svg>`;
 
+      const key = document.createElement("div");
+      key.className = "plate-key";
+      plate.items.forEach((item,i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-pressed", String(i === activePartIndex));
+        button.innerHTML = `<b>${i+1}</b><span>${siteLanguage === "en" ? item.en : item.title}</span>`;
+        button.onclick = () => selectAnatomyPart(i);
+        key.append(button);
+      });
+      stage.append(key);
       list.innerHTML = plate.items.map((item, idx) => {
         const isSelected = idx === activePartIndex;
         return `<button type="button" class="anatomy-btn" aria-selected="${isSelected}" onclick="selectAnatomyPart(${idx})">
@@ -1676,8 +1775,12 @@
     function selectAnatomyPart(index) {
       const plate = ANATOMY_PLATES[activePlateKey];
       if (!plate || index < 0 || index >= plate.items.length) return;
+      const parent = document.activeElement?.parentNode;
+      const focus = document.activeElement?.matches(".hotspot-node") ? ".hotspot-node" : parent?.matches(".plate-key") ? ".plate-key button" : ".anatomy-btn";
       activePartIndex = index;
       renderAnatomyPlate();
+      document.querySelectorAll(focus)[index]?.focus({preventScroll:true});
+      readPart(index);
     }
 
     function renderSpecimens() {
@@ -1693,11 +1796,11 @@
         return `<button type="button" class="specimen-card" aria-selected="${isSelected}" onclick="selectSpecimen('${spec.id}')">
           <div class="specimen-thumb">${buildSpecimenSvg(spec.svgType, false)}</div>
           <div class="label-mono">${spec.id}</div>
-          <h3 class="specimen-title">${translateSiteText(spec.name)}</h3>
-          <p class="specimen-latin">${spec.latin}</p>
+          <h3 class="specimen-title" style="${translateSiteText(spec.name) === spec.latin ? 'font-style:italic' : ''}">${translateSiteText(spec.name)}</h3>
+          <p class="specimen-latin" ${translateSiteText(spec.name) === spec.latin ? 'hidden' : ''}>${spec.latin}</p>
           <div class="specimen-meta">
             <span>${translateSiteText(spec.locality.split(`（`)[0])}</span>
-            <span>${spec.size}</span>
+            <span>${translateSiteText(spec.size)}</span>
           </div>
         </button>`;
       }).join(``);
@@ -1723,11 +1826,15 @@
       if (idEl) idEl.textContent = spec.id;
       if (groupEl) groupEl.textContent = translateSiteText(spec.groupLabel);
       if (nameEl) nameEl.textContent = translateSiteText(spec.name);
-      if (latinEl) latinEl.textContent = spec.latin;
+      if (latinEl) {
+        latinEl.textContent = spec.latin;
+        latinEl.hidden = nameEl.textContent === spec.latin;
+        nameEl.style.fontStyle = latinEl.hidden ? "italic" : "";
+      }
       if (svgBox) svgBox.innerHTML = buildSpecimenSvg(spec.svgType, true);
       if (locEl) locEl.textContent = translateSiteText(spec.locality);
-      if (sizeEl) sizeEl.textContent = spec.size;
-      if (envEl) envEl.textContent = siteLanguage === `en` ? `Habitat: ${translateSiteText(spec.env)}` : spec.env;
+      if (sizeEl) sizeEl.textContent = translateSiteText(spec.size);
+      if (envEl) envEl.textContent = siteLanguage === `en` ? `${translateSiteText(spec.env)}` : spec.env;
       if (descEl) descEl.textContent = translateSiteText(spec.desc);
       if (noteEl) noteEl.textContent = siteLanguage === `en` ? `Atlas note: ${translateSiteText(spec.note)}` : `圖鑑註記：${spec.note}`;
 
@@ -1764,39 +1871,13 @@
       renderSpecimens();
     }
 
-    function copyPlaylistUrl() {
-      const readout = document.getElementById(`yt-url-readout`);
-      const statusEl = document.getElementById(`yt-copy-status`);
-      if (!readout || !statusEl) return;
-      const urlText = readout.textContent.trim();
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(urlText).then(() => {
-          statusEl.textContent = siteLanguage === `en` ? `Playlist URL copied to the clipboard.` : `已複製播放清單網址至剪貼簿。`;
-        }).catch(() => {
-          statusEl.textContent = siteLanguage === `en` ? `Select and copy the URL shown above.` : `請直接選取上方網址文字進行複製。`;
-        });
-      } else {
-        statusEl.textContent = siteLanguage === `en` ? `Select and copy the URL shown above.` : `請直接選取上方網址文字進行複製。`;
-      }
-    }
-
-    function reloadPlaylistEmbed() {
-      const frame = document.getElementById(`yt-playlist-frame`);
-      const statusEl = document.getElementById(`yt-copy-status`);
-      if (!frame) return;
-      const currentSrc = frame.getAttribute(`src`);
-      frame.setAttribute(`src`, currentSrc);
-      if (statusEl) statusEl.textContent = siteLanguage === `en` ? `YouTube playlist player reloaded.` : `已重新載入 YouTube 播放清單播放器。`;
-    }
-
     const VIDEO_ITEMS = [
-      { id: `RDDILtxGw3c`, zh: `臺灣古海膽｜從海底到化石`, en: `Taiwan Fossil Sea Urchins | From Seafloor to Fossils` },
-      { id: `1GdxcGiAhs4`, zh: `臺灣古海膽｜化石裡的生存密碼`, en: `Taiwan Fossil Sea Urchins | Survival Secrets in Fossils` },
-      { id: `r2ea4Z2uqGM`, zh: `臺灣古海膽｜走進化石好奇心`, en: `Taiwan Fossil Sea Urchins | Discovering Fossil Stories` },
+      { id: `RDDILtxGw3c`, zh: `臺灣古海膽｜從海底到化石`, en: `Fossil Sea Urchins of Taiwan | From Seafloor to Fossil` },
+      { id: `1GdxcGiAhs4`, zh: `臺灣古海膽｜化石裡的生存密碼`, en: `Fossil Sea Urchins of Taiwan | Survival Secrets in Fossils` },
+      { id: `r2ea4Z2uqGM`, zh: `臺灣古海膽｜走進化石好奇心`, en: `Fossil Sea Urchins of Taiwan | Exploring Fossils` },
       { id: `rXRkuBsQeXQ`, zh: `短片 1/3｜野外尋寶與石頭裡的花片`, en: `Short 1/3 | Fossil Hunting and Petals in Stone` },
       { id: `6rPbOvk1MUU`, zh: `短片 2/3｜海膽的走路與覓食祕密`, en: `Short 2/3 | How Sea Urchins Walk and Feed` },
-      { id: `RNIudGlGy8k`, zh: `短片 3/3｜海底捉迷藏與輪到你說故事`, en: `Short 3/3 | Hide-and-Seek on the Seafloor` },
+      { id: `RNIudGlGy8k`, zh: `短片 3/3｜海底捉迷藏與輪到你說故事`, en: `Short 3/3 | Seafloor Hide-and-Seek and Your Turn to Tell a Story` },
     ];
     let selectedVideoIndex = 0;
     let siteLanguage = `zh`;
@@ -1806,7 +1887,8 @@
       const caption = document.getElementById(`video-caption`);
       if (!item || !frame) return;
       selectedVideoIndex = index;
-      frame.src = `https://www.youtube.com/embed/${item.id}?rel=0`;
+      const nextURL = `https://www.youtube.com/embed/${item.id}?rel=0`;
+      if (frame.src !== nextURL) frame.src = nextURL;
       frame.title = `${siteLanguage === `en` ? item.en : item.zh} — ${siteLanguage === `en` ? `video player` : `影片播放器`}`;
       if (caption) caption.textContent = `${siteLanguage === `en` ? `Video ${index + 1}` : `第 ${index + 1} 部`}｜${siteLanguage === `en` ? item.en : item.zh}`;
       document.querySelectorAll(`.video-select-button`).forEach((button, i) => {
@@ -1822,45 +1904,55 @@
     }
 
     const SITE_EN = new Map([
-      [`古海膽圖冊`, `Taiwan Fossil Sea Urchin Atlas`],
+      [`臺灣古海膽圖冊`, `Atlas of Fossil Sea Urchins of Taiwan`],
+      [`正形海膽與提燈`, "Regular urchins and Aristotle’s lantern"],
+      [`歪形海膽與瓣帶`, "Irregular urchins and petals"],
+      [`高鎂方解石晶格`, "High-magnesium calcite lattice"],
+      [`嘉義中埔`, "Zhongpu, Chiayi"], [`臺北三峽`, "Sanxia, New Taipei City"],
+      [`新北鶯歌橋下`, "Under the bridge in Yingge, New Taipei City"],
+      [`標準中型心形體殼`, "Medium-sized, heart-shaped test"],
+      [`苗栗龍港`, "Longgang, Miaoli"], [`南投鹿谷`, "Lugu, Nantou"],
+      [`中至大型膨大卵形／壺形`, "Medium to large, swollen oval or flask-shaped test"],
+      [`PLATE I · 體軸與對稱性演化示意（依據 Smith, 1984；Lee et al., 2023 整理繪製）`, "PLATE I · Body axes and symmetry (Smith, 1984; Lee et al., 2023)"],
+      [`資料基礎彙整自臺灣古海膽化石圖鑑內文初稿、WSJE 館藏標本紀錄脈絡、古海膽解剖與演化專題筆記，並參照 Smith (1984)、Mihaljević et al. (2011) 與 Lee et al. (2023) 之系統演化研究架構。`, "Based on the Taiwan fossil sea urchin atlas manuscript, WSJE collection records and notes on echinoid anatomy and evolution. The evolutionary framework draws on Smith (1984), Mihaljević et al. (2011) and Lee et al. (2023)."],
+      [`古海膽圖冊`, `Atlas of Fossil Sea Urchins of Taiwan`],
       [`古海膽演化特徵、解剖構造與臺灣 WSJE 館藏標本圖譜`, `Evolution, anatomy, and the WSJE fossil sea urchin collection from Taiwan`],
-      [`本圖冊聚焦棘皮動物門海膽綱的骨骼構造與演化分異，結合臺灣各地層採集之 WSJE 系列海膽化石標本、影音播放清單與互動式電子書串接，供自然史研究與科普閱覽使用。`, `This atlas explores echinoid skeletons and evolutionary diversity through the WSJE fossil collection from Taiwan, linked with educational films and an interactive e-book for natural-history study and public learning.`],
+      [`本圖冊聚焦棘皮動物門海膽綱的骨骼構造與演化分異，結合臺灣各地層採集之 WSJE 系列海膽化石標本、影音播放清單與互動式電子書串接，供自然史研究與科普閱覽使用。`, `Explore the WSJE collection through interactive diagrams, six films and a digital atlas. Look for clues in the plates, pores and spines of fossil sea urchins from Taiwan.`],
       [`演化分異`, `Evolution`], [`解剖圖譜`, `Anatomy`], [`館藏標本`, `Specimens`], [`影音專區`, `Films`], [`電子書專區`, `E-book`],
-      [`臺灣古海膽圖錄`, `Taiwan Fossil Sea Urchin Atlas`],
+      [`臺灣古海膽圖錄`, `Atlas of Fossil Sea Urchins of Taiwan`],
       [`白堊紀末大滅絕存續`, `Survival through the end-Cretaceous extinction`],
-      [`歪形海膽藉由潛沙與潛泥棲位避過表層生態浩劫，於新生代迅速擴展。`, `Irregular echinoids diversified in the Cenozoic, with many occupying burrowing niches in sand and mud.`],
+      [`歪形海膽在新生代逐漸多樣化，許多種類能潛入砂泥中生活。`, `Irregular echinoids diversified in the Cenozoic, with many occupying burrowing niches in sand and mud.`],
       [`350+ 化石種記錄`, `350+ fossil species recorded`],
-      [`楯海膽屬為全球新生代最具代表性的沙錢支系，兼有約 50 種現生類群。`, `Clypeaster is a representative Cenozoic sand-dollar lineage, alongside about 50 living species.`],
+      [`楯海膽屬為全球新生代最具代表性的沙錢支系，兼有約 50 種現生類群。`, `The genus Clypeaster has a rich Cenozoic fossil record and about 50 living species.`],
       [`臺灣北中南標本脈絡`, `Specimens from northern, central, and southern Taiwan`],
       [`收錄正形、沙錢與心形海膽標本，映照淺海砂灘至濁流泥沙之古環境差異。`, `The collection includes regular, sand-dollar, and heart urchins, reflecting environments from shallow sandy shores to muddy settings.`],
       [`演化分異：從礁石五輻對稱到潛沙兩側對稱`, `Evolutionary diversity: from five-part symmetry to burrowing forms`],
-      [`互動解剖圖譜：高鎂方解石裝甲與器官構造`, `Interactive anatomy: high-magnesium calcite and body structures`],
+      [`互動解剖圖譜：高鎂方解石裝甲與器官構造`, `Sea urchin anatomy and the calcite skeleton`],
       [`臺灣 WSJE 館藏標本圖鑑與地層採集脈絡`, `WSJE fossil specimens from Taiwan and their geological context`],
       [`全部標本`, `All specimens`], [`沙錢海膽`, `Sand dollars`], [`心形海膽`, `Heart urchins`],
-      [`選擇影片`, `Select a film`], [`選取任一影片播放；每部播完即停止，不會自動連播。`, `Choose any film. Playback stops at the end; films do not autoplay in sequence.`],
-      [`原始播放清單`, `Original playlist`], [`複製播放清單網址`, `Copy playlist URL`], [`重新載入播放器`, `Reload player`],
+      [`選擇影片`, `Select a film`], [`選取任一影片播放；每部播完即停止，不會自動連播。`, `Choose any film. Playback stops when the film ends.`],
       [`觀看脈絡建議`, `Viewing notes`], [`搭配本圖冊第二章對照高鎂方解石與呼吸瓣帶構造。`, `Compare the high-magnesium calcite and petaloid ambulacra with Chapter 2.`],
       [`依清單序列檢視臺灣不同地層出產的化石實物特徵。`, `Observe fossil features from different Taiwanese strata.`],
       [`留意影片中「現生解剖示意」與「化石實物觀察」的區分。`, `Distinguish living-animal anatomy from observations of fossil specimens.`],
       [`電子書專區：互動式數位圖鑑串接`, `Interactive digital atlas`], [`互動閱讀`, `Interactive reading`],
-      [`開啟《台灣古海膽圖冊》`, `Open the Taiwan Fossil Sea Urchin Atlas`],
+      [`開啟《台灣古海膽圖冊》`, `Open the Atlas of Fossil Sea Urchins of Taiwan`],
       [`可切換中英文、逐頁閱讀與聆聽朗讀，也能放大檢視圖版。`, `Switch languages, read or listen page by page, and enlarge the plates.`],
       [`開啟電子書`, `Open e-book`], [`站內預覽`, `Preview here`], [`收合預覽`, `Close preview`], [`電子書預覽`, `E-book preview`],
       [`古海膽圖冊 · 靜態科學圖鑑與數位出版介面`, `Fossil Sea Urchin Atlas · Natural-history reference and digital edition`],
       [`早侏羅紀歪形海膽自正形海膽祖先分出後，逐步由海底基質表層轉向潛沙穴居。體殼演化出前後主軸、扁平化或心形輪廓，並特化呼吸瓣帶與帶線以維持泥沙中的氣體交換與水流循環。`, `By the Early Jurassic, irregular echinoids had diverged from regular-urchin ancestors. Many later adapted to burrow in sand, with a front-to-back axis and flattened or heart-shaped tests. Specialized respiratory petals and fascioles help maintain gas exchange and water flow in sediment.`],
       [`比較項目`, `Feature`], [`正形海膽 Regularia`, `Regular echinoids`], [`歪形海膽 Irregularia`, `Irregular echinoids`],
-      [`體殼對稱性`, `Test symmetry`], [`五輻對稱，呈圓球或半球形`, `Pentaradial; often globular or hemispherical`], [`兩側對稱疊加於五輻構造之上，具前後軸向`, `Bilateral symmetry overlays the five-part plan, with a distinct front and back`],
-      [`口圍與肛圍`, `Mouth and anus`], [`口圍位於底面中心，肛圍位於頂系中央`, `The mouth is centered below; the anus lies near the apical system`], [`肛圍移出頂系向後緣遷移，口圍常前移或呈腎形`, `The anus shifts toward the rear; the mouth often moves forward`],
-      [`攝食構造`, `Feeding structures`], [`發達五齒亞里斯多德提燈，刮食硬底藻類`, `A five-toothed Aristotle’s lantern scrapes algae from hard surfaces`], [`多數心形海膽退化提燈，改以有機碎屑沉積物為食`, `Many heart urchins have a reduced lantern and feed on organic material in sediment`],
+      [`體殼對稱性`, `Test symmetry`], [`五輻對稱，常呈球形或半球形`, `Pentaradial; often globular or hemispherical`], [`兩側對稱疊加於五輻構造之上，具前後軸向`, `Bilateral symmetry overlays the five-part plan, with a distinct front and back`],
+      [`口圍與肛圍`, `Peristome and periproct`], [`口圍位於底面中心，肛圍位於頂系中央`, `The peristome is central on the underside. The periproct lies within the apical system.`], [`肛圍移出頂系向後緣遷移，口圍常前移或呈腎形`, `The periproct lies outside the apical system toward the rear. The peristome often lies toward the front or is kidney-shaped.`],
+      [`攝食構造`, `Feeding structures`], [`發達五齒亞里斯多德提燈，刮食硬底藻類`, `The five teeth of Aristotle's lantern scrape algae from hard surfaces`], [`成年心形海膽沒有提燈，主要攝取沉積物中的有機質`, `Adult heart urchins lack a lantern and feed on organic matter in sediment`],
       [`步帶與呼吸`, `Ambulacra and respiration`], [`五條完整步帶沿體殼延伸，供移動與附著`, `Five ambulacra extend along the test and support movement and attachment`], [`反口面特化為五瓣狀呼吸瓣帶，或伴隨穿透型月孔`, `The aboral surface may bear five petaloid respiratory areas or perforating lunules`],
       [`典型棲地`, `Typical habitat`], [`岩礁、珊瑚礁等堅硬淺海基質`, `Hard shallow-water substrates such as rocky and coral reefs`], [`淺海砂灘、平靜細泥或混濁砂泥沉積底質`, `Shallow sandy shores, quiet fine mud, or mixed sand-and-mud sediment`],
       [`正形海膽`, `Regular echinoid`], [`五輻對稱 · 肛圍居中`, `Pentaradial symmetry · central anus`], [`岩礁底質表層棲息`, `Lives on the surface of rocky substrate`], [`歪形海膽`, `Irregular echinoid`], [`兩側對稱 · 肛圍後移`, `Bilateral symmetry · rearward anus`], [`泥沙潛穴與特化瓣帶`, `Burrowing in sediment with specialized petals`],
       [`圖版 I｜正形與歪形海膽構造對比`, `Plate I | Regular and irregular echinoid anatomy`],
-      [`高鎂方解石內骨骼`, `High-magnesium calcite endoskeleton`], [`化石證據層級：硬殼骨板可直接於化石觀察`, `Fossil evidence: skeletal plates are directly observable in fossils`], [`點選構造項目切換圖版焦點`, `Select a structure to focus the plate`],
-      [`科學判讀說明`, `Scientific note`], [`各地點係依臺灣由北至南地理排列，並非演化先後或地層年代排序；「呼吸瓣帶」為便於科普之稱呼，正式分類與產地層位出版前仍須逐件核對採集紀錄卡。`, `Sites are arranged geographically from north to south, not by evolutionary order or geological age. “Respiratory petal” is a plain-language term; each specimen’s formal classification and stratigraphic locality should be checked against its collection record before publication.`],
+      [`高鎂方解石內骨骼`, `High-magnesium calcite endoskeleton`], [`化石證據層級：硬殼骨板可直接於化石觀察`, `Fossil evidence: skeletal plates are directly observable in fossils`], [`點選編號，聆聽構造說明`, `Select a numbered marker to listen`],
+      [`科學判讀說明`, `Scientific note`], [`各地點係依臺灣由北至南地理排列，並非演化先後或地層年代排序；「呼吸瓣帶」為便於科普之稱呼，正式分類與產地層位仍須逐件核對採集紀錄卡。`, `Sites are arranged geographically from north to south, not by evolutionary order or geological age. “Respiratory petal” is a plain-language term; each specimen’s formal classification and stratigraphic locality should be checked against its collection record.`],
       [`採集地點`, `Locality`], [`殼長尺寸`, `Test length`], [`棲地脈絡`, `Habitat context`],
       [`點選圖面產地標記可直接切換檢索對應標本`, `Select a locality marker to view its associated specimen`],
-      [`影音專區：古海膽科普播放清單`, `Video library: fossil sea urchin films`],
+      [`影音專區：古海膽科普播放清單`, `Fossil sea urchins on film`],
       [`電子書專區：互動式數位圖鑑串接`, `E-book: interactive digital atlas`],
       [`正形海膽 · 球海膽科`, `Regular echinoid · Echinometridae`], [`正形海膽 · 刻肋海膽科`, `Regular echinoid · Temnopleuridae`],
       [`沙錢海膽 · 星盾海膽科`, `Sand dollar · Astriclypeidae`], [`沙錢海膽 · 盾海膽科`, `Sand dollar · Clypeasteridae`], [`沙錢海膽 · 微型扣海膽`, `Sand dollar · button urchin`],
@@ -1877,8 +1969,8 @@
       [`體型大型厚實，輪廓呈亞八角形且兩側對稱，立體保存程度極高，五瓣步帶花紋與微細步帶孔列皆清晰可辨。`, `This large, robust test is nearly octagonal and bilaterally symmetrical. Three-dimensional preservation is excellent; the five petaloid ambulacra and fine pore rows are clear.`],
       [`內部鈣質抗壓支柱構造須搭配獨立剖面示意，不可僅由外觀直接推繪內部。`, `Internal calcitic support structures require a separate cross-section; they cannot be inferred from the exterior alone.`],
       [`微型扁平鈕扣狀體殼，雖僅數毫米大小，仍完整具備頂系 4 個生殖孔與口面密佈殼疣，需配合比例尺與顯微觀察比對形態。`, `The tiny, flattened, button-shaped test is only a few millimeters across. It retains four apical gonopores and dense oral tubercles; a scale and magnification are needed for comparison.`],
-      [`臺灣化石研究支持馬氏扣海膽分類歸屬；個體地層確切段位仍以採集卡為準。`, `Taiwanese fossil studies support this button-urchin identification; the exact stratigraphic position should be checked against its collection card.`],
-      [`兩側對稱卵圓形，後端微收縮，前端具深前凹槽。頂系偏後具四個生殖孔，反口面具五深陷瓣帶，並發育周花瓣帶線與側肛帶線，口圍呈橫向腎形。`, `The test is bilaterally symmetrical and oval, slightly narrowed at the rear, with a deep anterior groove. The posterior apical system has four gonopores; five sunken petals are bordered by peripetalous and latero-anal fasciole tracks on the aboral surface. The peristome is transversely kidney-shaped.`],
+      [`臺灣化石研究支持馬氏扣海膽分類歸屬；個體地層確切段位仍以採集卡為準。`, `Studies of Taiwanese fossils support this identification. The collection record is the source for the exact stratigraphic horizon.`],
+      [`兩側對稱卵圓形，後端微收縮，前端具深前凹槽。頂系偏後具四個生殖孔，反口面具五深陷瓣帶，並發育周花瓣帶線與側肛帶線，口圍呈橫向腎形。`, `The test is bilaterally symmetrical and oval, slightly narrowed at the rear, with a deep anterior groove. The apical system lies toward the rear and has four gonopores. A peripetalous fasciole encloses the five sunken petals. A latero-anal fasciole is also present. The peristome is transversely kidney-shaped.`],
       [`依據圖鑑殼體描述建檔，提供北臺灣泥沙底質古海洋之直接形態線索。`, `This record follows the atlas description and provides morphological evidence for ancient muddy seafloors in northern Taiwan.`],
       [`反口面具顯著深陷之呼吸瓣帶（Sunken Petals），溝槽結構可能有助於潛沙移動時保護管足，避免泥沙顆粒直接刮傷。`, `Distinct sunken respiratory petals are visible on the aboral surface. Their grooves may help protect tube feet from sediment abrasion during burrowing.`],
       [`WSJE048 詳細採集層位仍待原始紀錄卡進一步補齊核實。`, `The detailed stratigraphic locality for WSJE048 still needs verification against the original record card.`],
@@ -1924,11 +2016,46 @@
       return source;
     }
 
+    function renderLocalities(en) {
+      // Preserve the specimen coordinates. Only the ends of the leaders move.
+      const names = [
+        [true,40,'基隆八斗子','Badouzi|Keelung'],
+        [false,29,'三峽／濱海','Sanxia / Coast'],
+        [false,71,'新北鶯歌','Yingge|New Taipei'],
+        [false,115,'苗栗龍港','Longgang|Miaoli'],
+        [true,164,'南投鹿谷','Lugu|Nantou'],
+        [false,194,'嘉義中埔／牛埔','Zhongpu / Niupu|Chiayi'],
+        [false,239,'臺南玉井／二重溪','Yujing / Erchongxi|Tainan'],
+        [false,286,'高雄大崗山','Dagangshan|Kaohsiung']
+      ];
+      const ns='http://www.w3.org/2000/svg';
+      document.querySelectorAll('.locality-pin').forEach((pin,i)=>{
+        const [right,y,zh,eng]=names[i], x=right?239:95;
+        const lines=(en?eng:zh).split('|');
+        const circle=pin.querySelector('.pin-outer');
+        const svg=pin.ownerSVGElement;
+        svg.setAttribute('aria-label',en?'Fossil localities in Taiwan':'臺灣古海膽主要標本產地分佈示意圖');
+        pin.setAttribute('aria-label',lines.join(', '));
+        pin.querySelectorAll('text,line').forEach(n=>n.remove());
+        const leader=document.createElementNS(ns,'line');
+        for (const [attr,val] of Object.entries({x1:circle.getAttribute('cx'),y1:circle.getAttribute('cy'),x2:x+(right?-6:6),y2:y,stroke:'var(--outline)', 'stroke-width':0.9})) leader.setAttribute(attr,val);
+        pin.prepend(leader);
+        lines.forEach((name,k)=>{
+          const label=document.createElementNS(ns,'text');
+          label.setAttribute('x',x);
+          label.setAttribute('y', y + 4 + (k-(lines.length-1)/2)*15);
+          label.setAttribute('text-anchor',right?'start':'end');
+          label.setAttribute('font-size',en?'12.3':'13');
+          label.textContent=name;
+          pin.append(label);
+        });
+      });
+    }
     const originalTextNodes = new WeakMap();
     function applySiteLanguage(lang) {
       siteLanguage = lang === `en` ? `en` : `zh`;
       document.documentElement.lang = siteLanguage === `en` ? `en` : `zh-Hant`;
-      document.title = siteLanguage === `en` ? `Taiwan Fossil Sea Urchin Atlas` : `古海膽圖冊`;
+      document.title = siteLanguage === `en` ? `Atlas of Fossil Sea Urchins of Taiwan` : `古海膽圖冊`;
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
@@ -1943,9 +2070,31 @@
           node.nodeValue = `${leading}${SITE_EN.get(key)}${trailing}`;
         } else if (lang !== `en`) node.nodeValue = original;
       }
+      const alt=document.querySelector('.alternate-title');
+      alt.lang = lang === 'en' ? 'zh-Hant' : 'en';
+      alt.textContent = lang === 'en' ? '臺灣古海膽圖冊' : 'Atlas of Fossil Sea Urchins of Taiwan';
+      const translations = {
+        "圖冊章節導覽":"Chapters", "圖冊核心摘要":"Overview",
+        "正形海膽與歪形海膽演化形態對照圖版":"Regular and irregular echinoids",
+        "解剖圖版切換":"Anatomy diagrams","標本分類篩選":"Filter specimens",
+        "標本詳錄與產地分佈圖":"Specimen records and map","選擇古海膽影片":"Choose a film"
+      };
+      document.querySelectorAll("[aria-label]").forEach(el => {
+        const zh = el.dataset.zhLabel || el.getAttribute("aria-label");
+        if (!translations[zh]) return;
+        el.dataset.zhLabel = zh;
+        el.setAttribute("aria-label",lang === "en" ? translations[zh] : zh);
+      });
+      document.getElementById("ebook-preview-frame").title = lang === "en" ? "Interactive e-book preview" : "古海膽圖冊互動式電子書預覽";
+      const headers = document.querySelectorAll('.monograph-table th');
+      document.querySelectorAll('.monograph-table tbody tr').forEach(row => {
+        for (const i of [1, 2]) row.cells[i].dataset.col = headers[i].textContent.trim();
+      });
+      renderLocalities(lang === 'en');
       const previewOpen = !document.getElementById(`ebook-preview-shell`)?.classList.contains(`is-hidden`);
       const previewToggle = document.getElementById(`ebook-toggle-label`);
       const previewClose = document.querySelector(`#ebook-preview-shell .ebook-preview-bar button`);
+      if (previewOpen) document.getElementById("ebook-preview-frame").contentWindow?.EBOOK_APP?.setLanguage(siteLanguage);
       if (previewToggle) previewToggle.textContent = siteLanguage === `en` ? (previewOpen ? `Close preview` : `Preview here`) : (previewOpen ? `收合預覽` : `站內預覽`);
       if (previewClose) previewClose.textContent = siteLanguage === `en` ? `Close preview` : `收合預覽`;
       renderAnatomyPlate();
@@ -1977,6 +2126,8 @@
       if (willShow) {
         shell.classList.remove(`is-hidden`);
         if (previewLabel) previewLabel.textContent = siteLanguage === `en` ? `Interactive e-book preview` : `互動式電子書預覽`;
+        endPartReading();
+        frame.onload = () => frame.contentWindow?.EBOOK_APP?.setLanguage(siteLanguage);
         frame.setAttribute(`src`, targetPath);
         toggleLabel.textContent = siteLanguage === `en` ? `Close preview` : `收合預覽`;
       } else {

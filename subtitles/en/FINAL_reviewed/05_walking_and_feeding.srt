@@ -1,4 +1,4 @@
-﻿1
+1
 00:00:04,500 --> 00:00:09,200
 When waves roll in, why isn’t
 this little dome easily crushed?
@@ -10,28 +10,24 @@ pieced together from small plates.
 
 3
 00:00:16,200 --> 00:00:21,000
-Its plates are made of
-high-magnesium calcite.
+Its plates are made
+of high-magnesium calcite.
 
 4
 00:00:21,733 --> 00:00:25,367
-Zoom in even closer:
-tiny slender struts
+Zoom in even closer: tiny slender struts
 
 5
 00:00:25,367 --> 00:00:28,867
-link up to build a 3D
-support framework.
+link up to build a 3D support framework.
 
 6
 00:00:29,633 --> 00:00:32,600
-Look—open spaces sit between
-the struts, so
+Look at the gaps between the struts.
 
 7
 00:00:32,600 --> 00:00:36,333
-the urchin never needs to fill
-each plate solid.
+Each plate is porous, not solid.
 
 8
 00:00:37,067 --> 00:00:42,167
@@ -40,8 +36,8 @@ along the arch to both sides.
 
 9
 00:00:42,933 --> 00:00:46,300
-So the shell can withstand
-some pressure—
+So the shell can
+withstand some pressure—
 
 10
 00:00:46,300 --> 00:00:49,300
@@ -55,18 +51,17 @@ to a living sea urchin.
 
 12
 00:00:54,567 --> 00:00:58,500
-Do you see those thin tubes
-among its spines?
+Do you see those thin
+tubes among its spines?
 
 13
 00:00:58,967 --> 00:01:01,567
 These are tube feet.
-It has no real paws,
+An urchin has no legs,
 
 14
 00:01:01,567 --> 00:01:05,233
-yet crowds of tube feet walk
-it slowly forward.
+but its tube feet move it slowly along.
 
 15
 00:01:05,700 --> 00:01:12,133
@@ -75,8 +70,8 @@ Imagine a clear shell
 
 16
 00:01:12,133 --> 00:01:14,600
-to peek inside its
-water vascular system.
+to peek inside its water
+vascular system.
 
 17
 00:01:16,700 --> 00:01:22,067
@@ -85,8 +80,8 @@ five radial canals branch out.
 
 18
 00:01:22,567 --> 00:01:27,133
-Along each radial canal, tiny
-branches lead to each tube foot.
+Along each radial canal,
+tiny branches lead to each tube foot.
 
 19
 00:01:27,633 --> 00:01:29,267
@@ -94,8 +89,8 @@ Inside the urchin’s body,
 
 20
 00:01:29,267 --> 00:01:32,833
-each tube foot connects to
-a bulb called an ampulla.
+each tube foot connects
+to a bulb called an ampulla.
 
 21
 00:01:33,333 --> 00:01:37,900
@@ -109,8 +104,8 @@ first it sticks, then lets go!
 
 23
 00:01:44,333 --> 00:01:47,800
-Next, muscles push fluid back
-into the ampulla.
+Next, muscles push fluid
+back into the ampulla.
 
 24
 00:01:47,800 --> 00:01:50,233
@@ -119,23 +114,22 @@ then pulling back in.
 
 25
 00:01:50,733 --> 00:01:53,167
-Urchins even use tube feet
-to carry things.
+Urchins even use tube
+feet to carry things.
 
 26
 00:01:53,167 --> 00:01:58,300
-How did all those bits of debris
-end up on its back?
+How did all those bits
+of debris end up on its back?
 
 27
 00:02:02,100 --> 00:02:06,433
-Switch angles and look at
-the sea urchin’s mouth.
+Switch angles and look
+at the sea urchin’s mouth.
 
 28
 00:02:06,433 --> 00:02:10,267
-These five white tips
-are its teeth.
+These five white tips are its teeth.
 
 29
 00:02:10,767 --> 00:02:18,133
@@ -144,10 +138,9 @@ scraping algae right off rocks.
 
 30
 00:02:18,600 --> 00:02:21,133
-The whole framework supporting
-all five teeth
+The whole framework
+supporting all five teeth
 
 31
 00:02:21,133 --> 00:02:24,600
-has a special name:
-Aristotle’s lantern.
+has a special name: Aristotle’s lantern.

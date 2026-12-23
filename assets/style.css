@@ -2502,3 +2502,56 @@ body.lang-en .mag-meta-item.nowrap {
   border-left: 2px solid rgba(237, 199, 115, 0.62);
   background: rgba(8, 20, 24, 0.58);
 }
+
+/* V05.5 — the plate stays intact, including its original leader lines */
+.bookmark-tools {display:flex;gap:6px;padding:6px 10px;flex-wrap:wrap}
+.bookmark-tools button {flex:1;min-height:42px;font-size:14px}
+.toc-returned {outline:2px solid #ab792f;outline-offset:-2px}
+.fasciole-plate {position:relative;width:fit-content;max-width:100%;margin:auto}
+.fasciole-plate button.part-hit {position:absolute;min-width:0;min-height:0;padding:0;margin:0;border:0;background:transparent;box-shadow:none;cursor:pointer;border-radius:2px}
+.fasciole-plate button.part-hit:is(:hover,:focus-visible,.speaking) {outline:2px solid #97580b;background:#ffc53b35}
+.fasciole-plate button.part-hit.speaking {box-shadow:0 0 8px #eda622;background:#ffc53b5c}
+.part-description {text-align:center;font-size:.91em;line-height:1.45;margin-top:.6em;cursor:default}
+.mag-scroll {touch-action:pan-y pinch-zoom;-webkit-touch-callout:none}
+.mag-scroll :is(p,.mag-para-block) {-webkit-user-select:text;user-select:text}
+.mag-fit-inner,.mag-scroll {text-wrap:pretty;line-break:strict}
+.mag-scroll :is(h1,h2,h3) {text-wrap:balance}
+@media(max-width:1000px), (max-height:630px) {
+  .bottom-dock {max-height: min(30dvh,156px);overflow:auto}
+  .bottom-dock .dock-controls {align-items:center;justify-content:center;flex-wrap:wrap;gap:3px}
+  .dock-controls .tool-group {flex-wrap:wrap;justify-content:center;max-width:100%;padding:0;border:0}
+  .dock-controls .tts-group {order:-2;flex-basis:100%;position:sticky;top:0;z-index:3;background:#15191e}
+  .dock-controls .tts-group button {min-width:40px;padding-inline:6px;min-height:44px}
+  .bottom-dock .page-label {white-space:normal}
+}
+
+.reading-fast .mag-page {outline:2px solid #d39b43;outline-offset:-2px}
+@media (max-width:700px){
+  .reader-viewport {padding:6px 5px 58px}
+  .side-nav-arrow,.side-nav-jump {bottom:5px;top:auto!important;transform:none!important;width:44px;height:44px}
+  .side-nav-jump.side-nav-left {left:72px}
+  .side-nav-jump.side-nav-right {right:72px}
+  .mag-page .mag-scroll {padding:10px 12px!important;font-size:16px}
+  .mag-fit-inner .mag-figure-frame img {height:auto;width:auto;max-width:100%}
+  .mag-fit-inner .mag-toc-row {padding-block:7px;line-height:1.4}
+  .mag-fit-inner .mag-toc-row>span:first-child,.mag-page h2 {overflow-wrap:anywhere}
+  .part-hit::after {content:"";position:absolute;inset:-3px -1px}
+}
+
+body.lang-en .bottom-dock .dock-controls {flex-wrap:wrap;overflow:visible}
+body.lang-en .bottom-dock .tool-group {flex-wrap:wrap}
+@media (max-width:700px){
+  .mag-page .mag-para-body,body.lang-en .mag-page .mag-para-body,body.lang-en .mag-page.page-prose-full .mag-para-body {font-size:16px;line-height:1.55}
+  .mag-page .mag-toc-row {font-size:14px}
+}
+
+@media (max-width:1000px) {
+  .mag-figure-frame img {max-width:100%;object-fit:contain}
+  .mag-fit-inner .mag-toc-row,.mag-para-body,.mag-fig-caption,.mag-specimen-box {overflow-wrap:anywhere}
+}
+.mag-figure-frame .part-description {margin:.5rem auto;line-height:1.5}
+.mag-figure-frame .mag-fig-caption {position:static;margin-top:.65rem}
+
+@media (max-width:700px) {
+  .book-spread.from-toc .mag-page .mag-scroll {padding-inline:20px!important}
+}

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const ASSET_VERSION = "20261222-4";
+  const ASSET_VERSION = "v05.6";
   function versionedAssetUrl(src) {
     const raw = String(src || "").trim();
     if (!raw || /^(?:data:|blob:|https?:\/\/)/i.test(raw)) return raw;
@@ -28,24 +28,24 @@
   // figure images. The artwork itself is never redrawn or altered.
   const FIGURE_LABELS = {
     9: {
-      zh: "反口面、棘刺；反口面圖：生殖孔、圍肛板、篩板、肛門、輻板、生殖板、間步帶、輻板孔、殼疣；側面：步帶板、間步帶板、殼體；口面：提燈（咀嚼器）、冠部、口緣板、裂隙、步帶孔；頂系定向圖：篩板、輻板 I 至 V、輔板 1 至 5。",
-      en: "Aboral surface and spines. Aboral-view labels: genital pore, periproctal plates, madreporite, anus, ocular plate, genital plate, interambulacrum, ocular pore, and test tubercle. Lateral view: ambulacral plates, interambulacral plates, and test. Oral view: Aristotle's lantern (jaw apparatus), corona, buccal plates, fissure, and ambulacral pore. Apical-system orientation: madreporite, ocular plates I to V, and terminal plates 1 to 5."
+      zh: "反口面的棘刺。反口面：生殖孔、圍肛板、篩板、肛門、輻板、生殖板、殼疣、輻板孔、間步帶、步帶。殼體分區：頂系、肛系、冠系。側面：步帶板、間步帶板、體殼。口面：步帶孔、鰓裂、口緣板、口系、冠系、咀嚼器（口器）。頂系定向圖：篩板、輻板 I 至 V，間步帶 1 至 5。",
+      en: "Spines on the aboral surface. Aboral view: genital pore, periproctal plates, madreporite, anus, ocular plate, genital plate, tubercle, ocular pore, interambulacrum and ambulacrum. Regions of the test: apical system, periproct and corona. Lateral view: ambulacral plates, interambulacral plates and test. Oral view: ambulacral pores, gill slits, buccal plates, peristome, corona and Aristotle’s lantern. Apical orientation: madreporite, ocular plates I to V and interambulacra 1 to 5."
     },
     10: {
-      zh: "反口面：瓣狀步帶（瓣帶）、頂系、環邊縫合線、側步帶縫合線、軸步帶縫合線、軸間步帶縫合線；口面：葉狀步帶（葉帶）、口緣板孔、不連續間步帶、冠唇、口圍、基冠板、後基冠板、肛圍；側面：頂系、殼線。",
-      en: "Aboral view: petaloid ambulacrum (petal), apical system, circumferential suture, lateral ambulacral suture, axial ambulacral suture, and axial interambulacral suture. Oral view: phyllode, buccal plate pore, discontinuous interambulacrum, labrum, peristome, basicoronal plates, posterior basicoronal plates, and periproct. Lateral view: apical system and test outline."
+      zh: "反口面：瓣狀步帶（瓣帶）、頂系、環邊縫合線、側步帶縫合線、軸步帶縫合線、軸間步帶縫合線。口面：葉狀步帶（葉帶）、口緣板孔、不連續間步帶、冠肩、口圍、基冠板、後基冠板、肛圍。左側面：頂系、殼緣。",
+      en: "Aboral view: petaloid ambulacrum (petal), apical system, circumferential suture, adradial suture, perradial suture and interradial suture. Oral view: phyllode, buccal pores, discontinuous interambulacrum, bourrelet, peristome, basicoronal plate, post-basicoronal plate and periproct. Left side: apical system and test margin."
     },
     11: {
-      zh: "反口面放大圖：結合溝、孔間帶、外步帶孔、內步帶孔、軸步帶縫合線、半板；頂系局部：生殖孔、水孔、輻板孔、放射溝；口面：圍口膜、月孔、口、食物溝、肛門、圍肛膜、殼緣、間步帶區拱壁、咀嚼器（口器）、固頜環、步帶區拱壁（拱柱）。",
-      en: "Aboral plate detail: articulation groove, interporiferous zone, outer ambulacral pore, inner ambulacral pore, axial ambulacral suture, and half-plate. Apical-system detail: genital pore, hydropore, ocular pore, and radial groove. Oral view: peristomial membrane, lunule, mouth, food groove, anus, periproctal membrane, test margin, interambulacral vault, Aristotle's lantern (jaw apparatus), perignathic girdle, and ambulacral vault (pillar)."
+      zh: "反口面放大圖：結合溝、孔間帶、外步帶孔、內步帶孔、軸步帶縫合線、半板。頂系局部：生殖孔、水孔、輻板孔。口面：放射溝、月孔、圍口膜、口、食物溝、肛門、圍肛膜、殼緣。體殼內視圖：間步帶區拱壁、咀嚼器（口器）、固顎環、步帶區拱壁（拱柱）。",
+      en: "Aboral plate detail: conjugation groove, interporiferous zone, outer and inner ambulacral pores, perradial suture and demi-plate. Apical detail: gonopore, hydropore and ocular pore. Oral view: radial groove, lunule, peristomal membrane, mouth, food groove, anus, periproctal membrane and test margin. Inside the test: interambulacral buttress, Aristotle’s lantern, perignathic girdle and ambulacral buttress (pillar)."
     },
     12: {
-      zh: "心形海膽帶線標籤（沿用原圖）：周花瓣帶線（亦稱周花帶線）、側帶線、肛帶線、肛下帶線、內帶線。肛帶線圍繞肛門；肛下帶線位於肛門下方。",
-      en: "Fasciole labels in the heart-urchin diagrams: peripetalous fasciole (the band around the petals), lateral fasciole, anal fasciole, subanal fasciole, and internal fasciole. The anal fasciole surrounds the anal opening; the subanal fasciole lies below it."
+      zh: "環瓣帶線（周花瓣帶線）圍繞花瓣區。側帶線沿體側延伸。肛帶線沿肛圍兩側向上，肛下帶線位於肛圍下方。反口面可見內帶線。緣帶線沿殼緣延伸。",
+      en: "The peripetalous fasciole encircles the petals. The lateral fasciole runs along the side. The anal fasciole extends up either side of the periproct. The subanal fasciole lies below it. The internal fasciole is visible in the aboral view. The marginal fasciole follows the edge of the test."
     },
     13: {
-      zh: "海膽化石記錄圖標籤：時間單位 Ma（百萬年前）；地質時代依序為寒武紀、奧陶紀、志留紀、泥盆紀、石炭紀、二疊紀、三疊紀、侏羅紀、白堊紀、古近紀、始新世、漸新世、中新世、上新世、更新世與全新世。原圖分類欄依序為頭帕總目、柔海膽總目、冠海膽總目、古頜口總目、新頜口總目、不全口總目及海膽總目；此處按原圖字面整理，不將歷史分類改寫成現行分類。",
-      en: "Fossil-record chart labels: Ma means million years ago. Geological intervals, from oldest to youngest: Cambrian, Ordovician, Silurian, Devonian, Carboniferous, Permian, Triassic, Jurassic, Cretaceous, Paleogene, Eocene, Oligocene, Miocene, Pliocene, Pleistocene, and Holocene. The source chart's group labels are Head-shield, Soft-urchin, Crown-urchin, Paleo-jawed, Neo-jawed, Incomplete-mouth, and Echinoid superorders. These are literal renderings of the historical labels in the figure, not updated taxonomy."
+      zh: "海膽化石記錄圖。時間單位 Ma 代表百萬年前。由下往上依序為寒武紀、奧陶紀、志留紀、泥盆紀、石炭紀、二疊紀、三疊紀、侏羅紀、白堊紀與古近紀。圖中沿用原圖冊的歷史分類，由左到右為頭帕總目、柔海膽總目、冠海膽總目、古頜口總目、新頜口總目、不全口總目及海膽總目。",
+      en: "Sea urchin fossil record. Ma means million years ago. From bottom to top: Cambrian, Ordovician, Silurian, Devonian, Carboniferous, Permian, Triassic, Jurassic, Cretaceous and Paleogene. The seven columns follow the historical classification in the atlas. The lines show the time ranges of the groups illustrated below, labelled a through p."
     },
     14: {
       zh: "原圖內嵌英文標籤依圖中由上而下整理：Luminacea、Cassidulidae、Echinolampadidae、Clypeasteridae、Fibulariidae、Laganidae、Astriclypeidae、Taiwanasteridae、Dendrasteridae、Echinarachniidae、Scutellidae、Mellitidae；屬名包括 Rhyncholampas、Echinolampas、Conolampas、Arachnoides、Clypeaster、Echinocyamus、Laganum、Peronella、Astriclypeus、Sculpsitechinus、Echinodiscus、Sinaechinocyamus、Dendraster、Echinarachnius、Scaphechinus、Mellitella、Leodia、Encope、Lanthonia、Mellita。",
@@ -129,8 +129,6 @@
   };
 
   try {
-    const savedPage = Number(window.localStorage.getItem("urchinAtlasLastPage"));
-    if (Number.isInteger(savedPage) && savedPage >= 1 && savedPage <= TOTAL) state.page = savedPage;
     const savedTocPage = Number(window.sessionStorage.getItem("urchinAtlasLastTocPage"));
     if (savedTocPage >= 2 && savedTocPage <= 4) state.lastTocPage = savedTocPage;
     const savedLang = window.sessionStorage.getItem("urchinAtlasLang");
@@ -288,6 +286,7 @@
     setTxt("#btnModeSingle", "單頁", "Single");
     setTxt("#btnModeDouble", "雙頁", "Spread");
     setTxt("#btnFirst", "⏮ 首頁", "⏮ First");
+    updateBookmark();
     setTxt("#btnReturnToc", "回到目錄", "Contents");
     setTxt("#btnGoPage", "跳頁", "Go");
     setTxt("#btnLast", "末頁 ⏭", "Last ⏭");
@@ -349,6 +348,7 @@
     if (state.lang === target && DATA === (target === "en" ? DATA_EN : DATA_ZH)) return;
     stopSpeech();
     state.lang = target;
+    state.tts.userSelectedVoice = false;
     DATA = target === "en" ? DATA_EN : DATA_ZH;
     try { window.sessionStorage.setItem("urchinAtlasLang", target); } catch {}
     applyLanguageUI();
@@ -611,8 +611,8 @@
 
   function computeFitPageZoom(pagesInSpread) {
     // Viewport reserves 128px horizontally for outer < > page arrows (64px each side) & 24px vertically
-    const vw = Math.max(260, el.viewport.clientWidth - 134);
-    const vh = Math.max(240, el.viewport.clientHeight - 24);
+    const vw = Math.max(260, el.viewport.clientWidth - (window.innerWidth <= 700 ? 12 : 134));
+    const vh = Math.max(180, el.viewport.clientHeight - (window.innerWidth <= 700 ? 66 : 24));
     const ptToPx = 96 / 72;
     let totalW = 0;
     let maxH = 0;
@@ -625,7 +625,7 @@
   }
 
   function computeZoomForMode(pagesInSpread) {
-    const vw = Math.max(260, el.viewport.clientWidth - 134);
+    const vw = Math.max(260, el.viewport.clientWidth - (window.innerWidth <= 700 ? 12 : 134));
     const ptToPx = 96 / 72;
     let totalW = 0;
     for (const pno of pagesInSpread) {
@@ -688,6 +688,7 @@
             displayText: introText,
             speakText: introText,
             audio: ed.heading_audio || "",
+            revised: isEn() && pno === 7,
             voiceKind: vKind,
             isHeaderCard: true,
           });
@@ -704,6 +705,7 @@
             displayText: body,
             speakText: speakStr,
             audio: pr.audio || "",
+            revised: !!pr.revised,
             audioFemale: pr.audio_female || "",
             voiceKind: vKind,
             isHeaderCard: false,
@@ -785,7 +787,7 @@
       el.footerTts.textContent = isEn() ? "No readable text on this page" : "本頁無可朗讀文字";
       return;
     }
-    state.tts.paragraphs = pageItems;
+    state.tts.paragraphs = pageItems.slice();
     state.tts.activePage = pno;
     const startIndex = startUid ? pageItems.findIndex((item) => item.uid === startUid) : 0;
     speakFromParagraph(startIndex >= 0 ? startIndex : 0);
@@ -860,17 +862,18 @@
         const walker = document.createTreeWalker(pEl, NodeFilter.SHOW_TEXT);
         let textNode;
         while ((textNode = walker.nextNode())) {
-          const at = textNode.nodeValue.indexOf("黃大一");
+          const person = isEn() ? "Huang Dayi" : "黃大一";
+          const at = textNode.nodeValue.indexOf(person);
           if (at < 0) continue;
           const before = textNode.nodeValue.slice(0, at);
-          const after = textNode.nodeValue.slice(at + 3);
+          const after = textNode.nodeValue.slice(at + person.length);
           const link = document.createElement("a");
           link.className = "recommendation-wiki-link";
           link.href = "https://zh.wikipedia.org/zh-tw/%E9%BB%83%E5%A4%A7%E4%B8%80";
           link.target = "_blank";
           link.rel = "noopener noreferrer";
-          link.textContent = "黃大一";
-          link.title = "在新分頁開啟維基百科：黃大一";
+          link.textContent = person;
+          link.title = isEn() ? "Huang Dayi on Wikipedia (in Chinese)" : "在新分頁開啟維基百科：黃大一";
           link.addEventListener("click", (ev) => ev.stopPropagation());
           const fragment = document.createDocumentFragment();
           if (before) fragment.appendChild(document.createTextNode(before));
@@ -903,6 +906,14 @@
       figs.forEach((im) => {
         im.style.maxHeight = "";
       });
+      if (state.viewMode === "magazine" && (window.innerWidth <= 1000 || inner.querySelector(".diagram-labels[open]"))) {
+        inner.style.transform = "none";
+        inner.style.width = "100%";
+        inner.style.minHeight = "0";
+        body.style.overflowY = "auto";
+        inner.querySelectorAll(".mag-figure-frame img").forEach(img => img.style.maxHeight="none");
+        return;
+      }
       if (state.expandFullText || state.zoomMode !== "fitPage") {
         body.style.overflowY = state.expandFullText ? "visible" : "auto";
         return;
@@ -916,7 +927,7 @@
 
       // Case A: Front essays & core diagrams (P05, P07, P08, P09, P13, P14)
       // Maintain exact unified 12.5px font size (never CSS scale shrink) + enlarged figures + vertical scroll when tall
-      if (pno === 5 || pno === 7 || pno === 8 || pno === 9 || pno === 13 || pno === 14) {
+      if (pno >= 5 && pno <= 14) {
         if (pno === 9) {
           figs.forEach((im) => {
             im.style.maxHeight = `${Math.max(410, Math.round(availH * 0.68))}px`;
@@ -932,7 +943,7 @@
           body.style.overflowY = "auto";
         } else {
           inner.style.minHeight = `${Math.floor(availH - 2)}px`;
-          body.style.overflowY = "hidden";
+          body.style.overflowY = "auto";
         }
         return;
       }
@@ -976,7 +987,7 @@
 
       if (inner.scrollHeight <= availH - 2) {
         inner.style.minHeight = `${Math.floor(availH - 2)}px`;
-        body.style.overflowY = "hidden";
+        body.style.overflowY = "auto";
         return;
       }
 
@@ -1015,7 +1026,7 @@
         inner.style.minHeight = `${Math.floor((availH - 6) / best)}px`;
         inner.style.transform = `scale(${best.toFixed(4)})`;
       }
-      body.style.overflowY = "hidden";
+      body.style.overflowY = "auto";
     });
   }
 
@@ -1080,6 +1091,49 @@
     magEl.appendChild(div);
   }
 
+  // Printed labels on the original 12th plate. Coordinates use a 555 × 850 reference.
+  const fascioleKey = [
+    ["環瓣帶線（周花瓣帶線），圍繞花瓣區。","Peripetalous fasciole. This band surrounds the petals.",[[34,32,64],[404,11,64],[98,322,64]]],
+    ["側帶線，沿體側延伸。","Lateral fasciole. This band runs along the side of the test.",[[116,166,50],[353,144,50],[92,357,50]]],
+    ["肛帶線，沿肛圍兩側向上延伸。","Anal fasciole. This band extends up either side of the periproct.",[[187,170,50],[525,147,50],[61,686,50]]],
+    ["肛下帶線，位於肛圍下方。","Subanal fasciole. This band lies below the periproct.",[[261,172,64],[483,170,64],[116,839,64]]],
+    ["內帶線，位於反口面的花瓣區內。","Internal fasciole. This band lies within the petal field on the aboral surface.",[[137,287,50]]],
+    ["肛圍，包圍肛門的區域。","Periproct. The area around the anus.",[[101,664,34]]],
+    ["緣帶線，沿殼緣延伸。","Marginal fasciole. This band runs along the edge of the test.",[[527,830,50]]]
+  ];
+  function mountFascioles(img) {
+    const layer = document.createElement("div");
+    layer.className = "fasciole-plate";
+    img.replaceWith(layer);
+    layer.append(img);
+    const status = document.createElement("div");
+    status.className = "part-description";
+    layer.after(status);
+    status.textContent = isEn() ? "Select a label to hear its description." : "點選圖中標籤，聆聽構造說明。";
+    fascioleKey.forEach(([zh,en,boxes],i) => {
+      const text = isEn() ? en : zh;
+      boxes.forEach(([x,y,w],j) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "part-hit";
+        btn.dataset.uid = "p12_part_"+i+"_"+j;
+        btn.title = text;
+        btn.setAttribute("aria-label",text);
+        btn.style.left = (x-w/2)*100/555+"%";
+        btn.style.top = (y-10)*100/850+"%";
+        btn.style.width = w*100/555+"%";
+        btn.style.height = 20*100/850+"%";
+        btn.onclick = event => {
+          event.stopPropagation();
+          status.textContent = text;
+          autoFitMagazinePages();
+          startSpeechQueue(12,[{page:12,uid:btn.dataset.uid,voiceKind:"web",speakText:text,displayText:text}]);
+        };
+        layer.append(btn);
+      });
+    });
+  }
+
   function renderFigureBlock(container, fig, modeTag, pno, spreadParas, fIdx = 0) {
     if (!fig || !fig.src) return;
     const figBox = document.createElement("figure");
@@ -1091,6 +1145,7 @@
     figBox.title = isEn() ? "Click image to zoom" : "點擊圖片可放大檢視";
     figBox.innerHTML = `<img src="${escapeHtml(versionedAssetUrl(fig.src))}" alt="${escapeHtml(fig.caption || (isEn() ? "Plate" : "圖版"))}" loading="eager" decoding="async" fetchpriority="high" />`;
     const imgEl = figBox.querySelector("img");
+    if (pno === 12 && fIdx === 0) mountFascioles(imgEl);
     if (imgEl) {
       imgEl.addEventListener("load", () => {
         autoFitMagazinePages();
@@ -1112,7 +1167,7 @@
         + (fig.subnote ? `<div class="mag-fig-subnote">${escapeHtml(fig.subnote).replace(/\n/g, "<br />")}</div>` : "");
       capEl.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        handlePageCenterInteraction(pno, targetUid);
+        handleFigureNarration(pno, fig, fIdx);
       });
       figBox.appendChild(capEl);
     }
@@ -1127,6 +1182,7 @@
       label.textContent = labelText;
       details.append(summary, label);
       details.addEventListener("toggle", () => {
+        autoFitMagazinePages();
         if (details.open) handleFigureNarration(pno, fig, fIdx);
       });
       figBox.appendChild(details);
@@ -1306,6 +1362,8 @@
           rowEl.title = isEn() ? `Jump to PDF page ${r.pdf_page}` : `跳往第 ${r.pdf_page} 頁`;
           rowEl.addEventListener("click", (ev) => {
             ev.stopPropagation();
+            returnPoint = { page:pno, top:rowEl.closest(".mag-scroll")?.scrollTop || 0,
+              index:[...rowEl.closest(".page-slot").querySelectorAll(".mag-toc-row")].indexOf(rowEl) };
             goToPage(r.pdf_page, undefined, pno);
           });
         }
@@ -1736,7 +1794,7 @@
   }
 
   function highlightSpeakingParagraph() {
-    document.querySelectorAll(".para-card.speaking, .mag-para-block.speaking, .mag-glossary-table tr.speaking, .mag-fig-caption.speaking").forEach((c) =>
+    document.querySelectorAll(".part-hit.speaking, .para-card.speaking, .mag-para-block.speaking, .mag-glossary-table tr.speaking, .mag-fig-caption.speaking").forEach((c) =>
       c.classList.remove("speaking")
     );
     if (!state.tts.speaking) return;
@@ -1750,7 +1808,7 @@
 
   function renderSpread() {
     const pages = getSpreadPages(state.page, state.mode);
-    try { window.localStorage.setItem("urchinAtlasLastPage", String(state.page)); } catch {}
+    updateBookmark();
     const pageChanged = state.lastRenderPage !== state.page;
     state.lastRenderPage = state.page;
 
@@ -1761,6 +1819,7 @@
     state.tts.paragraphs = spreadParas;
     state.tts.spreadParagraphs = spreadParas;
 
+    el.spread.classList.toggle("from-toc", !!returnPoint);
     el.spread.innerHTML = "";
     el.spread.classList.toggle("double-mode", state.mode === "double" && pages.length === 2);
     el.spread.classList.toggle("expanded-scroll", state.viewMode === "magazine" && state.expandFullText);
@@ -1770,8 +1829,11 @@
     const isDouble = state.mode === "double" && pages.length === 2;
     pages.forEach((pno, idx) => {
       const p = DATA.pages[pno - 1];
-      const w = p.width_pt * ptToPx * state.zoom;
-      const h = p.height_pt * ptToPx * state.zoom;
+      // Reflow the paper, not the images, into the space above mobile navigation.
+      const mobilePaper = !isDouble && state.viewMode === "magazine" &&
+        state.zoomMode === "fitPage" && window.innerWidth <= 1000 && pno !== 1 && pno !== TOTAL;
+      const w = mobilePaper ? Math.max(260, el.viewport.clientWidth - (window.innerWidth <= 700 ? 12 : 134)) : p.width_pt * ptToPx * state.zoom;
+      const h = mobilePaper ? Math.max(180, el.viewport.clientHeight - (window.innerWidth <= 700 ? 66 : 24)) : p.height_pt * ptToPx * state.zoom;
       spreadW += w;
       spreadH = Math.max(spreadH, h);
       const ribSide = isDouble && idx === 0 ? "left" : "right";
@@ -2053,6 +2115,49 @@
     } catch {}
   }
 
+  let returnPoint = null;
+  const markHere = document.getElementById("markHere");
+  const readMark = document.getElementById("readMark");
+  let bookmark = 0;
+  try { bookmark = Number(localStorage.getItem("urchinAtlasLastPage")); } catch {}
+  function updateBookmark() {
+    markHere.textContent = isEn() ? "Bookmark page" : "加入書籤";
+    readMark.disabled = !(Number.isInteger(bookmark) && bookmark >= 1 && bookmark <= TOTAL);
+    readMark.textContent = (isEn() ? "Go to bookmark" : "前往書籤") + (readMark.disabled ? "" : " · " + bookmark);
+  }
+  markHere.onclick = () => {
+    bookmark = state.page;
+    try { localStorage.setItem("urchinAtlasLastPage", String(bookmark)); } catch {}
+    updateBookmark();
+  };
+  readMark.onclick = () => {
+    returnPoint = null;
+    goToPage(bookmark);
+    setSidebarOpen(false);
+  };
+  function returnToContents() {
+    const target = returnPoint;
+    returnPoint = null;
+    if (target?.sidebar) {
+      stopSpeech();
+      state.sidebarTab = "toc";
+      renderSidebar();
+      setSidebarOpen(true);
+      el.sidebarBody.scrollTop = target.top;
+      return;
+    }
+    goToPage(target?.page || state.lastTocPage);
+    if (!target) return;
+    const slot = el.spread.querySelector('.page-slot[data-page="' + target.page + '"]');
+    const body = slot?.querySelector(".mag-scroll");
+    const row = slot?.querySelectorAll(".mag-toc-row")[target.index];
+    row?.classList.add("toc-returned");
+    if (body) {
+      body.scrollTop = target.top;
+      requestAnimationFrame(() => { if (body.isConnected) body.scrollTop = target.top; });
+    }
+  }
+
   function goToPage(pno, animateDir, tocSourcePage = null) {
     const clamped = Math.max(1, Math.min(TOTAL, Math.round(Number(pno) || 1)));
     rememberTocPage(clamped, tocSourcePage);
@@ -2184,9 +2289,78 @@
   // Interactive Half-Turn Drag-to-Flip (drag edge >=28% turns page; pull back <28% springs back cleanly)
   (function setupInteractiveEdgeDragFlip() {
     let activeDrag = null;
+    let press = null, lastTap = null, suppressUntil = 0;
+    const controls = ".mag-qr-card,.mag-chapter-link,.mag-toc-art,.part-description,button,a,input,select,textarea,[role=button],summary,details,.mag-toc-row,.mag-index-row,.mag-figure-frame,.mag-cover-art,.mag-back-cover-wrap,.mag-qr-img,.mag-sig-img,.mag-fig-caption,.mag-glossary-table tr";
+    const onPaper = node => node.closest(".page-slot") && !node.closest(controls);
+    function cancelPress(block) {
+      if (!press) return;
+      clearTimeout(press.timer);
+      if (block || press.held) suppressUntil = performance.now()+750;
+      if (press.held) setFastReadHeld(false);
+      press = null;
+    }
+    function cancelDrag() {
+      if (activeDrag?.ctrl) {
+        activeDrag.ctrl.leaf.remove();
+        state.isFlipping = false;
+      }
+      activeDrag = null;
+    }
+    window.addEventListener("pointerdown", ev => {
+      if (!ev.isPrimary || press) {
+        cancelPress(true);
+        cancelDrag();
+        return;
+      }
+      suppressUntil = 0;
+      lastTap = null;
+      if (ev.button || !el.spread.contains(ev.target) || !onPaper(ev.target) || state.panMode || state.isFlipping) return;
+      const origin = {id:ev.pointerId, x:ev.clientX, y:ev.clientY, page:state.page};
+      press = origin;
+      if (!state.tts.speaking || state.tts.paused) return;
+      origin.timer = setTimeout(() => {
+        if (press !== origin || origin.page !== state.page || !state.tts.speaking || state.tts.paused || state.isFlipping) return;
+        cancelDrag();
+        origin.held = true;
+        setFastReadHeld(true);
+      }, 385);
+    }, true);
+    window.addEventListener("pointermove", ev => {
+      if (ev.pointerId !== press?.id) return;
+      if (Math.hypot(ev.clientX-press.x,ev.clientY-press.y)>9) cancelPress(true);
+    }, true);
+    window.addEventListener("pointerup", ev => {
+      if (press?.id === ev.pointerId) {
+        if (!press.held) lastTap = {x:press.x,y:press.y,when:performance.now()};
+        cancelPress(false);
+      }
+    }, true);
+    const abort = () => { cancelPress(true); cancelDrag(); setFastReadHeld(false); };
+    window.addEventListener("pointercancel", abort, true);
+    window.addEventListener("blur", abort);
+    window.addEventListener("pagehide", abort);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) abort(); });
+    el.spread.addEventListener("contextmenu", ev => {
+      if (press?.held || performance.now()<suppressUntil) ev.preventDefault();
+    });
+    el.spread.addEventListener("click", ev => {
+      if (performance.now()<suppressUntil && ev.detail) {
+        ev.stopImmediatePropagation();
+        ev.preventDefault();
+        return;
+      }
+      // Touch browsers sometimes retarget a margin tap to a nearby paragraph.
+      // Test the actual contact point, leaving links, artwork and buttons alone.
+      const point = lastTap && performance.now()-lastTap.when < 650 && ev.detail
+        ? document.elementFromPoint(lastTap.x, lastTap.y) : ev.target;
+      if (!returnPoint || state.isFlipping || state.panMode || !point || !onPaper(point) ||
+          point.closest(".mag-para-block") || window.getSelection()?.toString().trim()) return;
+      ev.stopImmediatePropagation();
+      returnToContents();
+    }, true);
 
     el.spread.addEventListener("pointerdown", function (ev) {
-      if (ev.button !== 0 || state.panMode || state.isFlipping) return;
+      if (!ev.isPrimary || ev.button !== 0 || state.panMode || state.isFlipping) return;
       if (ev.target.closest("button, a, input, select, .mag-toc-row, .mag-index-row, .mag-figure-frame, .mag-cover-art, .mag-back-cover-wrap, .mag-qr-img, .mag-sig-img")) {
         return;
       }
@@ -2277,6 +2451,7 @@
         div.dataset.page = String(item.page);
         div.innerHTML = `<span>${escapeHtml(item.title)}</span><span class="toc-pno">${escapeHtml(formatCleanBookPage(item.page))}</span>`;
         div.addEventListener("click", () => {
+          returnPoint = {sidebar:true, top:el.sidebarBody.scrollTop};
           goToPage(item.page);
           setSidebarOpen(false);
         });
@@ -2415,7 +2590,7 @@
     for (const { v } of scored) {
       const opt = document.createElement("option");
       opt.value = v.voiceURI;
-      const modeTag = v.localService ? "[系統備援]" : "[需連線]";
+      const modeTag = isEn() ? (v.localService ? "[Device]" : "[Online]") : (v.localService ? "[系統備援]" : "[需連線]");
       opt.textContent = `${modeTag} ${v.name} (${v.lang})`;
       el.voiceSelect.appendChild(opt);
     }
@@ -2432,13 +2607,13 @@
   }
 
   function splitSubChunks(text) {
-    const rawParts = text.split(/(?<=[。！？!?；;\n])/);
+    const rawParts = text.split(/(?<=[，、,。！？!?；;\n])/);
     const chunks = [];
     let buf = "";
     for (const part of rawParts) {
       const p = part.trim();
       if (!p) continue;
-      if ((buf + p).length > 150) {
+      if ((buf + p).length > (isEn() ? 36 : 11)) {
         if (buf) chunks.push(buf);
         buf = p;
       } else {
@@ -2446,7 +2621,7 @@
       }
     }
     if (buf) chunks.push(buf);
-    return chunks;
+    return chunks.flatMap(c => isEn() ? c.match(/\S+(?:\s+\S+){0,5}/g) || [] : [c]);
   }
 
   function clearPauseTimeout() {
@@ -2509,7 +2684,7 @@
       state.tts.paused = false;
       state.tts.ttsMode = "custom_audio";
       state.tts.activePage = pno;
-      state.tts.paragraphs = pageItems;
+      state.tts.paragraphs = pageItems.slice();
       state.tts.paraIndex = 0;
       el.btnPause.textContent = "暫停";
       playAudioTrack(customUrl, `第 ${pno} 頁個人錄音`, true, "custom_audio");
@@ -2521,6 +2696,7 @@
   function speakFromParagraph(startIndex) {
     clearPauseTimeout();
     stopAudioPlayer();
+    state.tts.currentUtterance = null;
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
@@ -2573,8 +2749,9 @@
         : `分段朗讀 ${curNum}/${totalP}：${voiceLabel}${formatSleepRemaining()}`;
     };
     audio.onended = function () {
-      if (!state.tts.speaking) return;
+      if (audio !== state.tts.audioPlayer || !state.tts.speaking) return;
       stopAudioPlayer();
+      document.querySelectorAll(".part-hit.speaking").forEach(btn => btn.classList.remove("speaking"));
       if (isWholePageCustom) {
         stopSpeech();
         el.footerTts.textContent = isEn() ? "Finished reading page" : "本頁朗讀完成";
@@ -2588,8 +2765,9 @@
       }, state.tts.pauseBetweenMs);
     };
     audio.onerror = function () {
+      if (audio !== state.tts.audioPlayer) return;
       stopAudioPlayer();
-      if (!isWholePageCustom && state.tts.speaking && "speechSynthesis" in window) {
+      if (!isWholePageCustom && !state.tts.paragraphs[state.tts.paraIndex]?.usedFallback && state.tts.speaking && "speechSynthesis" in window) {
         const para = state.tts.paragraphs[state.tts.paraIndex];
         const norm = isEn() ? para.speakText : window.UrchinPronunciation.normalizeForSpeech(para.speakText, state.tts.usePronunciation);
         state.tts.ttsMode = "web_speech";
@@ -2605,6 +2783,147 @@
     });
   }
 
+  // Corrected recordings are separate from the archival narration.
+  const revisedTracks = new Set([
+    "en_p10_cap_0",
+    "en_p10_labels_0",
+    "en_p11_cap_0",
+    "en_p11_labels_0",
+    "en_p12_cap_0",
+    "en_p12_labels_0",
+    "en_p12_part_0",
+    "en_p12_part_1",
+    "en_p12_part_2",
+    "en_p12_part_3",
+    "en_p12_part_4",
+    "en_p12_part_5",
+    "en_p12_part_6",
+    "en_p13_labels_0",
+    "en_p13_para_0",
+    "en_p13_para_1",
+    "en_p14_labels_0",
+    "en_p14_para_0",
+    "en_p7_head",
+    "en_p8_para_4",
+    "en_p92_para_4",
+    "en_p94_para_0",
+    "en_p94_para_11",
+    "en_p9_labels_0",
+    "en_p9_para_0",
+    "en_p9_para_1",
+    "zh_p10_cap_0",
+    "zh_p10_labels_0",
+    "zh_p11_cap_0",
+    "zh_p11_labels_0",
+    "zh_p12_cap_0",
+    "zh_p12_labels_0",
+    "zh_p12_part_0",
+    "zh_p12_part_1",
+    "zh_p12_part_2",
+    "zh_p12_part_3",
+    "zh_p12_part_4",
+    "zh_p12_part_5",
+    "zh_p12_part_6",
+    "zh_p13_labels_0",
+    "zh_p13_para_0",
+    "zh_p13_para_1",
+    "zh_p14_labels_0",
+    "zh_p14_para_0",
+    "zh_p14_para_1",
+    "zh_p16_para_0",
+    "zh_p16_para_1",
+    "zh_p17_para_0",
+    "zh_p21_para_0",
+    "zh_p21_para_1",
+    "zh_p23_para_0",
+    "zh_p24_para_0",
+    "zh_p25_para_0",
+    "zh_p25_para_1",
+    "zh_p28_para_0",
+    "zh_p28_para_1",
+    "zh_p29_para_0",
+    "zh_p30_para_0",
+    "zh_p30_para_1",
+    "zh_p31_para_0",
+    "zh_p33_para_0",
+    "zh_p33_para_1",
+    "zh_p36_para_0",
+    "zh_p36_para_1",
+    "zh_p37_para_0",
+    "zh_p38_para_0",
+    "zh_p39_para_0",
+    "zh_p40_para_0",
+    "zh_p43_para_0",
+    "zh_p43_para_1",
+    "zh_p44_para_0",
+    "zh_p44_para_2",
+    "zh_p45_para_0",
+    "zh_p48_para_0",
+    "zh_p48_para_1",
+    "zh_p49_para_0",
+    "zh_p49_para_1",
+    "zh_p50_para_0",
+    "zh_p53_para_0",
+    "zh_p53_para_1",
+    "zh_p57_para_0",
+    "zh_p58_para_0",
+    "zh_p59_para_0",
+    "zh_p60_para_0",
+    "zh_p62_para_0",
+    "zh_p63_para_0",
+    "zh_p63_para_1",
+    "zh_p63_para_2",
+    "zh_p67_para_0",
+    "zh_p67_para_1",
+    "zh_p69_para_0",
+    "zh_p70_para_0",
+    "zh_p71_para_0",
+    "zh_p72_para_0",
+    "zh_p75_para_0",
+    "zh_p81_para_0",
+    "zh_p83_para_0",
+    "zh_p83_para_1",
+    "zh_p85_para_0",
+    "zh_p85_para_1",
+    "zh_p86_para_0",
+    "zh_p87_para_0",
+    "zh_p87_para_1",
+    "zh_p87_para_2",
+    "zh_p88_para_0",
+    "zh_p88_para_1",
+    "zh_p8_para_0",
+    "zh_p8_para_1",
+    "zh_p8_para_3",
+    "zh_p8_para_4",
+    "zh_p90_para_0",
+    "zh_p90_para_1",
+    "zh_p91_para_0",
+    "zh_p92_para_3",
+    "zh_p92_para_4",
+    "zh_p92_para_6",
+    "zh_p93_para_0",
+    "zh_p93_para_2",
+    "zh_p93_para_7",
+    "zh_p94_para_0",
+    "zh_p94_para_11",
+    "zh_p94_para_6",
+    "zh_p94_para_8",
+    "zh_p94_para_9",
+    "zh_p95_para_12",
+    "zh_p95_para_3",
+    "zh_p95_para_4",
+    "zh_p95_para_5",
+    "zh_p95_para_9",
+    "zh_p96_para_1",
+    "zh_p96_para_2",
+    "zh_p96_para_4",
+    "zh_p96_para_6",
+    "zh_p96_para_7",
+    "zh_p96_para_9",
+    "zh_p9_labels_0",
+    "zh_p9_para_0",
+    "zh_p9_para_1"
+  ]);
   function speakCurrentParagraph() {
     if (!state.tts.speaking) return;
 
@@ -2640,7 +2959,17 @@
     }
 
     // 2. Warm mature female narrator MP3 across all remaining pages
-    if (state.tts.useNeuralVoice && para.audio && para.voiceKind !== "author") {
+    // A pronunciation dictionary cannot change an already recorded MP3.
+    // Use local speech only when an appropriate voice is actually available.
+    const trackId = (isEn() ? "en_" : "zh_") + para.uid.replace(/(_part_\d+)_\d+$/, "$1");
+    if (revisedTracks.has(trackId) && (state.tts.useNeuralVoice || !("speechSynthesis" in window))) {
+      playAudioTrack("assets/voice-v05/" + trackId + ".mp3", isEn() ? "Atlas narration" : "圖冊朗讀", false, "neural_audio");
+      return;
+    }
+    const correctionLang = isEn() ? /^en/i : /^zh[-_](TW|Hant)/i;
+    const hasVoice = state.tts.voices.some(v => correctionLang.test(v.lang) && (v.localService || para.revised));
+    const corrected = para.revised || (!isEn() && state.tts.usePronunciation && /[殼壳殻]/.test(para.speakText));
+    if (!(corrected && hasVoice) && state.tts.useNeuralVoice && para.audio && para.voiceKind !== "author") {
       playAudioTrack(para.audio, isEn() ? "English Narrator" : "成熟廣播女聲", false, "neural_audio");
       return;
     }
@@ -2667,8 +2996,10 @@
   }
 
   function speakNextSubChunk() {
-    if (!state.tts.speaking) return;
+    if (!state.tts.speaking || state.tts.paused) return;
     if (state.tts.subIndex >= state.tts.subChunks.length) {
+      state.tts.currentUtterance = null;
+      document.querySelectorAll(".part-hit.speaking").forEach(btn => btn.classList.remove("speaking"));
       const totalP = state.tts.paragraphs.length;
       const curNum = state.tts.paraIndex + 1;
       el.footerTts.textContent = isEn() ? `Paragraph ${curNum}/${totalP} done, pausing…${formatSleepRemaining()}` : `段落 ${curNum}/${totalP} 結束，停頓中…${formatSleepRemaining()}`;
@@ -2690,7 +3021,11 @@
     state.tts.currentUtterance = utter;
     state.tts.currentChunkText = chunkText;
     state.tts.currentChunkOffset = 0;
-    const chosen = state.tts.voices.find((v) => v.voiceURI === state.tts.selectedVoiceURI);
+    const selected = state.tts.voices.find(v => v.voiceURI === state.tts.selectedVoiceURI);
+    const language = isEn() ? /^en/i : /^zh[-_](TW|Hant)/i;
+    const deviceVoice = state.tts.voices.find(v => v.localService && language.test(v.lang));
+    const chosen = selected && language.test(selected.lang) && (selected.localService || state.tts.userSelectedVoice)
+      ? selected : deviceVoice || state.tts.voices.find(v => language.test(v.lang));
     if (chosen) {
       utter.voice = chosen;
       utter.lang = chosen.lang || (isEn() ? "en-US" : "zh-TW");
@@ -2705,18 +3040,27 @@
       if (Number.isFinite(ev.charIndex)) state.tts.currentChunkOffset = Math.max(0, Math.min(chunkText.length, ev.charIndex));
     };
     utter.onstart = function () {
+      if (state.tts.currentUtterance !== utter) return;
       const totalP = state.tts.paragraphs.length;
       const curNum = state.tts.paraIndex + 1;
       el.footerTts.textContent = isEn() ? `Reading ${curNum}/${totalP}: ${chosen ? chosen.name : "en-US"}${formatSleepRemaining()}` : `分段朗讀 ${curNum}/${totalP}：${chosen ? chosen.name : "zh-TW"}${formatSleepRemaining()}`;
     };
     utter.onend = function () {
-      if (!state.tts.speaking) return;
+      if (state.tts.currentUtterance !== utter || !state.tts.speaking) return;
       state.tts.subIndex += 1;
       speakNextSubChunk();
     };
     utter.onerror = function (ev) {
+      if (state.tts.currentUtterance !== utter) return;
       if (ev.error === "canceled" || ev.error === "interrupted") return;
-      state.tts.speaking = false;
+      const row = state.tts.paragraphs[state.tts.paraIndex];
+      if (state.tts.subIndex === 0 && row?.audio && !row.usedFallback && !revisedTracks.has((isEn() ? "en_" : "zh_")+row.uid) && state.tts.useNeuralVoice) {
+        state.tts.currentUtterance = null;
+        state.tts.paragraphs[state.tts.paraIndex] = { ...row, usedFallback:true };
+        playAudioTrack(row.audio, isEn() ? "Original narration" : "原始朗讀", false, "neural_audio");
+        return;
+      }
+      stopSpeech();
       el.footerTts.textContent = isEn() ? `Audio error: ${ev.error || "unknown"}` : `朗讀錯誤：${ev.error || "未知"}`;
     };
 
@@ -2724,9 +3068,10 @@
   }
 
   function setFastReadHeld(held) {
-    const next = !!held;
+    const next = !!held && state.tts.speaking && !state.tts.paused;
     if (state.tts.fastReadHeld === next) return;
     state.tts.fastReadHeld = next;
+    el.spread.classList.toggle("reading-fast",next);
     if (el.btnFastForward) {
       el.btnFastForward.classList.toggle("active", next);
       el.btnFastForward.setAttribute("aria-pressed", next ? "true" : "false");
@@ -2736,19 +3081,11 @@
       state.tts.audioPlayer.playbackRate = Math.min(2.0, getEffectiveAudioPlaybackRate(state.tts.ttsMode) * multiplier);
       return;
     }
-    if (state.tts.speaking && !state.tts.paused && state.tts.ttsMode === "web_speech" && state.tts.currentUtterance && "speechSynthesis" in window) {
-      const text = state.tts.currentChunkText || "";
-      const rest = text.slice(state.tts.currentChunkOffset || 0);
-      if (!rest) return;
-      try { window.speechSynthesis.cancel(); } catch {}
-      state.tts.currentChunkOffset = 0;
-      window.setTimeout(() => {
-        if (state.tts.speaking && !state.tts.paused && state.tts.ttsMode === "web_speech") speakWebSpeechChunk(rest);
-      }, 25);
-    }
+    // Web Speech rates are sampled at utterance start. Never restart a word.
   }
 
   function togglePauseSpeech() {
+    setFastReadHeld(false);
     if (!state.tts.speaking) return;
     if (state.tts.audioPlayer) {
       if (state.tts.paused) {
@@ -2768,6 +3105,7 @@
     if (state.tts.paused) {
       window.speechSynthesis.resume();
       state.tts.paused = false;
+      if (!state.tts.currentUtterance) speakCurrentParagraph();
       el.footerTts.textContent = isEn() ? "Resuming narration" : "繼續柔和朗讀";
     } else {
       clearPauseTimeout();
@@ -2779,6 +3117,7 @@
   }
 
   function stopSpeech() {
+    state.tts.currentUtterance = null;
     clearPauseTimeout();
     stopAudioPlayer();
     state.tts.speaking = false;
@@ -2790,7 +3129,6 @@
     state.tts.subChunks = [];
     state.tts.subIndex = 0;
     setFastReadHeld(false);
-    state.tts.currentUtterance = null;
     state.tts.currentChunkText = "";
     state.tts.currentChunkOffset = 0;
     state.tts.paragraphs = [];
@@ -2883,7 +3221,7 @@
   });
 
   el.btnFirst.addEventListener("click", () => goToPage(1));
-  if (el.btnReturnToc) el.btnReturnToc.addEventListener("click", () => goToPage(state.lastTocPage));
+  if (el.btnReturnToc) el.btnReturnToc.addEventListener("click", returnToContents);
   el.btnLast.addEventListener("click", () => goToPage(TOTAL));
   if (el.btnSideFirst) el.btnSideFirst.addEventListener("click", () => goToPage(1));
   if (el.btnSideLast) el.btnSideLast.addEventListener("click", () => goToPage(TOTAL));
@@ -3021,7 +3359,7 @@
     state.tts.rate = Number(el.rateSlider.value);
     el.rateLabel.textContent = `${state.tts.rate.toFixed(2)}x`;
     if (state.tts.audioPlayer) {
-      state.tts.audioPlayer.playbackRate = getEffectiveAudioPlaybackRate(state.tts.ttsMode);
+      state.tts.audioPlayer.playbackRate = Math.min(2, getEffectiveAudioPlaybackRate(state.tts.ttsMode) * (state.tts.fastReadHeld ? 1.75 : 1));
     }
   });
   el.pitchSlider.addEventListener("input", () => {
@@ -3237,6 +3575,7 @@
       ttsParaIndex: state.tts.paraIndex,
       ttsParaCount: state.tts.paragraphs.length,
       ttsRate: state.tts.rate,
+      fastReadHeld: state.tts.fastReadHeld,
       ttsPlaybackRate: state.tts.audioPlayer ? Number(state.tts.audioPlayer.playbackRate.toFixed(3)) : null,
       ttsPauseBetweenMs: state.tts.pauseBetweenMs,
       ttsSleepMinutes: state.tts.sleepMinutes,
