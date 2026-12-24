@@ -110,7 +110,7 @@ function cabinetView(){
        '</div>';
       }).join('')+'</div>'
     : '<p class="case-empty">'+t('按「製作標本卡」，加入採集、清理或上架照片。標本卡只保存在目前瀏覽器，可以下載或分享。','Use “Make a specimen card” to add field, preparation or display photos. Cards stay in this browser until you share a copy.')+'</p>')+
-   '<div class="case-footer"><span>'+t('化石圖版出自《黃大一博士捐贈海膽化石圖冊》。方解石為另列的教學對照標本。','Fossil plates from the atlas of specimens donated by Dr. Huang. The calcite is a separate teaching specimen.')+'</span><a href="#classroom">'+t('前往遠端教室','Go to class')+' →</a></div>'+
+   '<div class="case-footer"><span>'+t('化石圖版出自《黃大一博士捐贈海膽化石圖冊》。方解石為另列的教學對照標本。','Fossil plates from the atlas of specimens donated by Dr. Huang. The calcite is a separate teaching specimen.')+'</span><span style="display:flex;gap:1rem;flex-wrap:wrap"><a href="#student-showcase">'+t('學員作品展','Student Showcase')+' →</a><a href="#classroom">'+t('前往遠端教室','Go to class')+' →</a></span></div>'+
   '</div>';
 }
 

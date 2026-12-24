@@ -1,0 +1,13 @@
+{
+  "updatedAt": "2026-12-24",
+  "note": "Public allowlisted student showcase feed. Contains ONLY teacher-approved works with explicit public consent. Never store emails, teacher notes, pending submissions, or unpublished links here.",
+  "courses": [
+    {
+      "id": "ntu-2026-12-31",
+      "date": "2026.12.31",
+      "zh": "2026.12.31｜國立臺灣大學地質科學系｜古沙錢海膽・動起來",
+      "en": "Dec 31, 2026 | NTU Dept. of Geosciences | Fossil Sand Dollars Alive — From Book to Animation"
+    }
+  ],
+  "works": []
+}

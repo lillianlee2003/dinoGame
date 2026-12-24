@@ -387,6 +387,28 @@
       text-align: left;
       font-size: 0.9375rem;
     }
+    table.monograph-table thead th:first-child,
+    table.monograph-table tbody td:first-child {
+      width: 1%;
+      min-width: 7.5em;
+      white-space: nowrap;
+      padding-right: 1.15rem;
+    }
+    html:lang(en) table.monograph-table thead th:first-child,
+    html:lang(en) table.monograph-table tbody td:first-child {
+      min-width: 9.5em;
+      white-space: normal;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    /* V06.3 formal prose first-line indent (2 CJK chars; 1.4em EN). Not for headings/buttons/tables/lists/captions/e-book. */
+    .prose-body {
+      text-indent: 2em;
+      line-height: 1.78;
+    }
+    html:lang(en) .prose-body {
+      text-indent: 1.4em;
+    }
     table.monograph-table thead th {
       font-family: var(--font-label);
       font-size: var(--label-size);
@@ -866,7 +888,7 @@
     }
     .folio-header .display-title {max-width:none}
     :lang(en) {word-break:normal;line-break:auto}
-    .plate-frame,.washi-card,.btn,.specimen-card,.specimen-title {overflow-wrap:anywhere;min-width:0}
+    .plate-frame,.washi-card,.btn,.specimen-card,.specimen-title {overflow-wrap:break-word;word-break:normal;hyphens:none;min-width:0}
     @media (max-width:650px){.plate-svg{min-height:0!important}}
     .hotspot-node.narrating circle.ring {fill:#ffdf90;stroke:#9b421e;stroke-width:2.6}
     .index-nav a,.btn {text-wrap:balance}
@@ -880,19 +902,54 @@
     .table-wrap {min-width:0}
     table.monograph-table thead th {white-space:normal}
     @media(max-width:600px){
+      .table-wrap {background:transparent;border:0;overflow:visible}
       table.monograph-table {display:block}
       table.monograph-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-      table.monograph-table tbody {display:block}
-      table.monograph-table tbody tr {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:.65rem .25rem;gap:.4rem 1rem;border-bottom:var(--rule-linen)}
-      table.monograph-table tbody td {text-wrap:pretty;border:0;padding:0;line-height:1.55;overflow-wrap:anywhere}
-      table.monograph-table tbody td:first-child {grid-column:1/-1;font-size:1.04rem}
-      table.monograph-table tbody td[data-col]::before {display:block;content:attr(data-col);color:var(--secondary);font-weight:650;font-size:.91rem;margin-bottom:.22rem}
+      table.monograph-table tbody {display:grid;gap:.75rem}
+      table.monograph-table tbody tr {
+        display:grid;
+        grid-template-columns:1fr;
+        background:var(--surface-plate);
+        border:1px solid var(--outline-variant);
+        border-left:3px solid var(--ochre);
+        border-radius:10px;
+        padding:.85rem 1rem;
+        gap:.55rem;
+      }
+      table.monograph-table tbody td {
+        text-wrap:pretty;
+        border:0;
+        padding:0;
+        line-height:1.6;
+        overflow-wrap:break-word;
+        word-break:normal;
+        hyphens:none;
+      }
+      table.monograph-table tbody td:first-child {
+        width:auto;
+        min-width:0;
+        white-space:normal;
+        font-size:1.06rem;
+        color:var(--wilderness-deep);
+        padding-bottom:.38rem;
+        border-bottom:1px dashed var(--outline-variant);
+      }
+      table.monograph-table tbody td[data-col]::before {
+        display:block;
+        content:attr(data-col);
+        color:var(--secondary);
+        font-weight:650;
+        font-size:.88rem;
+        margin-bottom:.16rem;
+      }
       .plate-caption-bar .label-mono {margin-inline-start:auto}
-      html:lang(zh) table.monograph-table tbody td {text-wrap:balance}
     }
   </style>
-  <link href="assets/museum/gallery.css?v=v06.2" rel="stylesheet">
-  <script defer src="assets/museum/gallery.js?v=v06.2"></script>
+  <link href="assets/museum/gallery.css?v=v06.3" rel="stylesheet">
+  <link href="assets/museum/student-showcase.css?v=v06.3" rel="stylesheet">
+  <script defer src="assets/museum/gallery.js?v=v06.3"></script>
+  <script defer src="assets/museum/student-showcase-config.js?v=v06.3"></script>
+  <script defer src="assets/museum/student-showcase.js?v=v06.3"></script>
 </head>
 <body>
   <div class="language-bar"><button id="site-lang-toggle" class="btn btn-secondary site-lang-toggle" type="button" aria-label="Switch site language">English</button></div>
@@ -923,12 +980,13 @@
         <div class="label-mono">ECHINOIDEA FOSSIL MONOGRAPH · TAIWAN</div>
         <h1 class="display-title">臺灣古海膽圖冊</h1><div class="alternate-title" lang="en">Atlas of Fossil Sea Urchins of Taiwan</div>
         <p class="subhead-moss">古海膽演化特徵、解剖構造與臺灣 WSJE 館藏標本圖譜</p>
-        <p class="lede-copy">本圖冊聚焦棘皮動物門海膽綱的骨骼構造與演化分異，結合臺灣各地層採集之 WSJE 系列海膽化石標本、影音播放清單與互動式電子書串接，供自然史研究與科普閱覽使用。</p>
+        <p class="lede-copy prose-body">本圖冊聚焦棘皮動物門海膽綱的骨骼構造與演化分異，結合臺灣各地層採集之 WSJE 系列海膽化石標本、影音播放清單與互動式電子書串接，供自然史研究與科普閱覽使用。</p>
         <nav class="index-nav" aria-label="圖冊章節導覽">
           <a href="#evolution">演化分異</a>
           <a href="#anatomy">解剖圖譜</a>
           <a href="#specimens">館藏標本</a>
           <a href="#media">影音專區</a>
+          <a href="#student-showcase">學員作品展</a>
           <a href="#ebook">電子書專區</a>
           <a href="#museum" aria-label="玩石家博石舘"><img class="nav-brand-logo" src="assets/museum/logo.png" alt="玩石家"><span id="museum-nav">博石舘</span></a>
           <a href="#classroom"><span id="classroom-nav">遠端教室</span></a>
@@ -965,7 +1023,7 @@
           <h2 class="chapter-title">演化分異：從礁石五輻對稱到潛沙兩側對稱</h2>
         </div>
       </div>
-      <p class="chapter-summary">早侏羅紀歪形海膽自正形海膽祖先分出後，逐步由海底基質表層轉向潛沙穴居。體殼演化出前後主軸、扁平化或心形輪廓，並特化呼吸瓣帶與帶線以維持泥沙中的氣體交換與水流循環。</p>
+      <p class="chapter-summary prose-body">早侏羅紀歪形海膽自正形海膽祖先分出後，逐步由海底基質表層轉向潛沙穴居。體殼演化出前後主軸、扁平化或心形輪廓，並特化呼吸瓣帶與帶線以維持泥沙中的氣體交換與水流循環。</p>
 
       <div class="split-asymmetric">
         <div class="table-wrap">
@@ -1113,7 +1171,7 @@
           <div class="washi-card" id="anatomy-detail-card">
             <div class="label-mono" id="anatomy-detail-badge">STRUCTURE · 01</div>
             <h3 id="anatomy-detail-title" style="font-family: var(--font-headline); font-weight: 600; margin: var(--space-xs) 0;">高鎂方解石內骨骼</h3>
-            <p id="anatomy-detail-desc" style="margin: 0 0 var(--space-sm); color: var(--on-surface);">海膽活體時硬殼外側包覆表皮膜，屬於內骨骼。結晶過程中鎂離子嵌入方解石晶格，大幅提升抗壓與耐地層擠壓能力，使其容易完整保存為化石。</p>
+            <p id="anatomy-detail-desc" class="prose-body" style="margin: 0 0 var(--space-sm); color: var(--on-surface);">海膽活體時硬殼外側包覆表皮膜，屬於內骨骼。結晶過程中鎂離子嵌入方解石晶格，大幅提升抗壓與耐地層擠壓能力，使其容易完整保存為化石。</p>
             <div class="tag-square" id="anatomy-detail-evidence">化石證據層級：硬殼骨板可直接於化石觀察</div>
           </div>
 
@@ -1143,7 +1201,7 @@
 
       <div class="washi-card">
         <div class="label-cjk">科學判讀說明</div>
-        <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem; color: var(--on-surface-variant);">各地點係依臺灣由北至南地理排列，並非演化先後或地層年代排序；「呼吸瓣帶」為便於科普之稱呼，正式分類與產地層位仍須逐件核對採集紀錄卡。</p>
+        <p class="prose-body" style="margin: var(--space-xs) 0 0; font-size: 0.9375rem; color: var(--on-surface-variant);">各地點係依臺灣由北至南地理排列，並非演化先後或地層年代排序；「呼吸瓣帶」為便於科普之稱呼，正式分類與產地層位仍須逐件核對採集紀錄卡。</p>
       </div>
 
       <div class="catalogue-layout">
@@ -1171,7 +1229,7 @@
               <dt class="label-cjk">棲地脈絡</dt>
               <dd id="insp-env" style="margin: 0;">岩礁與珊瑚礁淺海環境</dd>
             </dl>
-            <p id="insp-desc" style="margin: 0 0 var(--space-sm); font-size: 0.9375rem; color: var(--on-surface-variant);"></p>
+            <p id="insp-desc" class="prose-body" style="margin: 0 0 var(--space-sm); font-size: 0.9375rem; color: var(--on-surface-variant);"></p>
             <div class="label-cjk" id="insp-note" style="color: var(--tertiary);"></div>
           </div>
 
@@ -1294,10 +1352,14 @@
               <li>依清單序列檢視臺灣不同地層出產的化石實物特徵。</li>
               <li>留意影片中「現生解剖示意」與「化石實物觀察」的區分。</li>
             </ul>
+            <p style="margin: var(--space-md) 0 0;"><a class="colophon-home-link" href="#student-showcase">前往學員作品展 →</a></p>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- STUDENT SHOWCASE (Independent from the six atlas science films) -->
+    <section id="student-showcase" class="chapter" aria-label="學員作品展"></section>
 
     <!-- SECTION 05: INTERACTIVE HTML E-BOOK INTEGRATION -->
     <section id="ebook" class="chapter reveal-section">
@@ -1337,7 +1399,7 @@
     <footer class="colophon">
       <a class="colophon-home-link" href="#top" onclick="goBackHome(event)">↑ 回首頁</a>
       <div class="label-mono">SOURCES & CURATORIAL NOTE</div>
-      <p style="margin: 0;">資料基礎彙整自臺灣古海膽化石圖鑑內文初稿、WSJE 館藏標本紀錄脈絡、古海膽解剖與演化專題筆記，並參照 Smith (1984)、Mihaljević et al. (2011) 與 Lee et al. (2023) 之系統演化研究架構。</p>
+      <p class="prose-body" style="margin: 0;">資料基礎彙整自臺灣古海膽化石圖鑑內文初稿、WSJE 館藏標本紀錄脈絡、古海膽解剖與演化專題筆記，並參照 Smith (1984)、Mihaljević et al. (2011) 與 Lee et al. (2023) 之系統演化研究架構。</p>
       <p style="margin: 0;">古海膽圖冊 · 靜態科學圖鑑與數位出版介面</p>
     </footer>
   </main>
@@ -1805,12 +1867,12 @@
           <!-- Apical Madreporite -->
           <circle cx="230" cy="84" r="14" fill="var(--surface-plate)" stroke="var(--outline)" stroke-width="1.3"/>
           <circle cx="230" cy="84" r="5" fill="var(--secondary)"/>
-          <!-- Tubercles & Spines hint -->
-          <g stroke="var(--on-surface-variant)" stroke-width="1">
-            <circle cx="320" cy="158" r="5" fill="var(--surface-plate)"/>
-            <line x1="324" y1="156" x2="366" y2="140"/>
-            <circle cx="332" cy="184" r="4" fill="var(--surface-plate)"/>
-            <line x1="336" y1="184" x2="368" y2="180"/>
+          <!-- Small surface tubercle icons (no stray leader-like lines extending outside test) -->
+          <g stroke="var(--on-surface-variant)" stroke-width="1" fill="var(--surface-plate)">
+            <circle cx="320" cy="158" r="5"/>
+            <polygon points="324,155 339,149 326,161" fill="var(--surface-container-high)"/>
+            <circle cx="328" cy="184" r="4"/>
+            <polygon points="332,182 344,180 332,187" fill="var(--surface-container-high)"/>
           </g>
         `;
         leaderLayout = [
@@ -1906,9 +1968,9 @@
         </g>`;
       }).join(``);
 
-      stage.innerHTML = `<svg class="plate-svg" viewBox="-82 22 624 282" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${translateSiteText(plate.caption)}">
-        <rect x="-80" y="24" width="620" height="278" rx="8" fill="var(--surface-plate)"/>
-        <rect x="-72" y="32" width="604" height="262" rx="6" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+      stage.innerHTML = `<svg class="plate-svg" viewBox="-98 18 656 288" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${translateSiteText(plate.caption)}">
+        <rect x="-94" y="22" width="648" height="280" rx="8" fill="var(--surface-plate)"/>
+        <rect x="-86" y="30" width="632" height="264" rx="6" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
         ${illustrationMarkup}
         ${nodesMarkup}
       </svg>`;
@@ -2127,7 +2189,7 @@
       [`典型棲地`, `Typical habitat`], [`岩礁、珊瑚礁等堅硬淺海基質`, `Hard shallow-water substrates such as rocky and coral reefs`], [`淺海砂灘、平靜細泥或混濁砂泥沉積底質`, `Shallow sandy shores, quiet fine mud, or mixed sand-and-mud sediment`],
       [`正形海膽`, `Regular echinoid`], [`五輻對稱 · 肛圍居中`, `Pentaradial symmetry · central anus`], [`岩礁底質表層棲息`, `Lives on the surface of rocky substrate`], [`歪形海膽`, `Irregular echinoid`], [`兩側對稱 · 肛圍後移`, `Bilateral symmetry · rearward anus`], [`泥沙潛穴與特化瓣帶`, `Burrowing in sediment with specialized petals`],
       [`圖版 I｜正形與歪形海膽構造對比`, `Plate I | Regular and irregular echinoid anatomy`],
-      [`高鎂方解石內骨骼`, `High-magnesium calcite endoskeleton`], [`化石證據層級：硬殼骨板可直接於化石觀察`, `Fossil evidence: skeletal plates are directly observable in fossils`], [`點選圖面名稱，即可檢視並聆聽構造說明`, `Select a labeled part on the diagram to read and listen`], [`點選編號，聆聽構造說明`, `Select a labeled part on the diagram to read and listen`], [`博石舘`, `Fossil Hall`], [`玩石家博石舘`, `WSJE Fossil Hall`], [`↑ 回首頁`, `↑ Home`], [`回首頁`, `Home`],
+      [`高鎂方解石內骨骼`, `High-magnesium calcite endoskeleton`], [`化石證據層級：硬殼骨板可直接於化石觀察`, `Fossil evidence: skeletal plates are directly observable in fossils`], [`點選圖面名稱，即可檢視並聆聽構造說明`, `Select a labeled part on the diagram to read and listen`], [`點選編號，聆聽構造說明`, `Select a labeled part on the diagram to read and listen`], [`博石舘`, `Fossil Hall`], [`玩石家博石舘`, `WSJE Fossil Hall`], [`學員作品展`, `Student Showcase`], [`前往學員作品展 →`, `Explore Student Showcase →`], [`↑ 回首頁`, `↑ Home`], [`回首頁`, `Home`],
       [`科學判讀說明`, `Scientific note`], [`各地點係依臺灣由北至南地理排列，並非演化先後或地層年代排序；「呼吸瓣帶」為便於科普之稱呼，正式分類與產地層位仍須逐件核對採集紀錄卡。`, `Sites are arranged geographically from north to south, not by evolutionary order or geological age. “Respiratory petal” is a plain-language term; each specimen’s formal classification and stratigraphic locality should be checked against its collection record.`],
       [`採集地點`, `Locality`], [`殼長尺寸`, `Test length`], [`棲地脈絡`, `Habitat context`],
       [`點選圖面產地標記可直接切換檢索對應標本`, `Select a locality marker to view its associated specimen`],
@@ -2239,7 +2301,7 @@
       let node;
       while ((node = walker.nextNode())) {
         const parent = node.parentElement;
-        if (!parent || parent.closest(`script,style,iframe,button.video-select-button`)) continue;
+        if (!parent || parent.closest(`script,style,iframe,button.video-select-button,#museum-nav,#classroom-nav,#student-showcase,#museum,#classroom`)) continue;
         if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
         const original = originalTextNodes.get(node);
         const key = original.trim();

@@ -12,7 +12,9 @@
   color:var(--ink);
   line-height:1.65;
   scroll-margin-top:20px;
-  overflow-wrap:anywhere;
+  overflow-wrap:break-word;
+  word-break:normal;
+  hyphens:none;
 }
 :is(#museum,#classroom,#specimen-window) :is(button,input,textarea,select){
   font:inherit;
@@ -538,6 +540,11 @@ body:has(#specimen-window[open]){
 }
 .case-note{
   white-space:pre-line;
+  text-indent:2em;
+  line-height:1.75;
+}
+html:lang(en) .case-note{
+  text-indent:1.4em;
 }
 .case-actions{
   display:flex;
