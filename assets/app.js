@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const ASSET_VERSION = "v05.6";
+  const ASSET_VERSION = "v06.1";
   function versionedAssetUrl(src) {
     const raw = String(src || "").trim();
     if (!raw || /^(?:data:|blob:|https?:\/\/)/i.test(raw)) return raw;
@@ -344,17 +344,30 @@
   }
 
   function setLanguage(nextLang) {
-    const target = nextLang === "en" && DATA_EN ? "en" : "zh";
+    if (nextLang === "en" && !DATA_EN) {
+      showBanner("英文資料未載入，請重新整理網頁。", true);
+      return;
+    }
+    const target = nextLang === "en" ? "en" : "zh";
     if (state.lang === target && DATA === (target === "en" ? DATA_EN : DATA_ZH)) return;
     stopSpeech();
     state.lang = target;
+    if (target === "en") {
+      state.viewMode = "magazine";
+      setTextPanelOpen(false);
+    }
     state.tts.userSelectedVoice = false;
     DATA = target === "en" ? DATA_EN : DATA_ZH;
     try { window.sessionStorage.setItem("urchinAtlasLang", target); } catch {}
     applyLanguageUI();
-    populateVoices();
+    updateDockToggle();
     renderSidebar();
     renderSpread();
+    try {
+      populateVoices();
+    } catch (err) {
+      console.warn("Voice selection unavailable", err);
+    }
     requestAnimationFrame(() => { renderSpread(); });
     showTapToast(target === "en" ? "🌐 Switched to English" : "🌐 已切換為繁體中文");
   }
@@ -1298,6 +1311,12 @@
         openLightbox(versionedAssetUrl(fig.src), ed.heading);
       });
       wrap.appendChild(img);
+      if (isEn()) {
+        const title = document.createElement("h2");
+        title.className = "mag-cover-title en-cover-title";
+        title.textContent = ed.heading || "Atlas of Fossil Sea Urchins Donated by Dr. Huang Dayi";
+        wrap.appendChild(title);
+      }
 
       const actions = document.createElement("div");
       actions.className = "mag-cover-actions";
@@ -2558,14 +2577,21 @@
   }
 
   function populateVoices() {
+    if (!el.voiceSelect) return;
     if (!("speechSynthesis" in window)) {
       el.voiceSelect.innerHTML = isEn() ? "<option value=''>Offline English voice ready</option>" : "<option value=''>離線自然女聲已就緒</option>";
       return;
     }
 
-    const all = window.speechSynthesis.getVoices() || [];
+    let all = [];
+    try {
+      all = window.speechSynthesis.getVoices() || [];
+    } catch (err) {
+      console.warn("speechSynthesis.getVoices() failed", err);
+      return;
+    }
     state.tts.voices = all;
-    if (all.length === 0) return;
+    if (!Array.isArray(all) || all.length === 0) return;
 
     const scored = all
       .map((v) => {
@@ -3533,13 +3559,26 @@
   }
 
   if (el.btnToggleLang) {
-    if (!DATA_EN) {
-      el.btnToggleLang.style.display = "none";
-    } else {
-      el.btnToggleLang.addEventListener("click", () => {
-        setLanguage(state.lang === "en" ? "zh" : "en");
-      });
-    }
+    el.btnToggleLang.addEventListener("click", () => {
+      setLanguage(state.lang === "en" ? "zh" : "en");
+    });
+  }
+
+  const dockToggle = document.getElementById("btnToggleDock");
+  const dock = document.querySelector(".bottom-dock");
+  function updateDockToggle() {
+    if (!dockToggle || !dock) return;
+    const open = dock.classList.contains("dock-expanded");
+    dockToggle.setAttribute("aria-expanded", String(open));
+    dockToggle.title = isEn() ? (open ? "Hide more tools" : "Show more tools") : (open ? "收合更多工具" : "展開更多工具");
+    dockToggle.setAttribute("aria-label", dockToggle.title);
+  }
+  if (dockToggle && dock) {
+    dockToggle.addEventListener("click", () => {
+      dock.classList.toggle("dock-expanded");
+      updateDockToggle();
+      requestAnimationFrame(() => renderSpread());
+    });
   }
 
   window.EBOOK_APP = {
@@ -3595,6 +3634,7 @@
   };
 
   applyLanguageUI();
+  updateDockToggle();
   syncAbToggleUI();
   setSidebarOpen(false);
   setTextPanelOpen(false);

@@ -2555,3 +2555,184 @@ body.lang-en .bottom-dock .tool-group {flex-wrap:wrap}
 @media (max-width:700px) {
   .book-spread.from-toc .mag-page .mag-scroll {padding-inline:20px!important}
 }
+
+/* V06.1 compact collapsible mobile dock & English cover title; desktop unchanged. */
+#btnToggleDock {
+  display: none;
+}
+
+.btn-dock-toggle svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  display: block;
+  transition: transform 0.18s ease;
+}
+
+.bottom-dock.dock-expanded .btn-dock-toggle svg {
+  transform: rotate(180deg);
+}
+
+.en-cover-title {
+  flex: 0 0 auto;
+  font-size: clamp(12px, 3vw, 19px);
+  line-height: 1.25;
+  margin: 4px 0 2px;
+  text-align: center;
+  color: #1b2d34;
+  font-weight: 700;
+}
+
+body.lang-en .mag-cover-art {
+  max-height: calc(100% - 104px);
+}
+
+@media (max-width: 700px), (max-width: 1000px) and (max-height: 630px) {
+  .bottom-dock:not(.dock-expanded) {
+    padding: 4px 8px max(4px, env(safe-area-inset-bottom));
+    max-height: none;
+    overflow: visible;
+  }
+
+  body .bottom-dock:not(.dock-expanded) .dock-controls,
+  body.lang-en .bottom-dock:not(.dock-expanded) .dock-controls {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .bottom-dock:not(.dock-expanded) .tool-group:not(.tts-group):not(:first-child) {
+    display: none;
+  }
+
+  body .bottom-dock:not(.dock-expanded) .tool-group:first-child,
+  body.lang-en .bottom-dock:not(.dock-expanded) .tool-group:first-child {
+    flex: 0 0 auto;
+    order: -3;
+    flex-wrap: nowrap;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  body .bottom-dock:not(.dock-expanded) .tts-group,
+  body.lang-en .bottom-dock:not(.dock-expanded) .tts-group {
+    flex: 1 1 auto;
+    flex-basis: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    position: static;
+    padding: 0;
+    gap: 6px;
+    background: transparent;
+  }
+
+  .bottom-dock:not(.dock-expanded) :is(#btnToggleSidebar, #btnFastForward, #btnPrevPara, #btnNextPara, #btnToggleSettings) {
+    display: none;
+  }
+
+  .bottom-dock #btnToggleDock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 4px 8px;
+  }
+
+  .bottom-dock:not(.dock-expanded) #btnToggleDock {
+    margin-left: auto;
+  }
+
+  .bottom-dock:not(.dock-expanded) .tool-group button {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 4px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .bottom-dock:not(.dock-expanded) #btnToggleLang {
+    padding: 4px 11px !important;
+  }
+
+  .bottom-dock.dock-expanded {
+    padding: 6px 8px max(6px, env(safe-area-inset-bottom));
+    max-height: min(45dvh, 272px);
+    overflow-y: auto;
+  }
+
+  .bottom-dock.dock-expanded .dock-controls {
+    gap: 4px;
+  }
+
+  .bottom-dock.dock-expanded .dock-controls .tts-group {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 4px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .bottom-dock.dock-expanded .dock-controls .tts-group button {
+    min-height: 38px;
+    min-width: 36px;
+    padding: 4px 6px;
+  }
+
+  .bottom-dock.dock-expanded .tool-group button {
+    min-height: 36px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+  }
+
+  /* Keep P01 cover artwork, English title, and action buttons fully visible on 9:16 mobile */
+  .mag-fit-inner:has(> .mag-cover-wrap) {
+    height: 100%;
+    max-height: 100%;
+  }
+
+  .mag-cover-wrap {
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    gap: 4px;
+  }
+
+  .mag-cover-art {
+    flex: 1 1 0;
+    min-height: 0;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100%;
+    max-height: calc(100% - 44px) !important;
+    object-fit: contain;
+  }
+
+  body.lang-en .mag-cover-art {
+    max-height: calc(100% - 86px) !important;
+  }
+
+  .mag-cover-actions {
+    flex: 0 0 auto;
+    padding-bottom: 2px;
+  }
+
+  /* Reserve side-ribbon clearance on mobile so text never touches the vertical taxonomy ribbon */
+  .mag-page.has-rib-right .mag-scroll {
+    padding-right: 30px !important;
+  }
+
+  .mag-page.has-rib-left .mag-scroll {
+    padding-left: 30px !important;
+  }
+}
