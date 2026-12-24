@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const ASSET_VERSION = "v06.1";
+  const ASSET_VERSION = "v06.2";
   function versionedAssetUrl(src) {
     const raw = String(src || "").trim();
     if (!raw || /^(?:data:|blob:|https?:\/\/)/i.test(raw)) return raw;
@@ -128,13 +128,50 @@
     },
   };
 
+  const EBOOK_STATE_KEY = "urchinAtlasSessionV062";
+  let ebookStateReady = false;
+  function loadEbookSession() {
+    try {
+      const raw = window.sessionStorage.getItem(EBOOK_STATE_KEY) || window.localStorage.getItem(EBOOK_STATE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+  function saveEbookSession(patch = {}) {
+    if (!ebookStateReady && !Object.keys(patch).length) return;
+    try {
+      const dockEl = document.querySelector(".bottom-dock");
+      const portraitPhone = window.matchMedia && window.matchMedia("(max-width: 700px) and (orientation: portrait)").matches;
+      const prev = loadEbookSession() || {};
+      const next = Object.assign({}, prev, {
+        page: state.page,
+        lang: state.lang,
+        viewMode: state.viewMode,
+        mode: portraitPhone ? (prev.mode || "double") : state.mode,
+        dockExpanded: !!(dockEl && dockEl.classList.contains("dock-expanded")),
+      }, patch);
+      const raw = JSON.stringify(next);
+      window.sessionStorage.setItem(EBOOK_STATE_KEY, raw);
+      window.localStorage.setItem(EBOOK_STATE_KEY, raw);
+    } catch {}
+  }
+
   try {
+    const savedSession = loadEbookSession();
     const savedTocPage = Number(window.sessionStorage.getItem("urchinAtlasLastTocPage"));
     if (savedTocPage >= 2 && savedTocPage <= 4) state.lastTocPage = savedTocPage;
-    const savedLang = window.sessionStorage.getItem("urchinAtlasLang");
+    const savedLang = window.sessionStorage.getItem("urchinAtlasLang") || window.localStorage.getItem("urchinAtlasLang") || savedSession?.lang;
     if (savedLang === "en" && DATA_EN) {
       state.lang = "en";
       DATA = DATA_EN;
+    }
+    if (savedSession) {
+      const p = Number(savedSession.page);
+      if (Number.isInteger(p) && p >= 1 && p <= TOTAL) state.page = p;
+      if (savedSession.viewMode === "magazine" || savedSession.viewMode === "scan") state.viewMode = savedSession.viewMode;
+      const portraitPhone = window.matchMedia && window.matchMedia("(max-width: 700px) and (orientation: portrait)").matches;
+      if (!portraitPhone && (savedSession.mode === "single" || savedSession.mode === "double")) state.mode = savedSession.mode;
     }
   } catch {}
 
@@ -283,6 +320,8 @@
     setTxt("#btnPanMode", "拖曳平移", "Pan");
     setTxt("#btnLoadCustomAudio", "📂 載入個人錄音", "📂 Load Audio");
     setTxt("#btnToggleSidebar", "📑 目錄", "📑 Contents");
+    setTxt("#btnBackHome", "🏠 回首頁", "🏠 Home");
+    setTitle("#btnBackHome", "返回《台灣古海膽》網站首頁", "Back to Atlas home");
     setTxt("#btnModeSingle", "單頁", "Single");
     setTxt("#btnModeDouble", "雙頁", "Spread");
     setTxt("#btnFirst", "⏮ 首頁", "⏮ First");
@@ -358,7 +397,11 @@
     }
     state.tts.userSelectedVoice = false;
     DATA = target === "en" ? DATA_EN : DATA_ZH;
-    try { window.sessionStorage.setItem("urchinAtlasLang", target); } catch {}
+    try {
+      window.sessionStorage.setItem("urchinAtlasLang", target);
+      window.localStorage.setItem("urchinAtlasLang", target);
+    } catch {}
+    saveEbookSession({ lang: target });
     applyLanguageUI();
     updateDockToggle();
     renderSidebar();
@@ -887,7 +930,7 @@
           link.rel = "noopener noreferrer";
           link.textContent = person;
           link.title = isEn() ? "Huang Dayi on Wikipedia (in Chinese)" : "在新分頁開啟維基百科：黃大一";
-          link.addEventListener("click", (ev) => ev.stopPropagation());
+          link.addEventListener("click", (ev) => { ev.stopPropagation(); saveEbookSession(); });
           const fragment = document.createDocumentFragment();
           if (before) fragment.appendChild(document.createTextNode(before));
           fragment.appendChild(link);
@@ -1580,6 +1623,10 @@
           </div>
           <img class="mag-qr-img" src="${escapeHtml(versionedAssetUrl(ed.qr_card.image))}" alt="${isEn() ? "Audio guide QR code" : "語音解說二維碼"}" title="${isEn() ? "Click to enlarge QR code" : "點擊放大掃描二維碼"}" />
         `;
+        const qrLinkEl = qrCard.querySelector(".mag-qr-link");
+        if (qrLinkEl) {
+          qrLinkEl.addEventListener("click", (ev) => { ev.stopPropagation(); saveEbookSession(); });
+        }
         const qrImgEl = qrCard.querySelector(".mag-qr-img");
         if (qrImgEl) {
           qrImgEl.addEventListener("load", () => autoFitMagazinePages());
@@ -2098,11 +2145,13 @@
         if (underShadow.parentNode) underShadow.remove();
         if (ctrl.leaf.parentNode) ctrl.leaf.remove();
         state.isFlipping = false;
+        saveEbookSession({ page: state.page });
       }, 1280);
       return;
     }
 
     state.page = targetPage;
+    saveEbookSession({ page: state.page });
     renderSpread();
     if (oldSlots.length > 0 && spreadW > 0) {
       const sweep = document.createElement("div");
@@ -2187,6 +2236,7 @@
     if (clamped !== state.page) playPageFlipSound();
     stopSpeech();
     state.page = clamped;
+    saveEbookSession({ page: clamped });
     renderSpread();
   }
 
@@ -2210,6 +2260,7 @@
       state.expandFullText = false;
       setTextPanelOpen(true);
     }
+    saveEbookSession({ viewMode: state.viewMode });
     renderSpread();
   }
 
@@ -3262,11 +3313,13 @@
   el.btnModeSingle.addEventListener("click", () => {
     state.mode = "single";
     try { window.localStorage.setItem("urchinAtlasMode", state.mode); } catch {}
+    saveEbookSession({ mode: state.mode });
     renderSpread();
   });
   el.btnModeDouble.addEventListener("click", () => {
     state.mode = "double";
     try { window.localStorage.setItem("urchinAtlasMode", state.mode); } catch {}
+    saveEbookSession({ mode: state.mode });
     renderSpread();
   });
 
@@ -3577,9 +3630,18 @@
     dockToggle.addEventListener("click", () => {
       dock.classList.toggle("dock-expanded");
       updateDockToggle();
+      saveEbookSession({ dockExpanded: dock.classList.contains("dock-expanded") });
       requestAnimationFrame(() => renderSpread());
     });
   }
+  const backHomeLink = document.getElementById("btnBackHome");
+  if (backHomeLink) {
+    backHomeLink.addEventListener("click", () => saveEbookSession());
+  }
+  window.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") saveEbookSession();
+  });
+  window.addEventListener("pagehide", () => saveEbookSession());
 
   window.EBOOK_APP = {
     setLanguage: (l) => setLanguage(l),
@@ -3633,13 +3695,20 @@
     checkEmptySpeechGuard: (txt) => window.UrchinPronunciation.hasReadableText(txt),
   };
 
+  try {
+    const savedSession = loadEbookSession();
+    if (savedSession && savedSession.dockExpanded && dock) {
+      dock.classList.add("dock-expanded");
+    }
+  } catch {}
   applyLanguageUI();
   updateDockToggle();
   syncAbToggleUI();
   setSidebarOpen(false);
-  setTextPanelOpen(false);
+  setTextPanelOpen(state.viewMode === "scan");
   renderSidebar();
   renderSpread();
+  ebookStateReady = true;
 })();
 
 

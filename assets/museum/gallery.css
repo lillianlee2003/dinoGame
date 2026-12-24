@@ -1,82 +1,650 @@
-/* WSJE collection and classroom · same typography as the atlas */
-:is(#museum,#classroom,#specimen-window){--ink:#203930;--gold:#e8d29a;--paper:#faf8f2;--line:#ccc5b5;color:var(--ink);line-height:1.6;scroll-margin-top:20px;overflow-wrap:anywhere}
-:is(#museum,#classroom,#specimen-window) :is(button,input,textarea,select){font:inherit;line-height:1.4;letter-spacing:normal;min-width:0}
-:is(#museum,#classroom,#specimen-window) button{cursor:pointer;border-radius:3px}
-:is(#museum,#classroom,#specimen-window) :is(button,a,input,select,summary,textarea):focus-visible{outline:3px solid #b26027;outline-offset:3px}
-:is(#museum,#classroom,#specimen-window) :is(a,summary){color:var(--ink);font-weight:550;text-underline-offset:4px;cursor:pointer}
-:is(#museum,#classroom,#specimen-window) svg{flex:none;vertical-align:middle}
-:is(#museum,#classroom,#specimen-window) .museum-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:.6rem;background:transparent;color:var(--ink);text-decoration:none;border:1px solid #86938a;font-size:1rem;font-weight:550;padding:.65rem 1rem;min-height:46px}
-:is(#museum,#classroom,#specimen-window) .museum-btn:hover,.museum-btn[aria-pressed=true]{background:#e1e6d9}
-:is(#museum,#classroom,#specimen-window) .dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-:is(#museum,#classroom,#specimen-window) .dark:hover{background:#3a584c}
-#museum .gold{color:#202b22;background:var(--gold);border:0;justify-self:end}
-#museum .gold:hover{background:#ffe8af}
-.case-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2rem;padding:clamp(1.35rem,3vw,2.3rem);align-items:center;background:radial-gradient(ellipse at 92% 20%,#355447 0%,transparent 60%),#172f29;color:var(--paper);border-bottom:4px solid #b8965f}
-.case-head>img{display:block;object-fit:contain;width:clamp(105px,12vw,160px);height:auto}
-.case-head .label-mono{color:var(--gold);font-size:.83rem}
-.case-head h2{font:550 clamp(1.55rem,3vw,2.4rem)/1.3 var(--font-headline);margin:.4rem 0 0;color:inherit;letter-spacing:.02em}
-.case-filter{display:flex;gap:clamp(.4rem,2.8vw,2rem);margin:12px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-#museum .case-filter button{min-height:48px;font-size:1rem;border-radius:0;padding:.6rem .3rem;color:#534f47;background:none;border:0;border-bottom:3px solid transparent}
-#museum .case-filter button:is(:hover,[aria-pressed=true]){color:#893624;border-color:currentColor;font-weight:650}
-.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
-#museum .case-item{display:flex;flex-direction:column;align-items:stretch;border:1px solid var(--line);padding:0;text-align:left;background:var(--paper);color:var(--ink);overflow:hidden;transition:border-color .2s}
-#museum .case-item:hover{border-color:var(--ink);box-shadow:0 4px 11px #2221}
-.case-photo,.study-photo{display:grid;place-items:center;aspect-ratio:1.48;background:white;overflow:hidden;padding:.65rem;width:100%;position:relative}
-:is(.case-photo,.study-photo) img{position:absolute;inset:4%;height:92%;width:92%;object-fit:contain}
-.case-text{position:relative;display:grid;gap:.3rem;padding:1rem 2.3rem 1rem 1rem;border-top:1px solid var(--line)}
-.case-text svg{position:absolute;right:.9rem;top:1rem}
-.case-ref{font:500 .85rem/1.4 var(--font-label);color:#8e3926;letter-spacing:.05em}
-.case-text strong{font:600 clamp(1.1rem,1.6vw,1.36rem)/1.35 var(--font-headline)}
-.case-location,.case-footer,.case-empty,.meet-safe{color:#5d594f;font-size:.95rem}
-.case-footer{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-top:1.15rem}
-.case-empty{padding:2rem;background:var(--paper)}
-.class-split{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1rem,3vw,2.4rem);align-items:start}
-.meet-panel,.case-study{border:1px solid var(--line);background:var(--paper);padding:clamp(16px,2.5vw,30px);min-width:0}
-.meet-panel{border-top:4px solid var(--ink)}
-#classroom h3{font:600 1.4rem/1.5 var(--font-headline);margin:0 0 .8rem;color:var(--ink)}
-#classroom h3 svg{margin-right:.75rem;width:28px;height:28px}
-:is(#classroom,#specimen-window) label{font-weight:600;font-size:1rem;display:block}
-:is(#classroom,#specimen-window) :is(input,select,textarea){display:block;width:100%;font-size:1rem;padding:.72rem;background:#fff;color:#1b2823;border:1px solid #928c7b;border-radius:3px;margin:.35rem 0 .85rem;min-height:45px}
-#classroom details{border-top:1px solid var(--line);padding:.5rem 0}
-#classroom summary{padding:.6rem 0;min-height:44px}
-#classroom .study-photo{border:1px solid var(--line);aspect-ratio:2/1;margin:1rem 0;cursor:zoom-in}
-.study-photo svg{position:absolute;right:6px;top:6px;background:#fff;color:var(--ink)}
-#meet-error,#card-error{color:#9e3022;font-size:1rem;margin:0 0 .6rem}
-#meet-form button{width:100%}
-#lesson-feedback,#send-feedback{color:#39604d;font-weight:500;font-size:1rem;margin-top:.5rem}
-body:has(#specimen-window[open]){overflow:hidden}
-#specimen-window{width:min(1060px,95vw);max-width:95vw;max-height:92dvh;overscroll-behavior:contain;background:var(--paper);padding:0;border:0;box-shadow:0 18px 60px #0004}
-#specimen-window::backdrop{background:#0b1815b8}
-.case-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:1;padding:.7rem clamp(14px,2.5vw,28px)}
-.case-top h2{font:550 clamp(1.3rem,2.5vw,1.9rem)/1.35 var(--font-headline);color:inherit;margin:0}
-#case-close{width:44px;height:44px;background:transparent;color:var(--gold);border:1px solid #fff5;flex:none}
-.case-body,#card-form{padding:clamp(14px,2.5vw,28px)}
-.case-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1rem,2vw,2rem)}
-#photo-wrap{overflow:auto;background:white;border:1px solid var(--line);max-height:60dvh}
-#case-plate{display:block;width:100%;height:auto;max-height:57dvh;object-fit:contain;cursor:zoom-in}
-#photo-wrap.large #case-plate{width:auto;min-width:175%;max-width:none;max-height:none;cursor:zoom-out}
-.case-body dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45rem 1rem;border-block:1px solid var(--line);padding-block:.75rem}
-.case-body dt{color:#71614b}.case-body dd{margin:0}.case-note{white-space:pre-line}
-.case-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-top:1rem}
-#card-form{max-width:900px;margin:auto}
-.form-fields,.field-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
-.field-photos{grid-template-columns:repeat(3,minmax(0,1fr))}
-.field-photos img:not([hidden]){display:block;height:120px;width:100%;object-fit:contain}
-#card-form p{margin-top:0;font-size:1rem}
-#card-form input[type=file]{font-size:.9rem}
-@media(max-width:920px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case-head{gap:1.2rem}.case-head>img{width:104px}.class-split{grid-template-columns:1fr 1fr}}
-@media(max-width:740px){
- .case-head{grid-template-columns:1fr auto;gap:.95rem}.case-head>div{grid-area:2/1/3/3}
- .case-head>img{width:92px}
- .case-body,.class-split,.field-photos,.form-fields{grid-template-columns:1fr}
- .meet-panel{order:-1}
- .case-text{padding:.75rem}.case-text svg{display:none}
- #classroom .study-photo{aspect-ratio:1.48}
- .case-ref,.case-location{font-size:.83rem;letter-spacing:0}
- .case-text strong{font-size:1.05rem}
- .case-filter{gap:.35rem}
- .case-photo{aspect-ratio:1.2}
- #museum .gold{font-size:.93rem;padding:.56rem}
- #photo-wrap{max-height:48dvh}
+/* WSJE Fossil Hall (玩石家博石舘) and online classroom · V06.2 Warm Jurassic Wilderness */
+:is(#museum,#classroom,#specimen-window){
+  --ink:#25291E;
+  --deep:#34382B;
+  --moss:#68734F;
+  --moss-soft:#87916B;
+  --ochre:#C49758;
+  --terracotta:#9B4326;
+  --paper:#FAF4E6;
+  --sand:#F0E5CF;
+  --line:#CFC1A5;
+  color:var(--ink);
+  line-height:1.65;
+  scroll-margin-top:20px;
+  overflow-wrap:anywhere;
 }
-@media(max-width:370px){.case-head{padding:1rem}.case-head>img{width:74px}.case-grid{grid-template-columns:1fr}.case-photo{aspect-ratio:1.5}}
+:is(#museum,#classroom,#specimen-window) :is(button,input,textarea,select){
+  font:inherit;
+  line-height:1.4;
+  letter-spacing:normal;
+  min-width:0;
+}
+:is(#museum,#classroom,#specimen-window) button{
+  cursor:pointer;
+  border-radius:8px;
+}
+:is(#museum,#classroom,#specimen-window) :is(button,a,input,select,summary,textarea):focus-visible{
+  outline:3px solid var(--ochre);
+  outline-offset:3px;
+}
+:is(#museum,#classroom,#specimen-window) :is(a,summary){
+  color:var(--deep);
+  font-weight:550;
+  text-underline-offset:4px;
+  cursor:pointer;
+}
+:is(#museum,#classroom,#specimen-window) svg{
+  flex:none;
+  vertical-align:middle;
+}
+:is(#museum,#classroom,#specimen-window) .museum-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:.5rem;
+  background:var(--paper);
+  color:var(--deep);
+  text-decoration:none;
+  border:1px solid #87916B;
+  border-radius:999px;
+  font-size:.98rem;
+  font-weight:550;
+  padding:.6rem 1.15rem;
+  min-height:44px;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+:is(#museum,#classroom,#specimen-window) .museum-btn:hover,
+.museum-btn[aria-pressed=true]{
+  background:#E5D7B9;
+  border-color:var(--deep);
+}
+:is(#museum,#classroom,#specimen-window) .dark{
+  background:var(--deep);
+  color:var(--sand);
+  border-color:var(--deep);
+}
+:is(#museum,#classroom,#specimen-window) .dark:hover{
+  background:#4B523E;
+  border-color:#4B523E;
+}
+#museum .gold{
+  color:#25291E;
+  background:var(--ochre);
+  border:1px solid #B38545;
+  border-radius:999px;
+  justify-self:end;
+  font-weight:600;
+}
+#museum .gold:hover{
+  background:#D6AB6C;
+}
+
+/* Brand header: transparent gold-brush "玩石家" logo paired with "博石舘" */
+.case-head{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:1.5rem;
+  padding:clamp(1.35rem,3vw,2.2rem);
+  align-items:center;
+  background:var(--deep);
+  color:var(--sand);
+  border-radius:14px;
+  border-bottom:4px solid var(--ochre);
+  overflow:hidden;
+}
+.case-head-brand{
+  display:grid;
+  gap:.35rem;
+  min-width:0;
+}
+.case-brand-lockup{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.45rem .65rem;
+}
+.case-brand-lockup>img{
+  display:block;
+  object-fit:contain;
+  width:clamp(112px,13vw,164px);
+  height:auto;
+  flex:none;
+}
+.case-brand-lockup h2{
+  font:600 clamp(1.55rem,3.1vw,2.35rem)/1.2 var(--font-headline);
+  margin:0;
+  color:var(--sand);
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+.case-head-sub{
+  font:500 clamp(.98rem,1.6vw,1.12rem)/1.45 var(--font-body);
+  color:#DFD2B8;
+  margin:0;
+}
+.case-head-kicker{
+  font:500 .78rem/1.3 var(--font-label);
+  color:var(--ochre);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+/* Soft earthy filter bar */
+.case-filter{
+  display:flex;
+  gap:.5rem;
+  margin:4px 0 6px;
+  flex-wrap:wrap;
+}
+#museum .case-filter button{
+  min-height:44px;
+  font-size:.96rem;
+  border-radius:999px;
+  padding:.5rem 1.1rem;
+  color:#43493A;
+  background:#E7DAC0;
+  border:1px solid transparent;
+  font-weight:500;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
+}
+#museum .case-filter button:hover{
+  background:#DBC9A8;
+  color:var(--deep);
+}
+#museum .case-filter button[aria-pressed=true]{
+  background:var(--deep);
+  color:var(--sand);
+  border-color:var(--deep);
+  font-weight:600;
+}
+
+/* Interactive annotated specimen showcase with non-crossing leader lines */
+.exhibit-plate{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-top:3px solid var(--deep);
+  border-radius:14px;
+  padding:clamp(1rem,2.4vw,1.8rem);
+}
+.exhibit-guide{
+  margin:0 0 1rem;
+  font-size:.92rem;
+  color:#525847;
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+}
+.exhibit-guide::before{
+  content:"";
+  display:inline-block;
+  width:10px;
+  height:10px;
+  border-radius:999px;
+  background:var(--ochre);
+  border:2px solid var(--deep);
+  flex:none;
+}
+.exhibit-showcase{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(1rem,2vw,1.65rem) clamp(1.2rem,2.6vw,2.4rem);
+}
+.exhibit-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 54px minmax(0,1.1fr);
+  align-items:center;
+  gap:0;
+  padding:.55rem 0;
+  border-bottom:1px dashed #D6C7AA;
+}
+.exhibit-row:is(:nth-last-child(1),:nth-last-child(2)){
+  border-bottom:none;
+}
+.exhibit-row.is-flipped{
+  grid-template-columns:minmax(0,1.1fr) 54px minmax(0,1fr);
+}
+.exhibit-row.is-flipped .exhibit-photo-trigger{
+  order:3;
+}
+.exhibit-row.is-flipped .exhibit-leader{
+  order:2;
+}
+.exhibit-row.is-flipped .exhibit-callout{
+  order:1;
+  text-align:right;
+  justify-items:end;
+}
+
+.exhibit-photo-trigger{
+  position:relative;
+  display:grid;
+  place-items:center;
+  aspect-ratio:1.38;
+  width:100%;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:.35rem;
+  overflow:hidden;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.exhibit-photo-trigger img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+.exhibit-leader{
+  width:54px;
+  height:36px;
+  display:block;
+  overflow:visible;
+  pointer-events:none;
+}
+.exhibit-leader line{
+  stroke:#68734F;
+  stroke-width:1.8;
+  transition:stroke .18s ease,stroke-width .18s ease;
+}
+.exhibit-leader circle.dot-outer{
+  fill:var(--paper);
+  stroke:var(--deep);
+  stroke-width:1.8;
+  transition:stroke .18s ease,fill .18s ease;
+}
+.exhibit-leader circle.dot-inner{
+  fill:var(--ochre);
+  transition:fill .18s ease;
+}
+
+/* Borderless clickable specimen name label — direct & intuitive */
+.exhibit-callout{
+  display:grid;
+  gap:.22rem;
+  align-content:center;
+  justify-items:start;
+  text-align:left;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:6px;
+  padding:.5rem .45rem;
+  min-height:48px;
+  color:var(--ink);
+  transition:color .16s ease,background-color .16s ease;
+}
+.exhibit-callout strong{
+  font:600 clamp(1.06rem,1.45vw,1.26rem)/1.32 var(--font-headline);
+  color:var(--deep);
+  border-bottom:1.5px solid transparent;
+  transition:color .16s ease,border-color .16s ease;
+}
+.exhibit-ref{
+  font:500 .8rem/1.3 var(--font-label);
+  color:var(--terracotta);
+  letter-spacing:.04em;
+}
+.exhibit-meta{
+  font-size:.88rem;
+  line-height:1.4;
+  color:#555A4A;
+}
+
+.exhibit-row:is(:hover,:focus-within) .exhibit-photo-trigger{
+  border-color:var(--ochre);
+  box-shadow:0 3px 12px rgba(52,56,43,.12);
+}
+.exhibit-row:is(:hover,:focus-within) .exhibit-leader line{
+  stroke:var(--terracotta);
+  stroke-width:2.2;
+}
+.exhibit-row:is(:hover,:focus-within) .exhibit-leader circle.dot-outer{
+  stroke:var(--terracotta);
+  fill:#FFF3DC;
+}
+.exhibit-row:is(:hover,:focus-within) .exhibit-leader circle.dot-inner{
+  fill:var(--terracotta);
+}
+.exhibit-row:is(:hover,:focus-within) .exhibit-callout strong{
+  color:var(--terracotta);
+  border-bottom-color:var(--terracotta);
+}
+.exhibit-row.is-active .exhibit-callout strong{
+  color:var(--terracotta);
+  border-bottom-color:var(--ochre);
+}
+.exhibit-row.is-active .exhibit-leader circle.dot-inner{
+  fill:var(--terracotta);
+}
+
+.case-location,.case-footer,.case-empty,.meet-safe{
+  color:#54594A;
+  font-size:.94rem;
+}
+.case-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.8rem;
+  flex-wrap:wrap;
+  margin-top:1rem;
+  padding-top:.85rem;
+  border-top:1px solid var(--line);
+}
+.case-empty{
+  padding:1.6rem;
+  background:var(--sand);
+  border-radius:10px;
+  margin:0;
+}
+
+/* Classroom */
+.class-split{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:clamp(1rem,3vw,2.4rem);
+  align-items:start;
+}
+.meet-panel,.case-study{
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+  padding:clamp(16px,2.5vw,28px);
+  min-width:0;
+}
+.meet-panel{
+  border-top:4px solid var(--deep);
+}
+#classroom h3{
+  font:600 1.35rem/1.45 var(--font-headline);
+  margin:0 0 .8rem;
+  color:var(--deep);
+}
+#classroom h3 svg{
+  margin-right:.65rem;
+  width:26px;
+  height:26px;
+}
+:is(#classroom,#specimen-window) label{
+  font-weight:600;
+  font-size:.98rem;
+  display:block;
+}
+:is(#classroom,#specimen-window) :is(input,select,textarea){
+  display:block;
+  width:100%;
+  font-size:1rem;
+  padding:.68rem .85rem;
+  background:#fff;
+  color:#20241A;
+  border:1px solid #969B86;
+  border-radius:8px;
+  margin:.35rem 0 .85rem;
+  min-height:45px;
+}
+#classroom details{
+  border-top:1px solid var(--line);
+  padding:.5rem 0;
+}
+#classroom summary{
+  padding:.6rem 0;
+  min-height:44px;
+}
+.study-photo{
+  display:grid;
+  place-items:center;
+  aspect-ratio:2/1;
+  background:#fff;
+  overflow:hidden;
+  padding:.5rem;
+  width:100%;
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin:1rem 0;
+  cursor:zoom-in;
+}
+.study-photo img{
+  position:absolute;
+  inset:4%;
+  height:92%;
+  width:92%;
+  object-fit:contain;
+}
+.study-photo svg{
+  position:absolute;
+  right:8px;
+  top:8px;
+  background:#fffd;
+  color:var(--deep);
+  border-radius:4px;
+  padding:2px;
+}
+#meet-error,#card-error{
+  color:#9B2E22;
+  font-size:.98rem;
+  margin:0 0 .6rem;
+}
+#meet-form button{
+  width:100%;
+}
+#lesson-feedback,#send-feedback{
+  color:#4A5C38;
+  font-weight:500;
+  font-size:.98rem;
+  margin-top:.5rem;
+}
+
+/* Specimen detail modal */
+body:has(#specimen-window[open]){
+  overflow:hidden;
+}
+#specimen-window{
+  width:min(1040px,95vw);
+  max-width:95vw;
+  max-height:92dvh;
+  overscroll-behavior:contain;
+  background:var(--paper);
+  padding:0;
+  border:1px solid var(--ochre);
+  border-radius:14px;
+  box-shadow:0 20px 64px rgba(24,27,18,.42);
+}
+#specimen-window::backdrop{
+  background:rgba(24,27,18,.72);
+}
+.case-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  background:var(--deep);
+  color:var(--sand);
+  position:sticky;
+  top:0;
+  z-index:1;
+  padding:.75rem clamp(14px,2.5vw,28px);
+  border-bottom:3px solid var(--ochre);
+}
+.case-top h2{
+  font:600 clamp(1.25rem,2.4vw,1.8rem)/1.3 var(--font-headline);
+  color:inherit;
+  margin:0;
+}
+#case-close{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:44px;
+  height:44px;
+  padding:0 .75rem;
+  gap:.35rem;
+  background:rgba(240,229,207,.1);
+  color:var(--sand);
+  border:1px solid rgba(196,151,88,.7);
+  border-radius:999px;
+  font-size:.92rem;
+  flex:none;
+}
+#case-close:hover{
+  background:var(--ochre);
+  color:var(--deep);
+}
+.case-body,#card-form{
+  padding:clamp(14px,2.5vw,28px);
+}
+.case-body{
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  gap:clamp(1rem,2vw,2rem);
+}
+#photo-wrap{
+  overflow:auto;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  max-height:60dvh;
+}
+#case-plate{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:57dvh;
+  object-fit:contain;
+  cursor:zoom-in;
+}
+#photo-wrap.large #case-plate{
+  width:auto;
+  min-width:175%;
+  max-width:none;
+  max-height:none;
+  cursor:zoom-out;
+}
+.case-body dl{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  gap:.45rem 1rem;
+  border-block:1px solid var(--line);
+  padding-block:.75rem;
+}
+.case-body dt{
+  color:#6E5A3E;
+  font-weight:500;
+}
+.case-body dd{
+  margin:0;
+}
+.case-note{
+  white-space:pre-line;
+}
+.case-actions{
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+  flex-wrap:wrap;
+  margin-top:1rem;
+}
+#card-form{
+  max-width:900px;
+  margin:auto;
+}
+.form-fields,.field-photos{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 1rem;
+}
+.field-photos{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.field-photos img:not([hidden]){
+  display:block;
+  height:120px;
+  width:100%;
+  object-fit:contain;
+}
+#card-form p{
+  margin-top:0;
+  font-size:1rem;
+}
+#card-form input[type=file]{
+  font-size:.9rem;
+}
+
+@media(max-width:1020px){
+  .exhibit-showcase{
+    grid-template-columns:1fr;
+  }
+  .exhibit-row:nth-last-child(2){
+    border-bottom:1px dashed #D6C7AA;
+  }
+  .exhibit-row.is-flipped{
+    grid-template-columns:minmax(0,1fr) 54px minmax(0,1.1fr);
+  }
+  .exhibit-row.is-flipped .exhibit-photo-trigger{ order:1; }
+  .exhibit-row.is-flipped .exhibit-leader{ order:2; }
+  .exhibit-row.is-flipped .exhibit-callout{ order:3; text-align:left; justify-items:start; }
+}
+@media(max-width:740px){
+  .case-head{
+    grid-template-columns:1fr;
+    gap:1rem;
+  }
+  #museum .gold{
+    justify-self:start;
+    font-size:.95rem;
+    padding:.55rem 1rem;
+  }
+  .exhibit-plate{
+    padding:.9rem .75rem;
+  }
+  .exhibit-row,
+  .exhibit-row.is-flipped{
+    grid-template-columns:minmax(110px,38%) 28px minmax(0,1fr);
+    padding:.65rem 0;
+  }
+  .exhibit-leader{
+    width:28px;
+  }
+  .exhibit-photo-trigger{
+    aspect-ratio:1.18;
+    padding:.22rem;
+  }
+  .exhibit-callout{
+    padding:.35rem .15rem .35rem .35rem;
+  }
+  .exhibit-callout strong{
+    font-size:1.02rem;
+  }
+  .exhibit-meta{
+    font-size:.82rem;
+  }
+  .case-body,.class-split,.field-photos,.form-fields{
+    grid-template-columns:1fr;
+  }
+  .meet-panel{
+    order:-1;
+  }
+  #classroom .study-photo{
+    aspect-ratio:1.48;
+  }
+  #photo-wrap{
+    max-height:48dvh;
+  }
+}
+@media(max-width:370px){
+  .case-brand-lockup>img{
+    width:98px;
+  }
+  .case-brand-lockup h2{
+    font-size:1.4rem;
+  }
+  .exhibit-row,
+  .exhibit-row.is-flipped{
+    grid-template-columns:minmax(96px,37%) 22px minmax(0,1fr);
+  }
+  .exhibit-leader{
+    width:22px;
+  }
+}

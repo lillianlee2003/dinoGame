@@ -14,57 +14,62 @@
     :root {
       color-scheme: light;
 
-      /* 1. Kiln palette tokens */
-      --background: #f4f1ea;
-      --surface-container-low: #ebe6db;
-      --surface-container: #e3ddd0;
-      --surface-container-high: #d9d1c2;
-      --surface-plate: #faf8f2;
+      /* 1. Warm Jurassic Wilderness palette tokens (V06.2) */
+      --wilderness-deep: #34382b;
+      --moss-soft: #87916b;
+      --ochre: #c49758;
+      --sandstone: #f0e5cf;
 
-      --on-surface: #1c1b18;
-      --on-surface-variant: #5e5a51;
+      --background: #f0e5cf;
+      --surface-container-low: #e7dac0;
+      --surface-container: #dfd0b2;
+      --surface-container-high: #d3c19d;
+      --surface-plate: #faf4e6;
 
-      --outline: #1c1b18;
-      --outline-variant: #d2cbbd;
+      --on-surface: #25291e;
+      --on-surface-variant: #4f5445;
 
-      --primary: #1c1b18;
-      --on-primary: #f4f1ea;
-      --primary-container: #ebe6db;
-      --on-primary-container: #1c1b18;
-      --secondary: #4a5d46;
-      --tertiary: #9e3b2b;
-      --error: #9e2a22;
-      --on-error: #f4f1ea;
+      --outline: #34382b;
+      --outline-variant: #cfc1a5;
 
-      --data-1: #4a5d46;
-      --data-2: #9e3b2b;
-      --data-3: #1c1b18;
-      --data-4: #8a6f48;
-      --data-context: #c7bfb0;
+      --primary: #34382b;
+      --on-primary: #f0e5cf;
+      --primary-container: #e7dac0;
+      --on-primary-container: #25291e;
+      --secondary: #5c6645;
+      --tertiary: #9b4326;
+      --error: #9b2e22;
+      --on-error: #f0e5cf;
+
+      --data-1: #5c6645;
+      --data-2: #9b4326;
+      --data-3: #34382b;
+      --data-4: #a3783b;
+      --data-context: #c6b89b;
 
       --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
       --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
       --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
 
-      --rounded: 0.125rem;
-      --rounded-lg: 0.125rem;
-      --rounded-full: 0.125rem;
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 999px;
 
-      --rule-sumi-left: 2px solid var(--outline);
-      --rule-sumi: 1px solid var(--outline);
+      --rule-sumi-left: 3px solid var(--ochre);
+      --rule-sumi: 1.5px solid var(--outline);
       --rule-linen: 1px solid var(--outline-variant);
-      --label-tracking: 0.12em;
+      --label-tracking: 0.1em;
 
       /* 2. Shared foundation tokens */
-      --positive: #4a5d46;
-      --warning: #8a6f48;
-      --focus: #1c1b18;
+      --positive: #5c6645;
+      --warning: #a3783b;
+      --focus: #c49758;
 
-      --display-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem);
-      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
-      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
-      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
-      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+      --display-size: clamp(1.7rem, 6.2vw, 4.1rem);
+      --headline-size: clamp(1.42rem, 1.12rem + 1.3vw, 2.15rem);
+      --subhead-size: clamp(1.08rem, 0.96rem + 0.42vw, 1.32rem);
+      --body-size: clamp(1rem, 0.96rem + 0.16vw, 1.09375rem);
+      --label-size: clamp(0.78rem, 0.74rem + 0.1vw, 0.85rem);
 
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
@@ -94,7 +99,7 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    header { position: static !important; }
+    header:not(.folio-header) { position: static !important; }
     button, input, select, textarea {
       font-family: inherit;
       font-size: inherit;
@@ -136,78 +141,129 @@
 
     .display-title {
       font-family: var(--font-headline);
-      font-weight: 500;
+      font-weight: 600;
       font-size: var(--display-size);
-      line-height: 1.12;
-      letter-spacing: -0.01em;
-      color: var(--on-surface);
+      line-height: 1.22;
+      letter-spacing: 0.02em;
+      color: var(--sandstone);
       margin: 0;
+      white-space: nowrap;
+    }
+    html:lang(en) .display-title {
+      font-size: clamp(1.3rem, 3.15vw, 2.95rem);
+      letter-spacing: -0.01em;
     }
     .subhead-moss {
       font-family: var(--font-headline);
       font-weight: 500;
       font-size: var(--subhead-size);
-      line-height: 1.4;
-      color: var(--secondary);
+      line-height: 1.45;
+      color: #d7ccb2;
       margin: var(--space-sm) 0 0;
     }
     .lede-copy {
       max-width: 62ch;
-      color: var(--on-surface-variant);
+      color: #e6dcc6;
       margin: var(--space-md) 0 0;
+      line-height: 1.72;
     }
 
-    /* Header & Hanko Seal */
+    /* Warm Jurassic Wilderness Folio Header (subtle strata + ferns + tiny distant silhouette) */
     .folio-header {
-      border-bottom: var(--rule-sumi);
-      padding-bottom: var(--space-xl);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: var(--space-lg);
-      align-items: start;
+      position: relative !important;
+      background: var(--wilderness-deep);
+      color: var(--sandstone);
+      border-radius: 16px;
+      border-bottom: 5px solid var(--ochre);
+      padding: clamp(1.5rem, 3.6vw, 2.8rem) clamp(1.25rem, 3.4vw, 2.6rem) clamp(1.25rem, 2.8vw, 2rem);
+      overflow: hidden;
+      display: block;
     }
-    .seal-stamp {
-      border: 1px solid var(--tertiary);
-      color: var(--tertiary);
+    .header-wilderness-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.28;
+    }
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 0.2rem;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+    .brand-lockup img {
+      display: block;
+      height: clamp(32px, 4.6vw, 44px);
+      width: auto;
+      object-fit: contain;
+    }
+    .brand-lockup span {
       font-family: var(--font-headline);
-      font-size: var(--label-size);
       font-weight: 600;
-      letter-spacing: 0.16em;
-      padding: var(--space-sm) var(--space-xs);
-      writing-mode: vertical-rl;
-      line-height: 1.4;
-      user-select: none;
+      font-size: clamp(1.18rem, 2.1vw, 1.52rem);
+      letter-spacing: 0.08em;
+      color: var(--sandstone);
+      padding-left: 0.55rem;
+      border-left: 1px solid rgba(196, 151, 88, 0.55);
+      line-height: 1.2;
+    }
+    .folio-header .label-mono {
+      color: var(--ochre);
+    }
+    .folio-header .alternate-title {
+      color: #c8cfb3;
+      margin: 0.35rem 0 0.7rem;
     }
 
+    /* Softened earthy navigation buttons (no decorative numbers) */
     .index-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-sm) var(--space-lg);
+      gap: 0.5rem 0.55rem;
       margin-top: var(--space-lg);
       padding-top: var(--space-md);
-      border-top: var(--rule-linen);
+      border-top: 1px solid rgba(240, 229, 207, 0.2);
     }
     .index-nav a {
-      color: var(--on-surface);
+      color: var(--sandstone);
+      background: rgba(240, 229, 207, 0.09);
+      border: 1px solid rgba(196, 151, 88, 0.36);
+      border-radius: 999px;
       text-decoration: none;
-      font-size: var(--label-size);
+      font-size: 0.9rem;
       font-weight: 500;
-      padding: var(--space-xs) 0;
+      padding: 0.45rem 0.95rem;
       min-height: 44px;
       display: inline-flex;
       align-items: center;
-      gap: var(--space-xs);
-      border-bottom: 1px solid transparent;
-      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      gap: 0.38rem;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
-    .index-nav a:hover {
-      color: var(--tertiary);
-      border-bottom-color: var(--tertiary);
+    .index-nav a:hover,
+    .index-nav a:focus-visible {
+      background: var(--ochre);
+      color: var(--wilderness-deep);
+      border-color: var(--ochre);
     }
-    .index-num {
-      font-family: var(--font-label);
-      color: var(--secondary);
-      font-size: var(--label-size);
+    .nav-brand-logo {
+      height: 18px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      flex: none;
+    }
+    .index-nav a:hover .nav-brand-logo {
+      filter: brightness(0.25);
     }
 
     /* Washi cards (2px sumi left spine) */
@@ -225,8 +281,8 @@
     .washi-card .metric-val {
       font-family: var(--font-headline);
       font-weight: 600;
-      font-size: var(--headline-size);
-      line-height: 1.2;
+      font-size: clamp(1.16rem, 1.65vw, 1.44rem);
+      line-height: 1.32;
       font-variant-numeric: tabular-nums lining-nums;
       color: var(--on-surface);
       margin: var(--space-xs) 0;
@@ -265,51 +321,51 @@
       margin: 0;
     }
 
-    /* Buttons */
+    /* Buttons (warm earthy rounded styling, minimal border) */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: var(--space-xs);
+      gap: 0.45rem;
       min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded);
-      font-size: var(--label-size);
-      font-weight: 500;
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 550;
       cursor: pointer;
       text-decoration: none;
-      border: var(--rule-sumi);
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
     .btn-primary {
-      background: var(--primary);
-      color: var(--on-primary);
+      background: var(--wilderness-deep);
+      color: var(--sandstone);
     }
     .btn-primary:hover {
       background: var(--secondary);
-      border-color: var(--secondary);
     }
     .btn-secondary {
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      border: var(--rule-sumi);
+      background: var(--surface-plate);
+      color: var(--wilderness-deep);
+      border-color: var(--moss-soft);
     }
     .btn-secondary:hover {
       background: var(--surface-container-high);
+      border-color: var(--wilderness-deep);
     }
     .btn-tab {
-      background: transparent;
+      background: var(--surface-container-low);
       color: var(--on-surface-variant);
-      border: 1px solid var(--outline-variant);
+      border-color: transparent;
     }
     .btn-tab:hover {
-      background: var(--surface-container-low);
+      background: var(--surface-container-high);
       color: var(--on-surface);
     }
     .btn-tab[aria-pressed="true"] {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
+      background: var(--wilderness-deep);
+      color: var(--sandstone);
+      border-color: var(--wilderness-deep);
     }
 
     .button-row {
@@ -541,27 +597,81 @@
       border-radius: var(--rounded);
     }
 
-    /* Video Player Frame */
+    /* Video Player Frame — dynamic native ratio per video (16:9 for films 1-3, 9:16 for shorts 4-6) */
+    #media .split-asymmetric {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+    .video-stage-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
     .video-embed-box {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      min-height: 260px;
-      background: var(--surface-container);
-      border: var(--rule-sumi);
+      min-height: 0;
+      margin: 0 auto;
+      background: #141914;
+      border: 1px solid rgba(196, 151, 88, 0.55);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .video-embed-box.is-portrait {
+      height: min(74dvh, 620px);
+      width: auto;
+      max-width: 100%;
+      aspect-ratio: 9 / 16;
     }
     .video-embed-box iframe {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
       display: block;
     }
-    .video-select-list { display:grid; gap:.45rem; margin-top:.8rem; }
-    .video-select-button { width:100%; text-align:left; display:flex; gap:.65rem; align-items:center; }
-    .video-select-button .video-num { color:var(--secondary); font-family:var(--font-label); font-size:.78rem; }
-    .video-select-button[aria-current="true"] { border-color:var(--secondary); background:var(--surface-container-high); box-shadow:inset 3px 0 0 var(--secondary); }
-    .site-lang-toggle { position:fixed; right:1rem; top:1rem; z-index:60; box-shadow:0 4px 16px #0003; }
-    @media(max-width:640px){ .site-lang-toggle{right:.6rem;top:.6rem} }
+    .video-select-list { display:grid; gap:.55rem; margin-top:.8rem; }
+    .video-select-button { width:100%; text-align:left; justify-content:flex-start; border-radius: 12px; padding:.72rem 1rem; }
+    .video-select-button[aria-current="true"] { border-color:var(--ochre); background:var(--wilderness-deep); color:var(--sandstone); box-shadow:inset 4px 0 0 var(--ochre); }
+    .site-lang-toggle { position:fixed; right:1rem; top:1rem; z-index:60; box-shadow:0 4px 16px rgba(24,27,18,.22); }
+    .back-home-btn {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 55;
+      min-height: 44px;
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      background: var(--wilderness-deep);
+      color: var(--sandstone);
+      border: 1.5px solid var(--ochre);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(24, 27, 18, 0.28);
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+    .back-home-btn:hover { background: var(--secondary); transform: translateY(-1px); }
+    .back-home-btn[hidden] { display: none; }
+    .colophon-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--wilderness-deep);
+      font-weight: 600;
+      text-decoration: none;
+      min-height: 44px;
+      width: fit-content;
+      border-bottom: 1.5px solid var(--ochre);
+    }
+    .colophon-home-link:hover { color: var(--tertiary); border-color: var(--tertiary); }
+    @media(max-width:640px){
+      .site-lang-toggle{right:.6rem;top:.6rem}
+      .video-embed-box.is-portrait{height:min(70dvh, 520px); width:auto; max-width:100%;}
+      .back-home-btn{right:.75rem; bottom:max(.75rem, env(safe-area-inset-bottom)); padding:.5rem .9rem; font-size:.86rem;}
+    }
     .code-readout {
       font-family: var(--font-label);
       font-size: var(--label-size);
@@ -686,7 +796,8 @@
     @media (max-width: 900px) {
       .split-asymmetric,
       .split-equal,
-      .catalogue-layout {
+      .catalogue-layout,
+      #media .split-asymmetric {
         grid-template-columns: 1fr;
       }
     }
@@ -712,37 +823,51 @@
         scroll-behavior: auto !important;
       }
     }
-      .language-bar {max-width:1320px;margin:auto;padding:1rem 4% 0;display:flex;justify-content:flex-end}
+      .language-bar {max-width:1180px;margin:auto;padding:.85rem 1.5rem 0;display:flex;justify-content:flex-end}
     .language-bar .site-lang-toggle {position:static;box-shadow:none;min-height:44px}
-    header.folio-header {grid-template-columns:minmax(0,1fr);padding-top:1rem}
-    .display-title {font-size:clamp(2.05rem,5vw,4.65rem);line-height:1.23}
-    .alternate-title {font:500 clamp(1.12rem,2.3vw,1.8rem)/1.45 var(--font-serif,serif);color:var(--secondary);margin:.4rem 0 1rem;letter-spacing:.02em}
+    .alternate-title {font:500 clamp(1.02rem,2.1vw,1.5rem)/1.4 var(--font-serif,serif);letter-spacing:.02em}
     h1,h2,h3,h4,.alternate-title,.subhead-moss,.btn,.index-nav a {text-wrap:balance;line-break:strict}
     p,li,figcaption {text-wrap:pretty;line-break:strict}
-    .index-nav a {white-space:nowrap}
-    .btn.video-select-button {display:grid;grid-template-columns:2.4ch minmax(0,1fr);justify-content:start;text-align:left;align-items:baseline;white-space:normal;text-wrap:pretty;line-height:1.45;padding:.8rem 1rem}
-    .btn.video-select-button>* {justify-self:start}
-    .plate-key {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.55rem;margin:1rem 0}
-    .plate-key button {font:inherit;line-height:1.4;display:flex;text-align:left;align-items:center;gap:.6rem;background:transparent;color:inherit;border:1px solid var(--outline-variant);border-radius:5px;padding:.65rem;min-height:46px;cursor:pointer}
-    .plate-key button[aria-pressed=true],.plate-key button:hover {background:var(--surface-container-high);border-color:var(--secondary)}
+    .btn.video-select-button {display:flex;justify-content:flex-start;text-align:left;align-items:center;white-space:normal;text-wrap:pretty;line-height:1.45;padding:.75rem 1rem}
     html:lang(en) :is(h1,h2,h3,.hero-title,.specimen-title) {text-wrap:balance;hyphens:manual}
     html:lang(en) :is(.specimen-title,.specimen-latin) {font-family:Georgia,serif}
-    html:lang(en) .plate-key button,html:lang(en) .btn {font-family:Arial,sans-serif}
-    .plate-key b {color:var(--secondary);padding:0 .2rem}
-    .hotspot-node.narrating .ring {fill:#ffe29b;stroke:#993912;stroke-width:2.4;filter:drop-shadow(0 0 5px #f0c34d)}
-    .hotspot-node text {fill:#20291d}
-    .anatomy-list,#stop-part[hidden] {display:none}
+    html:lang(en) .btn {font-family:Arial,sans-serif}
+    .hotspot-node {cursor:pointer}
+    .hotspot-node line.leader-line,.hotspot-node polyline.leader-line,.hotspot-node path.leader-line {fill:none;stroke:var(--secondary);stroke-width:1.6}
+    .hotspot-node circle.dot-outer {fill:var(--surface-plate);stroke:var(--wilderness-deep);stroke-width:1.8}
+    .hotspot-node circle.dot-inner {fill:var(--ochre)}
+    .hotspot-node text.leader-label {fill:var(--wilderness-deep);font-family:var(--font-headline);font-size:15px;font-weight:600}
+    .hotspot-node:hover path.leader-line,.hotspot-node.is-active path.leader-line {stroke:var(--tertiary);stroke-width:2.3}
+    .hotspot-node:hover circle.dot-outer,.hotspot-node.is-active circle.dot-outer {stroke:var(--tertiary);fill:#fff1d6}
+    .hotspot-node:hover circle.dot-inner,.hotspot-node.is-active circle.dot-inner {fill:var(--tertiary)}
+    .hotspot-node:hover text.leader-label,.hotspot-node.is-active text.leader-label {fill:var(--tertiary);font-weight:700}
+    .hotspot-node.narrating circle.dot-outer {fill:#ffe29b;stroke:#993912;stroke-width:2.6;filter:drop-shadow(0 0 5px #f0c34d)}
+    .hotspot-node.narrating text.leader-label {fill:#8c3214;font-weight:700}
+    .hotspot-node:focus-visible text.leader-label {text-decoration:underline}
+    .anatomy-list,.plate-key,#stop-part[hidden] {display:none !important}
     .plate-svg {display:block;margin:auto;height:auto}
     .locality-pin text {fill:var(--on-surface)}
     .locality-pin.is-active text {fill:#9f3720;font-weight:bold}
     .locality-pin line {stroke:#847e6a}
     #stop-part {margin-bottom:1rem}
-    .plate-frame {min-width:0}
-    @media(max-width:640px){.language-bar{padding:.8rem 1rem 0}.index-nav a{white-space:normal}.btn.video-select-button{padding:.7rem .5rem}.plate-frame{padding:.65rem}}
+    .plate-frame {min-width:0; border-radius:12px;}
+    .washi-card {border-radius:12px;}
+    .chapter {border-top: 1px solid rgba(135, 145, 107, 0.45);}
+    @media(max-width:640px){
+      .language-bar{padding:.7rem 1rem 0}
+      .folio-header{padding:1.25rem 1rem 1.05rem}
+      .display-title{font-size:clamp(1.62rem,8.4vw,2.6rem);white-space:nowrap}
+      html:lang(en) .display-title{white-space:normal;text-wrap:balance;font-size:clamp(1.3rem,5.3vw,1.9rem)}
+      .index-nav{gap:.42rem}
+      .index-nav a{font-size:.86rem;padding:.4rem .8rem;white-space:nowrap}
+      .btn.video-select-button{padding:.7rem .85rem}
+      .plate-frame{padding:.65rem}
+      .hotspot-node text.leader-label{font-size:17.5px}
+    }
     .folio-header .display-title {max-width:none}
     :lang(en) {word-break:normal;line-break:auto}
-    .plate-frame,.washi-card,.plate-key button,.btn,.specimen-card,.specimen-title {overflow-wrap:anywhere;min-width:0}
-    @media (max-width:650px){.plate-svg{min-height:0!important}.plate-key button{font-size:1rem}}
+    .plate-frame,.washi-card,.btn,.specimen-card,.specimen-title {overflow-wrap:anywhere;min-width:0}
+    @media (max-width:650px){.plate-svg{min-height:0!important}}
     .hotspot-node.narrating circle.ring {fill:#ffdf90;stroke:#9b421e;stroke-width:2.6}
     .index-nav a,.btn {text-wrap:balance}
     .reveal-section {transform:none;opacity:1}
@@ -766,27 +891,47 @@
       html:lang(zh) table.monograph-table tbody td {text-wrap:balance}
     }
   </style>
-  <link href="assets/museum/gallery.css?v=1" rel="stylesheet">
-  <script defer src="assets/museum/gallery.js?v=1"></script>
+  <link href="assets/museum/gallery.css?v=v06.2" rel="stylesheet">
+  <script defer src="assets/museum/gallery.js?v=v06.2"></script>
 </head>
 <body>
   <div class="language-bar"><button id="site-lang-toggle" class="btn btn-secondary site-lang-toggle" type="button" aria-label="Switch site language">English</button></div>
   <main class="page-grid">
-    <!-- HEADER / FOLIO COVER -->
-    <header class="folio-header">
-      <div>
+    <!-- HEADER / FOLIO COVER (Warm Jurassic Wilderness: ~80% fossil sea urchins hero, ~15% strata/ferns, ~5% subtle distant dinosaur silhouette) -->
+    <header class="folio-header" id="top">
+      <svg class="header-wilderness-art" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <path d="M0,295 Q240,262 520,285 T1040,260 L1200,270 L1200,360 L0,360 Z" fill="#87916b"/>
+        <path d="M0,318 Q310,294 640,312 T1200,296 L1200,360 L0,360 Z" fill="#c49758" opacity="0.55"/>
+        <g fill="#87916b" opacity="0.72" transform="translate(970,210)">
+          <path d="M35,115 C32,78 24,42 8,10 C30,36 42,72 44,115 Z"/>
+          <path d="M36,92 L12,72 L38,80 Z M34,72 L10,50 L36,60 Z M31,52 L14,30 L34,42 Z"/>
+          <path d="M40,90 L66,68 L41,78 Z M39,70 L64,46 L40,58 Z M35,50 L56,28 L37,40 Z"/>
+          <path d="M88,120 C90,90 98,62 114,34 C104,64 98,92 96,120 Z"/>
+          <path d="M90,98 L112,82 L92,88 Z M93,78 L116,60 L95,68 Z M97,58 L118,44 L100,50 Z"/>
+        </g>
+        <path d="M862,272 c-6,-4 -15,-3 -22,2 l-10,9 c-4,-11 -9,-27 -13,-37 c-2,-5 -7,-12 -4,-16 c2,-2 7,-1 9,-4 c1,-2 -2,-5 -6,-5 c-5,0 -9,3 -11,8 c-3,7 3,24 8,39 l-9,5 c-14,4 -28,11 -39,20 l-10,12 l4,2 l10,-9 c8,-4 15,-5 22,-3 l-2,17 l7,0 l4,-15 c6,1 13,1 19,-1 l2,16 l7,0 l2,-18 c5,-2 10,-6 14,-11 c4,-5 12,-7 19,-4 l2,-4 c-4,-3 -9,-4 -14,-2 z" fill="#f0e5cf" opacity="0.52"/>
+        <g fill="#87916b" opacity="0.45" transform="translate(18,225)">
+          <path d="M18,120 C22,82 32,48 48,18 C36,52 28,86 26,120 Z"/>
+          <path d="M22,94 L46,76 L24,84 Z M26,72 L52,52 L28,62 Z M32,50 L54,32 L34,42 Z"/>
+        </g>
+      </svg>
+      <div class="header-inner">
+        <div class="brand-lockup" aria-label="玩石家博石舘">
+          <img src="assets/museum/logo.png" alt="玩石家">
+          <span>博石舘</span>
+        </div>
         <div class="label-mono">ECHINOIDEA FOSSIL MONOGRAPH · TAIWAN</div>
         <h1 class="display-title">臺灣古海膽圖冊</h1><div class="alternate-title" lang="en">Atlas of Fossil Sea Urchins of Taiwan</div>
         <p class="subhead-moss">古海膽演化特徵、解剖構造與臺灣 WSJE 館藏標本圖譜</p>
         <p class="lede-copy">本圖冊聚焦棘皮動物門海膽綱的骨骼構造與演化分異，結合臺灣各地層採集之 WSJE 系列海膽化石標本、影音播放清單與互動式電子書串接，供自然史研究與科普閱覽使用。</p>
         <nav class="index-nav" aria-label="圖冊章節導覽">
-          <a href="#evolution"><span class="index-num">01</span>演化分異</a>
-          <a href="#anatomy"><span class="index-num">02</span>解剖圖譜</a>
-          <a href="#specimens"><span class="index-num">03</span>館藏標本</a>
-          <a href="#media"><span class="index-num">04</span>影音專區</a>
-          <a href="#ebook"><span class="index-num">05</span>電子書專區</a>
-          <a href="#museum"><span class="index-num">06</span><span id="museum-nav">玩石家博物館</span></a>
-          <a href="#classroom"><span class="index-num">07</span><span id="classroom-nav">遠端教室</span></a>
+          <a href="#evolution">演化分異</a>
+          <a href="#anatomy">解剖圖譜</a>
+          <a href="#specimens">館藏標本</a>
+          <a href="#media">影音專區</a>
+          <a href="#ebook">電子書專區</a>
+          <a href="#museum" aria-label="玩石家博石舘"><img class="nav-brand-logo" src="assets/museum/logo.png" alt="玩石家"><span id="museum-nav">博石舘</span></a>
+          <a href="#classroom"><span id="classroom-nav">遠端教室</span></a>
         </nav>
       </div>
     </header>
@@ -957,7 +1102,7 @@
 
       <div class="split-equal">
         <div class="plate-frame">
-          <div id="anatomy-svg-stage" style="min-height: 360px;"></div>
+          <div id="anatomy-svg-stage"></div>
           <div class="plate-caption-bar">
             <span id="anatomy-plate-caption">圖版 II-A｜正形海膽體殼及口器解剖示意（點選圖面標記檢視構造）</span>
             <span class="label-mono" id="anatomy-plate-code">PLATE II-A</span>
@@ -973,10 +1118,9 @@
           </div>
 
           <div>
-            <div class="label-cjk" style="margin-bottom: var(--space-xs);">點選編號，聆聽構造說明</div>
+            <div class="label-cjk" style="margin-bottom: var(--space-xs);">點選圖面名稱，即可檢視並聆聽構造說明</div>
             <button type="button" class="btn btn-secondary" id="stop-part" hidden onclick="endPartReading()">停止朗讀</button>
             <span role="status" id="part-status"></span>
-            <div class="anatomy-list" id="anatomy-selector-list"></div>
           </div>
         </div>
       </div>
@@ -1118,15 +1262,17 @@
 
       <div class="split-asymmetric">
         <div class="plate-frame">
-          <div class="video-embed-box">
-            <iframe
-              id="yt-playlist-frame"
-              src="https://www.youtube.com/embed/RDDILtxGw3c?rel=0"
-              title="古海膽圖冊科普影片播放器"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen>
-            </iframe>
+          <div class="video-stage-wrap">
+            <div class="video-embed-box" id="video-embed-box">
+              <iframe
+                id="yt-playlist-frame"
+                src="https://www.youtube.com/embed/RDDILtxGw3c?rel=0"
+                title="古海膽圖冊科普影片播放器"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
           </div>
           <div class="plate-caption-bar">
             <span id="video-caption">第 1 部｜臺灣古海膽｜從海底到化石</span>
@@ -1189,11 +1335,13 @@
     <dialog id="specimen-window" aria-labelledby="case-title"></dialog>
     <!-- COLOPHON / SOURCES -->
     <footer class="colophon">
+      <a class="colophon-home-link" href="#top" onclick="goBackHome(event)">↑ 回首頁</a>
       <div class="label-mono">SOURCES & CURATORIAL NOTE</div>
       <p style="margin: 0;">資料基礎彙整自臺灣古海膽化石圖鑑內文初稿、WSJE 館藏標本紀錄脈絡、古海膽解剖與演化專題筆記，並參照 Smith (1984)、Mihaljević et al. (2011) 與 Lee et al. (2023) 之系統演化研究架構。</p>
       <p style="margin: 0;">古海膽圖冊 · 靜態科學圖鑑與數位出版介面</p>
     </footer>
   </main>
+  <button id="back-to-home" class="back-home-btn" type="button" hidden aria-label="回首頁" onclick="goBackHome(event)">↑ 回首頁</button>
 
   <script>
     const ANATOMY_PLATES = {
@@ -1622,10 +1770,9 @@
     function renderAnatomyPlate() {
       const plate = ANATOMY_PLATES[activePlateKey];
       const stage = document.getElementById(`anatomy-svg-stage`);
-      const list = document.getElementById(`anatomy-selector-list`);
       const captionEl = document.getElementById(`anatomy-plate-caption`);
       const codeEl = document.getElementById(`anatomy-plate-code`);
-      if (!plate || !stage || !list || !captionEl || !codeEl) return;
+      if (!plate || !stage || !captionEl || !codeEl) return;
 
       endPartReading();
       document.querySelector('#stop-part').textContent = siteLanguage === 'en' ? 'Stop reading' : '停止朗讀';
@@ -1634,6 +1781,7 @@
       codeEl.textContent = plate.code;
 
       let illustrationMarkup = ``;
+      let leaderLayout = [];
       if (activePlateKey === `regular`) {
         illustrationMarkup = `
           <!-- Cross-section / top-bottom combined scientific engraving -->
@@ -1660,11 +1808,17 @@
           <!-- Tubercles & Spines hint -->
           <g stroke="var(--on-surface-variant)" stroke-width="1">
             <circle cx="320" cy="158" r="5" fill="var(--surface-plate)"/>
-            <line x1="324" y1="156" x2="386" y2="132"/>
+            <line x1="324" y1="156" x2="366" y2="140"/>
             <circle cx="332" cy="184" r="4" fill="var(--surface-plate)"/>
-            <line x1="336" y1="184" x2="388" y2="180"/>
+            <line x1="336" y1="184" x2="368" y2="180"/>
           </g>
         `;
+        leaderLayout = [
+          { elbowX: 88, labelX: 78, labelY: 118, side: 'left', zh: ['高鎂方解石', '內骨骼'], en: ['High-Mg calcite', 'test'] },
+          { elbowX: 90, labelX: 78, labelY: 256, side: 'left', zh: ['亞里斯多德', '提燈'], en: ['Aristotle’s', 'lantern'] },
+          { elbowX: 372, labelX: 382, labelY: 84, side: 'right', zh: ['頂系與篩板'], en: ['Apical system &', 'madreporite'] },
+          { elbowX: 372, labelX: 382, labelY: 162, side: 'right', zh: ['殼疣與', '球窩關節'], en: ['Tubercles &', 'spine joints'] },
+        ];
       } else if (activePlateKey === `irregular`) {
         illustrationMarkup = `
           <!-- Dorsal Irregular Sand Dollar / Heart Composite Plate -->
@@ -1689,18 +1843,24 @@
                 fill="none" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="2 3"/>
           <circle cx="230" cy="144" r="5" fill="var(--outline)"/>
         `;
+        leaderLayout = [
+          { elbowX: 88, labelX: 78, labelY: 118, side: 'left', zh: ['呼吸瓣帶與', '步帶孔列'], en: ['Petaloids &', 'pore pairs'] },
+          { elbowX: 372, labelX: 382, labelY: 64, side: 'right', zh: ['深陷瓣帶與', '前凹槽'], en: ['Sunken petals &', 'anterior groove'] },
+          { elbowX: 372, labelX: 382, labelY: 192, side: 'right', zh: ['穿透型月孔'], en: ['Lunules'] },
+          { elbowX: 88, labelX: 78, labelY: 236, side: 'left', zh: ['帶線'], en: ['Fascioles'] },
+        ];
       } else {
         illustrationMarkup = `
           <!-- Stereom Mesh & Mg-Calcite Crystal Lattice -->
-          <rect x="64" y="64" width="168" height="196" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="76" y="64" width="156" height="196" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
           <g fill="var(--surface-plate)" stroke="var(--secondary)" stroke-width="1.2">
-            <circle cx="104" cy="106" r="14"/><circle cx="148" cy="106" r="14"/><circle cx="192" cy="106" r="14"/>
-            <circle cx="126" cy="146" r="14"/><circle cx="170" cy="146" r="14"/>
-            <circle cx="104" cy="186" r="14"/><circle cx="148" cy="186" r="14"/><circle cx="192" cy="186" r="14"/>
-            <circle cx="126" cy="224" r="14"/><circle cx="170" cy="224" r="14"/>
+            <circle cx="110" cy="106" r="14"/><circle cx="154" cy="106" r="14"/><circle cx="198" cy="106" r="14"/>
+            <circle cx="132" cy="146" r="14"/><circle cx="176" cy="146" r="14"/>
+            <circle cx="110" cy="186" r="14"/><circle cx="154" cy="186" r="14"/><circle cx="198" cy="186" r="14"/>
+            <circle cx="132" cy="224" r="14"/><circle cx="176" cy="224" r="14"/>
           </g>
           <!-- Crystal Lattice on right -->
-          <g transform="translate(296, 152)">
+          <g transform="translate(298, 152)">
             <polygon points="0,-64 56,-32 56,32 0,64 -56,32 -56,-32" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
             <line x1="0" y1="-64" x2="0" y2="64" stroke="var(--outline-variant)" stroke-width="1"/>
             <line x1="-56" y1="-32" x2="56" y2="32" stroke="var(--outline-variant)" stroke-width="1"/>
@@ -1713,42 +1873,45 @@
           <!-- Plate suture below -->
           <path d="M 164,230 L 210,230 L 230,214 L 250,230 L 296,230" fill="none" stroke="var(--outline)" stroke-width="1.6"/>
         `;
+        leaderLayout = [
+          { elbowX: 60, labelX: 50, labelY: 145, side: 'left', zh: ['立體網孔', '骨針架構'], en: ['Stereom', 'meshwork'] },
+          { elbowX: 372, labelX: 382, labelY: 132, side: 'right', zh: ['鎂離子置換', '晶格'], en: ['Mg-substituted', 'calcite'] },
+          { elbowX: 372, labelX: 382, labelY: 230, side: 'right', zh: ['骨板縫合線', '與生長期'], en: ['Plate', 'sutures'] },
+        ];
       }
 
       const nodesMarkup = plate.items.map((item, idx) => {
         const isActive = idx === activePartIndex;
+        const pos = leaderLayout[idx];
+        const lines = siteLanguage === 'en' ? pos.en : pos.zh;
+        const anchor = pos.side === 'left' ? 'end' : 'start';
+        const lineY = pos.labelY;
+        const lineEndX = pos.side === 'left' ? pos.labelX + 6 : pos.labelX - 6;
+        const pathD = Math.abs(item.cy - lineY) < 4
+          ? `M ${item.cx},${item.cy} L ${lineEndX},${lineY}`
+          : `M ${item.cx},${item.cy} L ${pos.elbowX},${lineY} L ${lineEndX},${lineY}`;
+        const hitX = pos.side === 'left' ? pos.labelX - 150 : pos.labelX - 6;
+        const hitY = lineY - 26;
         const itemLabel = siteLanguage === `en` ? item.en : item.title;
+        const tspans = lines.map((ln, k) =>
+          `<tspan x="${pos.labelX}" dy="${k === 0 ? 0 : 19}">${ln}</tspan>`
+        ).join('');
+        const textStartY = lines.length === 2 ? lineY - 4 : lineY + 5;
         return `<g class="hotspot-node ${isActive ? `is-active` : ``}" onclick="selectAnatomyPart(${idx})" onkeydown="handleKeyAction(event, function(){ selectAnatomyPart(${idx}); })" tabindex="0" role="button" aria-label="${itemLabel}">
-          <circle class="ring" cx="${item.cx}" cy="${item.cy}" r="14" fill="var(--surface-plate)" stroke="var(--secondary)" stroke-width="1.5"/>
-          <text x="${item.cx}" y="${item.cy + 4.6}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">${idx+1}</text>
+          <path class="leader-line" d="${pathD}"/>
+          <circle class="dot-outer" cx="${item.cx}" cy="${item.cy}" r="6.5"/>
+          <circle class="dot-inner" cx="${item.cx}" cy="${item.cy}" r="2.8"/>
+          <rect x="${hitX}" y="${hitY}" width="156" height="52" fill="transparent"/>
+          <text class="leader-label" x="${pos.labelX}" y="${textStartY}" text-anchor="${anchor}">${tspans}</text>
         </g>`;
       }).join(``);
 
-      stage.innerHTML = `<svg class="plate-svg" viewBox="44 14 372 304" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${translateSiteText(plate.caption)}">
-        <rect x="0" y="0" width="460" height="340" fill="var(--surface-plate)"/>
-        <rect x="10" y="10" width="440" height="320" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+      stage.innerHTML = `<svg class="plate-svg" viewBox="-82 22 624 282" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${translateSiteText(plate.caption)}">
+        <rect x="-80" y="24" width="620" height="278" rx="8" fill="var(--surface-plate)"/>
+        <rect x="-72" y="32" width="604" height="262" rx="6" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
         ${illustrationMarkup}
         ${nodesMarkup}
       </svg>`;
-
-      const key = document.createElement("div");
-      key.className = "plate-key";
-      plate.items.forEach((item,i) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.setAttribute("aria-pressed", String(i === activePartIndex));
-        button.innerHTML = `<b>${i+1}</b><span>${siteLanguage === "en" ? item.en : item.title}</span>`;
-        button.onclick = () => selectAnatomyPart(i);
-        key.append(button);
-      });
-      stage.append(key);
-      list.innerHTML = plate.items.map((item, idx) => {
-        const isSelected = idx === activePartIndex;
-        return `<button type="button" class="anatomy-btn" aria-selected="${isSelected}" onclick="selectAnatomyPart(${idx})">
-          <span><strong>${siteLanguage === `en` ? item.en : item.title}</strong></span>
-          <span class="term-en">${item.en}</span>
-        </button>`;
-      }).join(``);
 
       const currentItem = plate.items[activePartIndex] || plate.items[0];
       const badgeEl = document.getElementById(`anatomy-detail-badge`);
@@ -1777,16 +1940,16 @@
       });
 
       renderAnatomyPlate();
+      persistSiteState();
     }
 
     function selectAnatomyPart(index) {
       const plate = ANATOMY_PLATES[activePlateKey];
       if (!plate || index < 0 || index >= plate.items.length) return;
-      const parent = document.activeElement?.parentNode;
-      const focus = document.activeElement?.matches(".hotspot-node") ? ".hotspot-node" : parent?.matches(".plate-key") ? ".plate-key button" : ".anatomy-btn";
       activePartIndex = index;
       renderAnatomyPlate();
-      document.querySelectorAll(focus)[index]?.focus({preventScroll:true});
+      persistSiteState();
+      document.querySelectorAll('.hotspot-node')[index]?.focus({preventScroll:true});
       readPart(index);
     }
 
@@ -1862,6 +2025,7 @@
         activeSpecimenId = visibleList[0].id;
       }
       renderSpecimens();
+      persistSiteState();
     }
 
     function selectSpecimen(specId) {
@@ -1876,24 +2040,31 @@
         });
       }
       renderSpecimens();
+      persistSiteState();
     }
 
     const VIDEO_ITEMS = [
-      { id: `RDDILtxGw3c`, zh: `臺灣古海膽｜從海底到化石`, en: `Fossil Sea Urchins of Taiwan | From Seafloor to Fossil` },
-      { id: `1GdxcGiAhs4`, zh: `臺灣古海膽｜化石裡的生存密碼`, en: `Fossil Sea Urchins of Taiwan | Survival Secrets in Fossils` },
-      { id: `r2ea4Z2uqGM`, zh: `臺灣古海膽｜走進化石好奇心`, en: `Fossil Sea Urchins of Taiwan | Exploring Fossils` },
-      { id: `rXRkuBsQeXQ`, zh: `短片 1/3｜野外尋寶與石頭裡的花片`, en: `Short 1/3 | Fossil Hunting and Petals in Stone` },
-      { id: `6rPbOvk1MUU`, zh: `短片 2/3｜海膽的走路與覓食祕密`, en: `Short 2/3 | How Sea Urchins Walk and Feed` },
-      { id: `RNIudGlGy8k`, zh: `短片 3/3｜海底捉迷藏與輪到你說故事`, en: `Short 3/3 | Seafloor Hide-and-Seek and Your Turn to Tell a Story` },
+      { id: `RDDILtxGw3c`, orientation: `landscape`, zh: `臺灣古海膽｜從海底到化石`, en: `Fossil Sea Urchins of Taiwan | From Seafloor to Fossil` },
+      { id: `1GdxcGiAhs4`, orientation: `landscape`, zh: `臺灣古海膽｜化石裡的生存密碼`, en: `Fossil Sea Urchins of Taiwan | Survival Secrets in Fossils` },
+      { id: `r2ea4Z2uqGM`, orientation: `landscape`, zh: `臺灣古海膽｜走進化石好奇心`, en: `Fossil Sea Urchins of Taiwan | Exploring Fossils` },
+      { id: `rXRkuBsQeXQ`, orientation: `portrait`, zh: `短片 1/3｜野外尋寶與石頭裡的花片`, en: `Short 1/3 | Fossil Hunting and Petals in Stone` },
+      { id: `6rPbOvk1MUU`, orientation: `portrait`, zh: `短片 2/3｜海膽的走路與覓食祕密`, en: `Short 2/3 | How Sea Urchins Walk and Feed` },
+      { id: `RNIudGlGy8k`, orientation: `portrait`, zh: `短片 3/3｜海底捉迷藏與輪到你說故事`, en: `Short 3/3 | Seafloor Hide-and-Seek and Your Turn to Tell a Story` },
     ];
     let selectedVideoIndex = 0;
     let siteLanguage = `zh`;
     function selectVideo(index) {
       const item = VIDEO_ITEMS[index];
       const frame = document.getElementById(`yt-playlist-frame`);
+      const box = document.getElementById(`video-embed-box`) || document.querySelector(`.video-embed-box`);
       const caption = document.getElementById(`video-caption`);
       if (!item || !frame) return;
       selectedVideoIndex = index;
+      if (box) {
+        const isPortrait = item.orientation === `portrait`;
+        box.classList.toggle(`is-portrait`, isPortrait);
+        box.classList.toggle(`is-landscape`, !isPortrait);
+      }
       const nextURL = `https://www.youtube.com/embed/${item.id}?rel=0`;
       if (frame.src !== nextURL) frame.src = nextURL;
       frame.title = `${siteLanguage === `en` ? item.en : item.zh} — ${siteLanguage === `en` ? `video player` : `影片播放器`}`;
@@ -1902,11 +2073,12 @@
         button.setAttribute(`aria-current`, i === index ? `true` : `false`);
         button.setAttribute(`aria-selected`, i === index ? `true` : `false`);
       });
+      persistSiteState();
     }
     function renderVideoSelector() {
       const host = document.getElementById(`video-select-list`);
       if (!host) return;
-      host.innerHTML = VIDEO_ITEMS.map((item, i) => `<button type="button" class="btn btn-tab video-select-button" role="option" aria-selected="${i === selectedVideoIndex}" aria-current="${i === selectedVideoIndex}" data-video-index="${i}"><span class="video-num">${String(i + 1).padStart(2, `0`)}</span><span>${siteLanguage === `en` ? item.en : item.zh}</span></button>`).join(``);
+      host.innerHTML = VIDEO_ITEMS.map((item, i) => `<button type="button" class="btn btn-tab video-select-button" role="option" aria-selected="${i === selectedVideoIndex}" aria-current="${i === selectedVideoIndex}" data-video-index="${i}"><span>${siteLanguage === `en` ? item.en : item.zh}</span></button>`).join(``);
       host.querySelectorAll(`[data-video-index]`).forEach((button) => button.addEventListener(`click`, () => selectVideo(Number(button.dataset.videoIndex))));
     }
 
@@ -1955,7 +2127,7 @@
       [`典型棲地`, `Typical habitat`], [`岩礁、珊瑚礁等堅硬淺海基質`, `Hard shallow-water substrates such as rocky and coral reefs`], [`淺海砂灘、平靜細泥或混濁砂泥沉積底質`, `Shallow sandy shores, quiet fine mud, or mixed sand-and-mud sediment`],
       [`正形海膽`, `Regular echinoid`], [`五輻對稱 · 肛圍居中`, `Pentaradial symmetry · central anus`], [`岩礁底質表層棲息`, `Lives on the surface of rocky substrate`], [`歪形海膽`, `Irregular echinoid`], [`兩側對稱 · 肛圍後移`, `Bilateral symmetry · rearward anus`], [`泥沙潛穴與特化瓣帶`, `Burrowing in sediment with specialized petals`],
       [`圖版 I｜正形與歪形海膽構造對比`, `Plate I | Regular and irregular echinoid anatomy`],
-      [`高鎂方解石內骨骼`, `High-magnesium calcite endoskeleton`], [`化石證據層級：硬殼骨板可直接於化石觀察`, `Fossil evidence: skeletal plates are directly observable in fossils`], [`點選編號，聆聽構造說明`, `Select a numbered marker to listen`],
+      [`高鎂方解石內骨骼`, `High-magnesium calcite endoskeleton`], [`化石證據層級：硬殼骨板可直接於化石觀察`, `Fossil evidence: skeletal plates are directly observable in fossils`], [`點選圖面名稱，即可檢視並聆聽構造說明`, `Select a labeled part on the diagram to read and listen`], [`點選編號，聆聽構造說明`, `Select a labeled part on the diagram to read and listen`], [`博石舘`, `Fossil Hall`], [`玩石家博石舘`, `WSJE Fossil Hall`], [`↑ 回首頁`, `↑ Home`], [`回首頁`, `Home`],
       [`科學判讀說明`, `Scientific note`], [`各地點係依臺灣由北至南地理排列，並非演化先後或地層年代排序；「呼吸瓣帶」為便於科普之稱呼，正式分類與產地層位仍須逐件核對採集紀錄卡。`, `Sites are arranged geographically from north to south, not by evolutionary order or geological age. “Respiratory petal” is a plain-language term; each specimen’s formal classification and stratigraphic locality should be checked against its collection record.`],
       [`採集地點`, `Locality`], [`殼長尺寸`, `Test length`], [`棲地脈絡`, `Habitat context`],
       [`點選圖面產地標記可直接切換檢索對應標本`, `Select a locality marker to view its associated specimen`],
@@ -2110,7 +2282,60 @@
       if (toggle) { toggle.textContent = lang === `en` ? `繁體中文` : `English`; toggle.setAttribute(`aria-label`, lang === `en` ? `切換為繁體中文` : `Switch site language`); }
       renderVideoSelector();
       selectVideo(selectedVideoIndex);
-      try { window.sessionStorage.setItem(`fossilSiteLanguage`, siteLanguage); } catch {}
+      try {
+        window.sessionStorage.setItem(`fossilSiteLanguage`, siteLanguage);
+        window.localStorage.setItem(`fossilSiteLanguage`, siteLanguage);
+      } catch {}
+      const backBtn = document.getElementById(`back-to-home`);
+      if (backBtn) {
+        backBtn.textContent = siteLanguage === `en` ? `↑ Home` : `↑ 回首頁`;
+        backBtn.setAttribute(`aria-label`, siteLanguage === `en` ? `Back to top` : `回首頁`);
+      }
+      persistSiteState();
+    }
+
+    const SITE_STATE_KEY = `fossilSiteStateV062`;
+    let siteStateReady = false;
+    let scrollSaveTimer = null;
+    function loadSiteState() {
+      try {
+        const raw = window.sessionStorage.getItem(SITE_STATE_KEY) || window.localStorage.getItem(SITE_STATE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+    function persistSiteState(patch = {}) {
+      if (!siteStateReady && !Object.keys(patch).length) return;
+      try {
+        const prev = loadSiteState() || {};
+        const next = Object.assign({}, prev, {
+          lang: siteLanguage,
+          anatomyPlate: activePlateKey,
+          anatomyPart: activePartIndex,
+          specimenFilter: activeFilter,
+          specimenId: activeSpecimenId,
+          videoIndex: selectedVideoIndex,
+          scrollY: Math.round(window.scrollY || 0),
+          sectionHash: location.hash || ``
+        }, patch);
+        const raw = JSON.stringify(next);
+        window.sessionStorage.setItem(SITE_STATE_KEY, raw);
+        window.localStorage.setItem(SITE_STATE_KEY, raw);
+      } catch {}
+    }
+    window.SITE_STATE_V062 = { save: persistSiteState, load: loadSiteState };
+
+    function goBackHome(ev) {
+      if (ev) ev.preventDefault();
+      if (location.hash) history.replaceState(null, ``, location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: `smooth` });
+      persistSiteState({ scrollY: 0, sectionHash: `` });
+    }
+    function updateBackHomeButton() {
+      const btn = document.getElementById(`back-to-home`);
+      if (!btn) return;
+      btn.hidden = (window.scrollY || 0) < 320;
     }
 
     function handleKeyAction(event, callback) {
@@ -2164,14 +2389,52 @@
     }
 
     document.addEventListener(`DOMContentLoaded`, () => {
+      const saved = loadSiteState();
+      try {
+        const storedLang = window.sessionStorage.getItem(`fossilSiteLanguage`) || window.localStorage.getItem(`fossilSiteLanguage`);
+        siteLanguage = storedLang === `en` ? `en` : (saved?.lang === `en` ? `en` : `zh`);
+      } catch {}
+      if (saved) {
+        if (ANATOMY_PLATES[saved.anatomyPlate]) activePlateKey = saved.anatomyPlate;
+        if (Number.isInteger(saved.anatomyPart) && saved.anatomyPart >= 0) activePartIndex = saved.anatomyPart;
+        if ([`all`,`regular`,`sanddollar`,`heart`].includes(saved.specimenFilter)) activeFilter = saved.specimenFilter;
+        if (SPECIMENS.some(s => s.id === saved.specimenId)) activeSpecimenId = saved.specimenId;
+        if (Number.isInteger(saved.videoIndex) && saved.videoIndex >= 0 && saved.videoIndex < VIDEO_ITEMS.length) selectedVideoIndex = saved.videoIndex;
+      }
+      [`regular`,`irregular`,`crystal`].forEach(k => {
+        const btn = document.getElementById(`plate-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, String(k === activePlateKey));
+      });
+      document.querySelectorAll(`[data-filter]`).forEach(btn => {
+        btn.setAttribute(`aria-pressed`, String(btn.getAttribute(`data-filter`) === activeFilter));
+      });
       renderAnatomyPlate();
       renderSpecimens();
-      try { siteLanguage = window.sessionStorage.getItem(`fossilSiteLanguage`) === `en` ? `en` : `zh`; } catch {}
       renderVideoSelector();
       selectVideo(selectedVideoIndex);
       applySiteLanguage(siteLanguage);
       const languageButton = document.getElementById(`site-lang-toggle`);
       if (languageButton) languageButton.addEventListener(`click`, () => applySiteLanguage(siteLanguage === `en` ? `zh` : `en`));
+      document.querySelectorAll(`a[href="./index.html"]`).forEach(link => {
+        link.addEventListener(`click`, () => persistSiteState());
+      });
+      window.addEventListener(`scroll`, () => {
+        updateBackHomeButton();
+        clearTimeout(scrollSaveTimer);
+        scrollSaveTimer = setTimeout(() => persistSiteState(), 250);
+      }, { passive: true });
+      window.addEventListener(`visibilitychange`, () => {
+        if (document.visibilityState === `hidden`) persistSiteState();
+      });
+      window.addEventListener(`pagehide`, () => persistSiteState());
+      siteStateReady = true;
+      updateBackHomeButton();
+      if (!location.hash && saved && Number.isFinite(saved.scrollY) && saved.scrollY > 40) {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: saved.scrollY, behavior: `instant` });
+          updateBackHomeButton();
+        });
+      }
       initScrollReveals();
       if (window.lucide && typeof window.lucide.createIcons === `function`) {
         window.lucide.createIcons();

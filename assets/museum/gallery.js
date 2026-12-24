@@ -39,27 +39,84 @@ records.push({id:'GEODIL686',kind:'mineral',name:'方解石晶簇',english:'Calc
  q:'方解石晶體和海膽殼有什麼關係？',ask:'What links a calcite crystal to a sea urchin test?',
  a:'活海膽的骨板主要由高鎂方解石構成。這件晶簇展示方解石的晶形，與海膽排列成行的骨板不同。',answer:'The plates of a living sea urchin are made mainly of high-magnesium calcite. Compare the crystal faces here with the rows of plates on the fossils.',
  source:'https://commons.wikimedia.org/wiki/File:Calcite_(GeoDIL_number_-_686).jpg',photos:[{stage:2,src:'assets/museum/calcite.jpg'}]});
-let mine=[], filter='all', active=null, study=records[0], stage=0, restoreFocus=null, dbFail=false, editor=false, busy=false;
+
+let mine=[], filter='all', active=null, lastSelectedId='', study=records[0], stage=0, restoreFocus=null, restoreScrollY=null, dbFail=false, editor=false, busy=false;
 const all=()=>[...mine,...records];
 const category=r=>r.kind==='fossil'?t('化石','Fossil'):t('礦物','Mineral');
 const where=r=>en() && !r.mine?r.where:r.place;
 const chapter=(zh,eng)=>'<div class="label-mono">'+t(zh,eng)+'</div>';
-const ico=(k)=>'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+({share:'M12 16V3m-5 5 5-5 5 5M4 13v8h16v-8',plus:'M12 4v16M4 12h16',video:'M3 5h12v14H3zM15 10l6-4v12l-6-4',next:'M4 12h16m-6-6 6 6-6 6',expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',close:'M5 5l14 14M5 19 19 5'}[k])+'"/></svg>';
+const ico=(k)=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+({share:'M12 16V3m-5 5 5-5 5 5M4 13v8h16v-8',plus:'M12 4v16M4 12h16',video:'M3 5h12v14H3zM15 10l6-4v12l-6-4',next:'M4 12h16m-6-6 6 6-6 6',expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',close:'M5 5l14 14M5 19 19 5'}[k])+'"/></svg>';
+
+function persistMuseumState(){
+ try{
+  if(window.SITE_STATE_V062?.save){
+   window.SITE_STATE_V062.save({museumFilter:filter, museumActiveId:lastSelectedId});
+  }
+ }catch{}
+}
+function restoreMuseumState(){
+ try{
+  const saved = window.SITE_STATE_V062?.load?.();
+  if(!saved) return;
+  if(['all','fossil','mineral','mine'].includes(saved.museumFilter)) filter = saved.museumFilter;
+  if(typeof saved.museumActiveId === 'string') lastSelectedId = saved.museumActiveId;
+ }catch{}
+}
+function leaderSvg(flipped){
+ // Clean horizontal leader line connecting the specimen frame edge directly to its clickable name
+ const dotX = flipped ? 46 : 8;
+ const endX = flipped ? 2 : 52;
+ return '<svg class="exhibit-leader" viewBox="0 0 54 36" aria-hidden="true" focusable="false">'+
+  '<line x1="'+dotX+'" y1="18" x2="'+endX+'" y2="18"/>'+
+  '<circle class="dot-outer" cx="'+dotX+'" cy="18" r="5.5"/>'+
+  '<circle class="dot-inner" cx="'+dotX+'" cy="18" r="2.4"/>'+
+  '</svg>';
+}
+
 function cabinetView(){
  const items=all().filter(x=>filter==='all'||(filter==='mine'?x.mine:x.kind===filter));
- cabinet.innerHTML = '<div class="case-head"><img src="assets/museum/logo.png" width="144" height="60" alt="玩石家"><div>'+
- chapter('06　／　玩石家博物館','06　／　WSJE MUSEUM')+'<h2>'+t('化石與礦物展示櫃','Fossil and mineral cabinet')+'</h2></div>'+
- '<button class="museum-btn gold" id="record-new">'+ico('plus')+t('製作標本卡','Make a specimen card')+'</button></div>'+
- '<div class="case-filter" role="group" aria-label="'+t('展品分類','Filter exhibits')+'">'+
- [['all',t('全部','All')],['fossil',t('化石','Fossils')],['mineral',t('礦物','Minerals')],['mine',t('我的標本','My specimens')]].map(([k,n])=>'<button data-case-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+n+'</button>').join('')+'</div>'+
- '<div class="case-grid">'+items.map(r=>'<button class="case-item" data-id="'+r.id+'"><span class="case-photo"><img src="'+r.photos.at(-1).src+'" alt="" loading="lazy" decoding="async"></span><span class="case-text"><span class="case-ref">'+
- esc((r.mine?t('僅本機','Local')+' · ':r.source?t('對照','Reference')+' · ':'')+(r.code||r.id))+'</span><strong>'+esc(title(r))+'</strong><span class="case-location">'+esc(where(r)||category(r))+'</span>'+ico('expand')+'</span></button>').join('')+'</div>'+
- (!items.length?'<p class="case-empty">'+t('按「製作標本卡」，加入採集、清理或上架照片。標本卡只保存在目前瀏覽器，可以下載或分享。','Use “Make a specimen card” to add field, preparation or display photos. Cards stay in this browser until you share a copy.')+'</p>':'')+
- '<div class="case-footer"><span>'+t('化石圖版出自《黃大一博士捐贈海膽化石圖冊》。方解石為另列的教學對照標本。','Fossil plates from the atlas of specimens donated by Dr. Huang. The calcite is a separate teaching specimen.')+'</span><a href="#classroom">'+t('前往遠端教室','Go to class')+' →</a></div>';
+ cabinet.innerHTML =
+  '<div class="case-head">'+
+   '<div class="case-head-brand">'+
+    '<span class="case-head-kicker">'+t('WSJE FOSSIL HALL · SPECIMEN CABINET','WSJE FOSSIL HALL · SPECIMEN CABINET')+'</span>'+
+    '<div class="case-brand-lockup">'+
+     '<img src="assets/museum/logo.png" width="144" height="60" alt="玩石家">'+
+     '<h2>'+t('博石舘','Fossil Hall')+'</h2>'+
+    '</div>'+
+    '<p class="case-head-sub">'+t('化石與礦物展示櫃','Fossil and mineral cabinet')+'</p>'+
+   '</div>'+
+   '<button class="museum-btn gold" id="record-new">'+ico('plus')+t('製作標本卡','Make a specimen card')+'</button>'+
+  '</div>'+
+  '<div class="case-filter" role="group" aria-label="'+t('展品分類','Filter exhibits')+'">'+
+   [['all',t('全部','All')],['fossil',t('化石','Fossils')],['mineral',t('礦物','Minerals')],['mine',t('我的標本','My specimens')]].map(([k,n])=>'<button type="button" data-case-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+n+'</button>').join('')+
+  '</div>'+
+  '<div class="exhibit-plate">'+
+   '<p class="exhibit-guide">'+t('沿著標註引線點選標本名稱（或照片），即可開啟詳細解說視窗','Follow any leader line and select the specimen name (or photo) to read its details')+'</p>'+
+   (items.length
+    ? '<div class="exhibit-showcase">'+items.map((r,idx)=>{
+       const isFlipped = idx % 2 === 1;
+       const isActive = r.id === lastSelectedId;
+       const refText = (r.mine?t('僅本機','Local')+' · ':r.source?t('對照','Reference')+' · ':'')+(r.code||r.id);
+       return '<div class="exhibit-row'+(isFlipped?' is-flipped':'')+(isActive?' is-active':'')+'" data-row-id="'+esc(r.id)+'">'+
+        '<button type="button" class="exhibit-photo-trigger" data-id="'+esc(r.id)+'" aria-label="'+esc(title(r)+' · '+refText)+'">'+
+         '<img src="'+r.photos.at(-1).src+'" alt="'+esc(title(r))+'" loading="lazy" decoding="async">'+
+        '</button>'+
+        leaderSvg(isFlipped)+
+        '<button type="button" class="exhibit-callout" data-id="'+esc(r.id)+'">'+
+         '<span class="exhibit-ref">'+esc(refText)+'</span>'+
+         '<strong>'+esc(title(r))+'</strong>'+
+         '<span class="exhibit-meta">'+esc(where(r)||category(r))+'</span>'+
+        '</button>'+
+       '</div>';
+      }).join('')+'</div>'
+    : '<p class="case-empty">'+t('按「製作標本卡」，加入採集、清理或上架照片。標本卡只保存在目前瀏覽器，可以下載或分享。','Use “Make a specimen card” to add field, preparation or display photos. Cards stay in this browser until you share a copy.')+'</p>')+
+   '<div class="case-footer"><span>'+t('化石圖版出自《黃大一博士捐贈海膽化石圖冊》。方解石為另列的教學對照標本。','Fossil plates from the atlas of specimens donated by Dr. Huang. The calcite is a separate teaching specimen.')+'</span><a href="#classroom">'+t('前往遠端教室','Go to class')+' →</a></div>'+
+  '</div>';
 }
+
 function lesson(){
  const memo = $('meet-input')?.value||'';
- room.innerHTML='<div class="chapter-head"><div>'+chapter('07　／　線上觀察課','07　／　LIVE OBSERVATION')+'<h2 class="chapter-title">'+t('遠端教室','Online classroom')+'</h2></div></div>'+
+ room.innerHTML='<div class="chapter-head"><div>'+chapter('LIVE OBSERVATION · ONLINE CLASSROOM','LIVE OBSERVATION · ONLINE CLASSROOM')+'<h2 class="chapter-title">'+t('遠端教室','Online classroom')+'</h2></div></div>'+
  '<div class="class-split"><div class="case-study"><label for="study-pick">'+t('一起觀察','Explore together')+'</label><select id="study-pick">'+records.map(r=>'<option value="'+r.id+'" '+(r===study?'selected':'')+'>'+esc(title(r))+' · '+r.id+'</option>').join('')+'</select>'+
  '<div id="study-detail"></div></div><div class="meet-panel"><h3>'+ico('video')+'Google Meet</h3><p>'+t('輸入老師提供的會議代碼或邀請連結。教室會在新視窗開啟，方便一邊看標本、一邊提問。','Enter the code or invitation link from your teacher. Meet opens separately so you can keep the specimen in view.')+'</p>'+
  '<form id="meet-form" action="https://meet.google.com/" method="get" rel="noopener noreferrer" target="_blank" novalidate><label for="meet-input">'+t('會議代碼或連結','Meeting code or link')+'</label><input id="meet-input" type="text" placeholder="abc-defg-hij" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="512" aria-describedby="meet-error"><p id="meet-error" role="alert"></p>'+
@@ -86,7 +143,7 @@ function lesson(){
  studyView();
 }
 function studyView(){
- $('study-detail').innerHTML='<button class="study-photo" aria-label="'+t('放大標本','Enlarge specimen')+'"><img alt="'+esc(title(study))+'" loading="lazy" src="'+study.photos[0].src+'">'+ico('expand')+'</button><h3>'+esc(t(study.q,study.ask))+'</h3><details><summary>'+t('看觀察提示','Reveal a hint')+'</summary><p>'+esc(t(study.a,study.answer))+'</p></details><button id="copy-lesson" class="museum-btn">'+ico('share')+t('複製觀察題連結','Copy lesson link')+'</button><div role="status" id="lesson-feedback"></div>';
+ $('study-detail').innerHTML='<button type="button" class="study-photo" aria-label="'+t('放大標本','Enlarge specimen')+'"><img alt="'+esc(title(study))+'" loading="lazy" src="'+study.photos[0].src+'">'+ico('expand')+'</button><h3>'+esc(t(study.q,study.ask))+'</h3><details><summary>'+t('看觀察提示','Reveal a hint')+'</summary><p>'+esc(t(study.a,study.answer))+'</p></details><button id="copy-lesson" class="museum-btn">'+ico('share')+t('複製觀察題連結','Copy lesson link')+'</button><div role="status" id="lesson-feedback"></div>';
  room.querySelector('.study-photo').onclick=e=>openItem(study,e.currentTarget);
  $('copy-lesson').onclick=()=>copy(address('classroom/'+study.id),$('lesson-feedback'));
 }
@@ -95,25 +152,29 @@ async function copy(link,box){
  catch{const input=document.createElement('input');input.readOnly=true;input.value=link;input.setAttribute('aria-label',t('請複製這個連結','Copy this link'));box.replaceChildren(input);input.select()}
 }
 function show(titleText,html,from){
- restoreFocus=from||restoreFocus;popup.innerHTML='<div class="case-top"><h2 id="case-title">'+esc(titleText)+'</h2><button id="case-close" aria-label="'+t('關閉','Close')+'">'+ico('close')+'</button></div>'+html;
+ restoreFocus=from||restoreFocus;
+ if(!popup.open) restoreScrollY=window.scrollY;
+ popup.innerHTML='<div class="case-top"><h2 id="case-title">'+esc(titleText)+'</h2><button type="button" id="case-close" aria-label="'+t('關閉解說並回到展示櫃','Close and return to cabinet')+'">'+ico('close')+'<span>'+t('關閉','Close')+'</span></button></div>'+html;
  $('case-close').onclick=()=>popup.close();
  if(!popup.open)popup.showModal();
  popup.scrollTop=0;
 }
 function openItem(r,from){
- active=r;stage=r.photos.length-1;editor=false;
+ active=r;lastSelectedId=r.id;stage=r.photos.length-1;editor=false;
+ persistMuseumState();
+ cabinet.querySelectorAll('.exhibit-row').forEach(row=>row.classList.toggle('is-active',row.dataset.rowId===r.id));
  const meta=[[t('編號','Number'),r.code||r.id],[t('分類','Type'),category(r)],[r.source?t('典藏','Collection'):t('產地','Locality'),where(r)],[r.source?t('標本寬','Width'):t('尺寸','Size'),r.size],[t('典藏','Collection'),r.collection],[t('採集日期','Collected'),r.date]];
- show(title(r),'<div class="case-body"><div><div id="photo-wrap" tabindex="0"><img id="case-plate" src="'+r.photos[stage].src+'" alt="'+esc(title(r))+'"></div><div class="case-actions" id="case-tools"><button class="museum-btn" id="case-zoom">'+ico('expand')+t('放大原圖','Enlarge')+'</button>'+
- (r.mine?r.photos.map((x,i)=>'<button data-stage="'+i+'" class="museum-btn" aria-pressed="'+(i===stage)+'">'+stageNames()[x.stage]+'</button>').join(''):'')+'</div></div><div>'+
+ show(title(r),'<div class="case-body"><div><div id="photo-wrap" tabindex="0"><img id="case-plate" src="'+r.photos[stage].src+'" alt="'+esc(title(r))+'"></div><div class="case-actions" id="case-tools"><button type="button" class="museum-btn" id="case-zoom">'+ico('expand')+t('放大原圖','Enlarge')+'</button>'+
+ (r.mine?r.photos.map((x,i)=>'<button type="button" data-stage="'+i+'" class="museum-btn" aria-pressed="'+(i===stage)+'">'+stageNames()[x.stage]+'</button>').join(''):'')+'</div></div><div>'+
  (!en()&&r.english?'<i>'+esc(r.english)+'</i>':'')+'<dl>'+meta.filter(x=>x[1]).map(x=>'<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl><p class="case-note">'+esc(en()&&!r.mine?r.detail:r.desc)+'</p>'+
  (r.page?'<small>'+t('圖冊內頁第 '+(r.page-15)+' 頁 · 電子書第 '+r.page+' 頁','Atlas p. '+(r.page-15)+' · E-book page '+r.page)+'</small>':r.source?'<a href="'+r.source+'" target="_blank" rel="noopener noreferrer">Darla Sondrol · GeoDIL 686 · CC0 ↗</a>':'')+
- '<div class="case-actions"><button id="send-card" class="museum-btn dark">'+ico('share')+(r.mine?t('分享標本卡','Share card'):t('分享展品','Share exhibit'))+'</button>'+
- (r.mine?'<button class="museum-btn" id="export-card">'+t('下載標本卡','Download card')+'</button><button class="museum-btn" id="edit-card">'+t('編輯','Edit')+'</button>':'<button class="museum-btn" id="lesson-go">'+t('帶到教室','Discuss in class')+'</button>')+'</div><div role="status" id="send-feedback"></div></div></div>',from);
+ '<div class="case-actions"><button type="button" id="send-card" class="museum-btn dark">'+ico('share')+(r.mine?t('分享標本卡','Share card'):t('分享展品','Share exhibit'))+'</button>'+
+ (r.mine?'<button type="button" class="museum-btn" id="export-card">'+t('下載標本卡','Download card')+'</button><button type="button" class="museum-btn" id="edit-card">'+t('編輯','Edit')+'</button>':'<button type="button" class="museum-btn" id="lesson-go">'+t('帶到教室','Discuss in class')+'</button>')+'</div><div role="status" id="send-feedback"></div></div></div>',from);
  const zoom=()=>{let large=$('photo-wrap').classList.toggle('large');$('case-zoom').innerHTML=ico('expand')+(large?t('還原尺寸','Fit image'):t('放大原圖','Enlarge'));$('photo-wrap').scrollTo(0,0)};
  $('case-zoom').onclick=zoom;$('case-plate').onclick=zoom;
  popup.querySelectorAll('[data-stage]').forEach(btn=>btn.onclick=()=>{stage=Number(btn.dataset.stage);$('case-plate').src=r.photos[stage].src;popup.querySelectorAll('[data-stage]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));$('photo-wrap').scrollTo(0,0)});
  if(!r.mine){
-  $('lesson-go').onclick=()=>{study=r;popup.close();$('study-pick').value=study.id;studyView();location.hash='classroom/'+r.id;room.scrollIntoView()};
+  $('lesson-go').onclick=()=>{study=r;restoreScrollY=null;popup.close();$('study-pick').value=study.id;studyView();location.hash='classroom/'+r.id;room.scrollIntoView()};
   $('send-card').onclick=async()=>{const url=address('museum/'+r.id);if(navigator.share)try{await navigator.share({title:title(r),url});return}catch(e){if(e.name==='AbortError')return}await copy(url,$('send-feedback'))};
  }else{
   $('export-card').onclick=()=>saveFile(r);
@@ -147,7 +208,7 @@ async function photo(file){
  }finally{URL.revokeObjectURL(url)}
 }
 function cardFile(r){
- const html='<!doctype html><html lang="'+(en()?'en':'zh-Hant')+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'"><title>'+esc(r.name)+'</title><style>body{margin:4vw auto;max-width:920px;padding:4vw;background:#f4f1ea;color:#233831;font:18px/1.65 system-ui;overflow-wrap:anywhere}img{display:block;width:100%;max-height:92vh;object-fit:contain;background:white}h1{font:600 2em Georgia,serif}h2{font-size:1.1em;border-top:1px solid #ada798;padding-top:1em}p{white-space:pre-line}</style><small>'+t('玩石家博物館　／　個人觀察紀錄','WSJE Museum · Personal field notes')+'</small><h1>'+esc(r.name)+'</h1><p>'+[category(r),r.code, r.place,r.date,r.size,r.collection].filter(Boolean).map(esc).join(' · ')+'</p><p>'+esc(r.desc)+'</p>'+r.photos.map(x=>'<h2>'+stageNames()[x.stage]+'</h2><img alt="'+stageNames()[x.stage]+'" src="'+x.src+'">').join('')+'</html>';
+ const html='<!doctype html><html lang="'+(en()?'en':'zh-Hant')+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'"><title>'+esc(r.name)+'</title><style>body{margin:4vw auto;max-width:920px;padding:4vw;background:#F0E5CF;color:#25291E;font:18px/1.65 system-ui;overflow-wrap:anywhere}img{display:block;width:100%;max-height:92vh;object-fit:contain;background:white}h1{font:600 2em Georgia,serif}h2{font-size:1.1em;border-top:1px solid #C49758;padding-top:1em}p{white-space:pre-line}</style><small>'+t('玩石家博石舘　／　個人觀察紀錄','WSJE Fossil Hall · Personal field notes')+'</small><h1>'+esc(r.name)+'</h1><p>'+[category(r),r.code, r.place,r.date,r.size,r.collection].filter(Boolean).map(esc).join(' · ')+'</p><p>'+esc(r.desc)+'</p>'+r.photos.map(x=>'<h2>'+stageNames()[x.stage]+'</h2><img alt="'+stageNames()[x.stage]+'" src="'+x.src+'">').join('')+'</html>';
  return new File([html],r.name.replace(/[\\/:*?"<>|]/g,'-').slice(0,50)+'_WSJE.html',{type:'text/html'});
 }
 function saveFile(r){
@@ -186,7 +247,7 @@ function edit(r,from){
    }
    if(!row.photos.length){fail.textContent=t('請至少選擇一張照片。','Please select a photo.');return}
    try{await storage('put',row);dbFail=false}catch{dbFail=true}
-   mine=[row,...mine.filter(x=>x.id!==row.id)];filter='mine';cabinetView();openItem(row,$('record-new'));
+   mine=[row,...mine.filter(x=>x.id!==row.id)];filter='mine';persistMuseumState();cabinetView();openItem(row,$('record-new'));
    if(dbFail)$('send-feedback').textContent=t('瀏覽器無法永久儲存，請立即下載標本卡。','Storage unavailable. Download the card before leaving.');
   }catch(err){fail.textContent=err.message||t('請確認照片格式。','Check the image format.')}
   finally{busy=false;form.querySelector('[type=submit]').disabled=false;$('case-close').disabled=false}
@@ -196,13 +257,25 @@ popup.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
 popup.addEventListener('close',()=>{
  active=null;editor=false;
  if(location.hash.startsWith('#museum/'))history.replaceState(null,'','#museum');
- if(restoreFocus?.isConnected)restoreFocus.focus({preventScroll:true});else $('record-new').focus({preventScroll:true});
+ const savedY = restoreScrollY;
+ restoreScrollY = null;
+ if(savedY !== null && Number.isFinite(savedY)) window.scrollTo({top:savedY,behavior:'instant'});
+ if(restoreFocus?.isConnected)restoreFocus.focus({preventScroll:true});
+ else $('record-new')?.focus({preventScroll:true});
  popup.replaceChildren();
 });
 cabinet.onclick=e=>{
  const btn=e.target.closest('button');if(!btn)return;
- if(btn.dataset.caseFilter){filter=btn.dataset.caseFilter;cabinetView();cabinet.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
- else if(btn.dataset.id)openItem(all().find(r=>r.id===btn.dataset.id),btn);
+ if(btn.dataset.caseFilter){
+  filter=btn.dataset.caseFilter;
+  persistMuseumState();
+  cabinetView();
+  cabinet.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+ }
+ else if(btn.dataset.id){
+  const item = all().find(r=>r.id===btn.dataset.id);
+  if(item) openItem(item,btn);
+ }
  else if(btn.id==='record-new')edit(null,btn);
 };
 function route(){
@@ -213,12 +286,17 @@ function route(){
  if(part==='classroom'){study=r;$('study-pick').value=r.id;studyView();room.scrollIntoView()}
 }
 function render(){
- $('museum-nav').textContent=t('玩石家博物館','Museum');
- $('classroom-nav').textContent=t('遠端教室','Live class');
+ const mNav = $('museum-nav');
+ if(mNav) mNav.textContent = t('博石舘','Fossil Hall');
+ const mLink = mNav?.closest('a');
+ if(mLink) mLink.setAttribute('aria-label', t('玩石家博石舘','WSJE Fossil Hall'));
+ const cNav = $('classroom-nav');
+ if(cNav) cNav.textContent = t('遠端教室','Live class');
  cabinetView();lesson();
  if(popup.open&&active&&!editor)openItem(active);
 }
 document.addEventListener('DOMContentLoaded',()=>{
+ restoreMuseumState();
  render();route();
  new MutationObserver(render).observe(opener,{attributes:true,attributeFilter:['lang']});
  window.addEventListener('hashchange',route);

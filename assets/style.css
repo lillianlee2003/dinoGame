@@ -2556,6 +2556,29 @@ body.lang-en .bottom-dock .tool-group {flex-wrap:wrap}
   .book-spread.from-toc .mag-page .mag-scroll {padding-inline:20px!important}
 }
 
+/* V06.2 Back-to-home link in bottom dock (hidden on collapsed mobile dock to keep V06.1 5-button row intact) */
+.btn-back-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(196, 151, 88, 0.55);
+  background: #34382b;
+  color: #f0e5cf;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn-back-home:hover {
+  background: #5c6645;
+  color: #faf4e6;
+}
+
 /* V06.1 compact collapsible mobile dock & English cover title; desktop unchanged. */
 #btnToggleDock {
   display: none;
@@ -2635,7 +2658,7 @@ body.lang-en .mag-cover-art {
     background: transparent;
   }
 
-  .bottom-dock:not(.dock-expanded) :is(#btnToggleSidebar, #btnFastForward, #btnPrevPara, #btnNextPara, #btnToggleSettings) {
+  .bottom-dock:not(.dock-expanded) :is(#btnBackHome, #btnToggleSidebar, #btnFastForward, #btnPrevPara, #btnNextPara, #btnToggleSettings) {
     display: none;
   }
 
@@ -2689,7 +2712,8 @@ body.lang-en .mag-cover-art {
     padding: 4px 6px;
   }
 
-  .bottom-dock.dock-expanded .tool-group button {
+  .bottom-dock.dock-expanded .tool-group button,
+  .bottom-dock.dock-expanded #btnBackHome {
     min-height: 36px;
     padding: 4px 8px;
     font-size: 12.5px;
