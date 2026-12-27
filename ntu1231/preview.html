@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教師課前預覽｜《古沙錢海膽・動起來》2026.12.31 臺大工作坊</title>
+<style>
+  :root {
+    --bg:#f6f1e6; --card:#ffffff; --navy:#12212d; --navy2:#192e3f;
+    --ink:#1d2a24; --muted:#526158; --teal:#1d5c51; --gold:#a9782f;
+    --mint:#5cd6b3; --amber:#e6ac56; --bdr:#d5cbb8;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif; font-size:18px; line-height:1.65; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 18px; }
+
+  header { background:var(--navy); color:#f4ead6; padding:24px 0 20px; border-bottom:5px solid var(--mint); }
+  header h1 { margin:0 0 6px; font-size:clamp(24px,4vw,32px); }
+  header p { margin:0; color:#b8ccdc; font-size:15.5px; }
+  .pill { display:inline-block; background:var(--navy2); border:1px solid #355a7a; padding:2px 10px; border-radius:999px; color:var(--mint); font-weight:700; font-size:13.5px; margin:8px 6px 0 0; }
+
+  nav { background:var(--navy2); position:sticky; top:0; z-index:20; }
+  nav .wrap { display:flex; flex-wrap:wrap; gap:8px; padding:10px 18px; }
+  nav a { color:#f4ead6; text-decoration:none; font-weight:700; font-size:14.5px; padding:6px 11px; border-radius:7px; background:rgba(255,255,255,0.08); }
+  nav a:hover { background:var(--mint); color:var(--navy); }
+
+  main { padding:24px 0 56px; }
+  section { background:var(--card); border:1.5px solid var(--bdr); border-radius:14px; padding:22px 24px; margin-bottom:22px; }
+  h2 { margin:0 0 12px; font-size:23px; color:var(--teal); border-bottom:2.5px solid #e4f0ec; padding-bottom:6px; }
+
+  .btn-row { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0; }
+  .btn { display:inline-block; padding:9px 16px; border-radius:8px; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; font-size:15.5px; border:none; cursor:pointer; }
+  .btn:hover { filter:brightness(1.08); }
+  .btn.gold { background:var(--gold); }
+  .btn.navy { background:var(--navy2); }
+  .btn.outline { background:#fff; color:var(--teal); border:2px solid var(--teal); }
+  .btn.sm { padding:7px 13px; font-size:14.5px; }
+
+  /* Online Slide Viewer */
+  .viewer { background:var(--navy); border-radius:12px; padding:14px; border:2px solid #2b4f6e; color:#f4ead6; }
+  .stage { width:100%; aspect-ratio:16/9; background:#050c12; border-radius:8px; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center; }
+  .stage img { width:100%; height:100%; object-fit:contain; display:block; }
+  .arrow { position:absolute; top:50%; transform:translateY(-50%); background:rgba(12,24,36,0.75); color:#fff; border:1px solid rgba(255,255,255,0.25); width:44px; height:58px; border-radius:8px; font-size:24px; cursor:pointer; }
+  .arrow:hover { background:var(--mint); color:#0c1822; }
+  .arrow.prev { left:10px; } .arrow.next { right:10px; }
+  .vbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-top:10px; }
+  .thumbs { display:flex; gap:6px; overflow-x:auto; margin-top:10px; padding-bottom:4px; }
+  .thumb { flex:0 0 auto; width:96px; border:2px solid transparent; border-radius:6px; padding:2px; background:#0a1621; cursor:pointer; text-align:center; }
+  .thumb.active { border-color:var(--mint); }
+  .thumb img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:4px; display:block; }
+  .thumb span { font-size:11.5px; color:#a8becf; }
+  .viewer:fullscreen { padding:0; border:none; border-radius:0; display:flex; flex-direction:column; justify-content:center; background:#000; }
+  .viewer:fullscreen .vbar, .viewer:fullscreen .thumbs { display:none; }
+  .viewer:fullscreen .stage { width:100vw; height:100vh; border-radius:0; }
+
+  /* Video Cards */
+  .vid-card { background:#fbf9f3; border:1.5px solid var(--bdr); border-radius:12px; padding:18px 20px; margin-bottom:16px; display:grid; grid-template-columns:340px 1fr; gap:18px; align-items:center; }
+  .vid-card.flow { border-left:6px solid var(--gold); }
+  .vid-card.astra { border-left:6px solid var(--teal); }
+  .vid-thumb { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:9px; border:1.5px solid var(--navy); background:#0c161f; display:block; }
+  .vid-meta { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  .tag { font-size:13px; font-weight:700; padding:2px 9px; border-radius:6px; background:#e7f3ef; color:var(--teal); }
+  .tag.gold { background:#fdf2db; color:#8a560b; }
+  .tag.clean { background:#e8eef5; color:#214563; }
+  .drive-note { background:#fff8eb; border:1px dashed var(--gold); border-radius:8px; padding:10px 13px; font-size:14.5px; color:#6e4609; margin-top:10px; }
+
+  table { width:100%; border-collapse:collapse; font-size:16px; margin-top:8px; }
+  th, td { border:1px solid var(--bdr); padding:9px 11px; text-align:left; vertical-align:top; }
+  th { background:var(--teal); color:#fff; }
+  tr.rest td { background:#fdf6e6; font-weight:700; color:#8a560b; }
+
+  footer { text-align:center; color:var(--muted); font-size:14.5px; padding:20px 16px 36px; }
+  @media (max-width:760px) { .vid-card { grid-template-columns:1fr; } body { font-size:16.5px; } section { padding:18px 16px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>教師課前預覽｜《古沙錢海膽・動起來》</h1>
+    <p>2026 年 12 月 31 日（四）09:00–12:00 國立臺灣大學地質科學系三小時工作坊｜免安裝軟體，直接瀏覽簡報與四支示範影片說明</p>
+    <div>
+      <span class="pill">正式授課簡報：20 頁（16:9）</span>
+      <span class="pill">兩種 AI 路線 × 四支對照影片</span>
+      <span class="pill">教學理念：從有趣到看懂，從看懂到做出來</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#slides">1. 正式簡報（20頁）</a>
+    <a href="#v1">2. Flow 完整版</a>
+    <a href="#v2">3. Flow 無字無旁白</a>
+    <a href="#v3">4. Astra 完整版</a>
+    <a href="#v4">5. Astra 無字無旁白</a>
+    <a href="#schedule">6. 180 分鐘流程</a>
+    <a href="#student">7. 課程目標與學生實作</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 1. 正式簡報線上瀏覽與 PDF 下載 -->
+  <section id="slides">
+    <h2>1. 正式授課簡報（20 頁線上直接瀏覽 ＋ PDF 下載）</h2>
+    <p>整合 Gemini Notebook 深藍黑板美學、原書高解析科學線稿與臺灣五件標本對照；可直接使用下方播放器逐頁翻閱或按全螢幕觀看，亦提供 PDF 檔下載。</p>
+    <div class="btn-row">
+      <button class="btn" onclick="toggleFs()">⛶ 全螢幕瀏覽簡報 (F)</button>
+      <a class="btn gold" href="assets/NTU_1231_學生公開版簡報.pdf" target="_blank">開啟／下載正式簡報 PDF（20 頁）</a>
+      <a class="btn outline" href="index.html">查看學生公開教室</a>
+    </div>
+
+    <div class="viewer" id="viewer">
+      <div class="stage">
+        <img id="sImg" src="slides/s01.jpg" alt="正式授課簡報第 1 頁">
+        <button class="arrow prev" onclick="step(-1)" title="上一頁">‹</button>
+        <button class="arrow next" onclick="step(1)" title="下一頁">›</button>
+      </div>
+      <div class="vbar">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="btn sm" onclick="go(0)">⏮ 首頁</button>
+          <button class="btn sm" onclick="step(-1)">← 上一頁</button>
+          <span id="sCnt" style="font-weight:700; color:var(--mint); min-width:68px; text-align:center;">1 / 20</span>
+          <button class="btn sm" onclick="step(1)">下一頁 →</button>
+          <button class="btn sm" onclick="go(19)">末頁 ⏭</button>
+        </div>
+        <span style="font-size:13.5px; color:#a9bfd1;">鍵盤 <code>←</code> / <code>→</code> 換頁｜<code>F</code> 全螢幕｜<code>Esc</code> 退出</span>
+      </div>
+      <div class="thumbs" id="tStrip"></div>
+    </div>
+  </section>
+
+  <!-- 2-5. 四支對照影片（兩種製作方式 × 完整成品／原始無字無旁白版） -->
+  <section id="videos">
+    <h2>2–5. 兩種製作方式 × 四支示範影片對照預覽</h2>
+    <p>本工作坊以「<strong>Google Flow 趣味動畫</strong>」與「<strong>Codex Astra 科學線稿動畫</strong>」互補對照，各提供「完整成品（有旁白字幕）」與「原始動畫版（無字幕無旁白）」。為維持網頁載入順暢，四支高解析 1080p 原檔統一存放於教師專屬 Google Drive 預覽子資料夾 <code>臺大AI科普工作坊_261231 / 00_教師課前預覽</code>（不重複上傳大型 MP4 至 GitHub）。</p>
+
+    <div class="vid-card flow" id="v1">
+      <img class="vid-thumb" src="assets/thumb_flow_b.jpg" alt="Flow 完整成品縮圖">
+      <div>
+        <h3 style="margin:0; color:var(--navy);">① Google Flow 完整成品（有字幕及旁白）</h3>
+        <div class="vid-meta">
+          <span class="tag gold">檔名：AGY_B_科普完整版_v03_5.mp4</span>
+          <span class="tag">長度：02:53</span>
+          <span class="tag">1920×1080・30fps・72.26 MB</span>
+        </div>
+        <p style="margin:6px 0;"><strong>教學用途：</strong>09:10 課堂開場優先播放，以生動故事性與生成式 AI 電影光影引發好奇心，隨即引導學生思考「有趣是否等於科學正確」。</p>
+        <div class="drive-note">☁ 線上播放位置：Google Drive <code>00_教師課前預覽 / 02_Flow_v03.5_完整成品_有旁白字幕.mp4</code>（待教師啟用該預覽資料夾檢視權限並附上連結）。</div>
+      </div>
+    </div>
+
+    <div class="vid-card flow" id="v2">
+      <img class="vid-thumb" src="assets/thumb_flow_a.jpg" alt="Flow 無字幕無旁白版縮圖">
+      <div>
+        <h3 style="margin:0; color:var(--navy);">② Google Flow 原始動畫版（無字幕、無旁白）</h3>
+        <div class="vid-meta">
+          <span class="tag gold">檔名：AGY_A_純動畫_v03_5.mp4</span>
+          <span class="tag">長度：02:53</span>
+          <span class="tag clean">保留背景音樂與環境音效・71.94 MB</span>
+        </div>
+        <p style="margin:6px 0;"><strong>教學用途：</strong>與完整版同長同格，不含任何字幕與人聲旁白，供教師單獨檢視 Flow 畫面動態、運鏡節奏，或作為課堂「靜音盲測」對照教材。</p>
+        <div class="drive-note">☁ 線上播放位置：Google Drive <code>00_教師課前預覽 / 03_Flow_v03.5_無字幕無旁白版.mp4</code>。</div>
+      </div>
+    </div>
+
+    <div class="vid-card astra" id="v3">
+      <img class="vid-thumb" src="assets/thumb_astra_b.jpg" alt="Astra 完整成品縮圖">
+      <div>
+        <h3 style="margin:0; color:var(--navy);">③ Codex Astra 完整成品（有字幕及旁白）</h3>
+        <div class="vid-meta">
+          <span class="tag">檔名：B_科普完整版_V04_04.mp4</span>
+          <span class="tag">長度：05:36.167</span>
+          <span class="tag">1920×1080・24fps・163.17 MB</span>
+        </div>
+        <p style="margin:6px 0;"><strong>教學用途：</strong>09:20 接續播放，建立正形／歪形、口面／反口面、P11 七組孔對、臺灣五產地與 WSJE071 雙面辨識之科學知識，已內嵌 65 段同步字幕。</p>
+        <div class="drive-note">☁ 線上播放位置：Google Drive <code>00_教師課前預覽 / 04_Astra_V04_04_完整成品_有旁白字幕.mp4</code>。</div>
+      </div>
+    </div>
+
+    <div class="vid-card astra" id="v4">
+      <img class="vid-thumb" src="assets/thumb_astra_a.jpg" alt="Astra 無字幕無旁白版縮圖">
+      <div>
+        <h3 style="margin:0; color:var(--navy);">④ Codex Astra 原始動畫版（無字幕、無旁白）</h3>
+        <div class="vid-meta">
+          <span class="tag">檔名：A_純動畫_V04_04.mp4</span>
+          <span class="tag">長度：05:36.167</span>
+          <span class="tag clean">純 H.264 影像無音軌・157.16 MB</span>
+        </div>
+        <p style="margin:6px 0;"><strong>教學用途：</strong>與定稿 B 版同長 8,068 格，完全無字幕、無旁白、無片尾字，適合教師於課堂停格引導學生單看流線箭頭、殼底微抬與海床變化。</p>
+        <div class="drive-note">☁ 線上播放位置：Google Drive <code>00_教師課前預覽 / 05_Astra_V04_04_無字幕無旁白版.mp4</code>。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 180 分鐘正式教學流程 -->
+  <section id="schedule">
+    <h2>6. 180 分鐘正式教學流程（2026.12.31 09:00–12:00）</h2>
+    <table>
+      <thead><tr><th style="width:155px;">時間</th><th style="width:110px;">時長</th><th>單元與對應簡報頁次</th></tr></thead>
+      <tbody>
+        <tr><td>09:00–09:20</td><td>20 分</td><td>科普導入、野外採集與原書編輯交流、欣賞 <strong>Flow 趣味動畫版 v03.5</strong>（Slide 01–05）</td></tr>
+        <tr><td>09:20–09:45</td><td>25 分</td><td>原始標本、科學線稿查核與 <strong>Astra 科學線稿版 V04_04 B</strong>（Slide 05–07）</td></tr>
+        <tr><td>09:45–10:20</td><td>35 分</td><td>Google Flow 製作示範、分鏡運鏡、提示詞與 AI 幻覺除錯（Slide 08–11）</td></tr>
+        <tr class="rest"><td>10:20–10:30</td><td>10 分</td><td>中場休息 10 分鐘（Slide 12）</td></tr>
+        <tr><td>10:30–11:05</td><td>35 分</td><td>Astra 線稿動畫技術、臺灣五產地、聲音設計與多 AI 協作管理（Slide 13–17）</td></tr>
+        <tr><td>11:05–11:45</td><td>40 分</td><td>學生實作：一個主題、一支約 8 秒 9:16 科普短影音草稿（Slide 18）</td></tr>
+        <tr><td>11:45–12:00</td><td>15 分</td><td>同桌靜音盲測互評、成果分享與課後資源總結（Slide 19–20）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 7. 課程目標及學生實作成果說明 -->
+  <section id="student">
+    <h2>7. 課程目標及學生實作成果說明</h2>
+    <ul>
+      <li><strong>核心教學理念：</strong>「從有趣到看懂，從看懂到做出來」——不盲目追求花俏特效，而是培養學生用自然史專業把關 AI 科學正確性的能力。</li>
+      <li><strong>學生實作目標：</strong>聚焦單一主題（古沙錢海膽原書 P10 線稿與苗栗後龍 <code>WSJE046</code> 標本），於 40 分鐘內完成 <strong>1 支約 8 秒、9:16 直式科普短影音草稿</strong>（可選 Google Flow 趣味動畫或科學線稿動態；無免費額度或斷網時，提供免付費之三格分鏡＋15 秒口白＋英文提示詞改寫備案）。</li>
+      <li><strong>延伸公開資源：</strong>學生課後可透過 <a href="index.html">臺大 AI 公開教室</a>、<a href="../古海膽圖冊.html">《台灣古海膽》網站</a> 與 <a href="../index.html">互動電子書</a> 持續複習。</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  摘自原書：《黃大一博士捐贈海膽化石圖冊》｜科普製作：玩石家｜2026.12.31 臺大工作坊課前預覽頁
+</footer>
+
+<script>
+const SLIDES = Array.from({length:20}, (_,i)=>`slides/s${String(i+1).padStart(2,'0')}.jpg`);
+let idx = 0;
+const strip = document.getElementById('tStrip');
+SLIDES.forEach((s,i)=>{
+  const d = document.createElement('div'); d.className='thumb'+(i===0?' active':'');
+  d.onclick = ()=>go(i);
+  d.innerHTML = `<img src="${s}" loading="lazy" alt="S${i+1}"><span>S${String(i+1).padStart(2,'0')}</span>`;
+  strip.appendChild(d);
+});
+function go(n){
+  idx = Math.max(0, Math.min(n, SLIDES.length-1));
+  document.getElementById('sImg').src = SLIDES[idx];
+  document.getElementById('sCnt').textContent = `${idx+1} / ${SLIDES.length}`;
+  document.querySelectorAll('.thumb').forEach((el,i)=>{
+    el.classList.toggle('active', i===idx);
+    if(i===idx) el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+  });
+}
+function step(d){ go(idx+d); }
+function toggleFs(){
+  const v = document.getElementById('viewer');
+  if(!document.fullscreenElement) v.requestFullscreen(); else document.exitFullscreen();
+}
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'){ e.preventDefault(); step(1); }
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); step(-1); }
+  else if(e.key==='f'||e.key==='F'){ e.preventDefault(); toggleFs(); }
+});
+</script>
+</body>
+</html>
