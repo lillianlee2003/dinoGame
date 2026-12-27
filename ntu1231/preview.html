@@ -55,10 +55,10 @@
   .viewer:fullscreen .stage { width:100vw; height:100vh; border-radius:0; }
 
   /* Video Cards */
-  .vid-card { background:#fbf9f3; border:1.5px solid var(--bdr); border-radius:12px; padding:18px 20px; margin-bottom:16px; display:grid; grid-template-columns:340px 1fr; gap:18px; align-items:center; }
+  .vid-card { background:#fbf9f3; border:1.5px solid var(--bdr); border-radius:12px; padding:18px 20px; margin-bottom:18px; display:grid; grid-template-columns:420px 1fr; gap:18px; align-items:start; }
   .vid-card.flow { border-left:6px solid var(--gold); }
   .vid-card.astra { border-left:6px solid var(--teal); }
-  .vid-thumb { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:9px; border:1.5px solid var(--navy); background:#0c161f; display:block; }
+  .vid-frame { width:100%; aspect-ratio:16/9; border-radius:9px; border:1.5px solid var(--navy); background:#0c161f; display:block; }
   .vid-meta { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
   .tag { font-size:13px; font-weight:700; padding:2px 9px; border-radius:6px; background:#e7f3ef; color:var(--teal); }
   .tag.gold { background:#fdf2db; color:#8a560b; }
@@ -139,59 +139,70 @@
     <p>本工作坊以「<strong>Google Flow 趣味動畫</strong>」與「<strong>Codex Astra 科學線稿動畫</strong>」互補對照，各提供「完整成品（有旁白字幕）」與「原始動畫版（無字幕無旁白）」。為維持網頁載入順暢，四支高解析 1080p 原檔統一存放於教師專屬 Google Drive 預覽子資料夾 <code>臺大AI科普工作坊_261231 / 00_教師課前預覽</code>（不重複上傳大型 MP4 至 GitHub）。</p>
 
     <div class="vid-card flow" id="v1">
-      <img class="vid-thumb" src="assets/thumb_flow_b.jpg" alt="Flow 完整成品縮圖">
+      <iframe class="vid-frame" src="https://drive.google.com/file/d/1gC99qbus2XIInGMUPGyKrlrF0wAPm-XN/preview" allow="autoplay; fullscreen" allowfullscreen title="Google Flow 完整成品 v03.5"></iframe>
       <div>
-        <h3 style="margin:0; color:var(--navy);">① Google Flow 完整成品（有字幕及旁白）</h3>
+        <h3 style="margin:0; color:var(--navy);">① Google Flow 完整成品（B 版｜有字幕及旁白）</h3>
         <div class="vid-meta">
-          <span class="tag gold">檔名：AGY_B_科普完整版_v03_5.mp4</span>
+          <span class="tag gold">AGY_B_科普完整版_v03_5.mp4</span>
           <span class="tag">長度：02:53</span>
           <span class="tag">1920×1080・30fps・72.26 MB</span>
         </div>
         <p style="margin:6px 0;"><strong>教學用途：</strong>09:10 課堂開場優先播放，以生動故事性與生成式 AI 電影光影引發好奇心，隨即引導學生思考「有趣是否等於科學正確」。</p>
-        <div class="drive-note">☁ <a href="https://drive.google.com/drive/folders/1WgS1j3a6tAArjqsLr-JbVUF3krbg3nRZ" target="_blank" style="color:#1d5c51; font-weight:700;">▶ 前往 Google Drive《00_教師課前預覽》線上播放 02_Flow_v03.5_完整成品_有旁白字幕.mp4</a></div>
+        <div class="btn-row">
+          <a class="btn sm gold" href="https://drive.google.com/file/d/1gC99qbus2XIInGMUPGyKrlrF0wAPm-XN/view" target="_blank">▶ 在 Google Drive 開啟播放／下載 ↗</a>
+        </div>
       </div>
     </div>
 
     <div class="vid-card flow" id="v2">
-      <img class="vid-thumb" src="assets/thumb_flow_a.jpg" alt="Flow 無字幕無旁白版縮圖">
+      <iframe class="vid-frame" src="https://drive.google.com/file/d/1GyjmK5MIwzbv4wR38-M8TDPVYDJi7jBC/preview" allow="autoplay; fullscreen" allowfullscreen title="Google Flow 純動畫版 v03.5"></iframe>
       <div>
-        <h3 style="margin:0; color:var(--navy);">② Google Flow 原始動畫版（無字幕、無旁白）</h3>
+        <h3 style="margin:0; color:var(--navy);">② Google Flow 純動畫版（A 版｜無字幕、無旁白）</h3>
         <div class="vid-meta">
-          <span class="tag gold">檔名：AGY_A_純動畫_v03_5.mp4</span>
+          <span class="tag gold">AGY_A_純動畫_v03_5.mp4</span>
           <span class="tag">長度：02:53</span>
           <span class="tag clean">保留背景音樂與環境音效・71.94 MB</span>
         </div>
-        <p style="margin:6px 0;"><strong>教學用途：</strong>與完整版同長同格，不含任何字幕與人聲旁白，供教師單獨檢視 Flow 畫面動態、運鏡節奏，或作為課堂「靜音盲測」對照教材。</p>
-        <div class="drive-note">☁ <a href="https://drive.google.com/drive/folders/1WgS1j3a6tAArjqsLr-JbVUF3krbg3nRZ" target="_blank" style="color:#1d5c51; font-weight:700;">▶ 前往 Google Drive《00_教師課前預覽》線上播放 03_Flow_v03.5_無字幕無旁白版.mp4</a></div>
+        <p style="margin:6px 0;"><strong>教學用途：</strong>與完整版同長同格，不含任何字幕與人聲旁白，供教師單獨檢視 Flow 畫面動態與運鏡節奏，或作課堂「靜音盲測」對照。</p>
+        <div class="btn-row">
+          <a class="btn sm outline" href="https://drive.google.com/file/d/1GyjmK5MIwzbv4wR38-M8TDPVYDJi7jBC/view" target="_blank">▶ 在 Google Drive 開啟播放／下載 ↗</a>
+        </div>
       </div>
     </div>
 
     <div class="vid-card astra" id="v3">
-      <img class="vid-thumb" src="assets/thumb_astra_b.jpg" alt="Astra 完整成品縮圖">
+      <iframe class="vid-frame" src="https://drive.google.com/file/d/1XjbK_ghp7RTWl92E7dV383OyUGsS6GzR/preview" allow="autoplay; fullscreen" allowfullscreen title="Codex Astra 完整成品 V04_04 B"></iframe>
       <div>
-        <h3 style="margin:0; color:var(--navy);">③ Codex Astra 完整成品（有字幕及旁白）</h3>
+        <h3 style="margin:0; color:var(--navy);">③ Codex Astra 完整成品（B 版｜有字幕及旁白）</h3>
         <div class="vid-meta">
-          <span class="tag">檔名：B_科普完整版_V04_04.mp4</span>
+          <span class="tag">B_科普完整版_V04_04.mp4</span>
           <span class="tag">長度：05:36.167</span>
           <span class="tag">1920×1080・24fps・163.17 MB</span>
         </div>
         <p style="margin:6px 0;"><strong>教學用途：</strong>09:20 接續播放，建立正形／歪形、口面／反口面、P11 七組孔對、臺灣五產地與 WSJE071 雙面辨識之科學知識，已內嵌 65 段同步字幕。</p>
-        <div class="drive-note">☁ <a href="https://drive.google.com/drive/folders/1WgS1j3a6tAArjqsLr-JbVUF3krbg3nRZ" target="_blank" style="color:#1d5c51; font-weight:700;">▶ 前往 Google Drive《00_教師課前預覽》線上播放 04_Astra_V04_04_完整成品_有旁白字幕.mp4</a></div>
+        <div class="btn-row">
+          <a class="btn sm" href="https://drive.google.com/file/d/1XjbK_ghp7RTWl92E7dV383OyUGsS6GzR/view" target="_blank">▶ 在 Google Drive 開啟播放／下載 ↗</a>
+        </div>
       </div>
     </div>
 
     <div class="vid-card astra" id="v4">
-      <img class="vid-thumb" src="assets/thumb_astra_a.jpg" alt="Astra 無字幕無旁白版縮圖">
+      <iframe class="vid-frame" src="https://drive.google.com/file/d/1LNdWGvT-csZw4H3TF4tntUE5zO5wXGoq/preview" allow="autoplay; fullscreen" allowfullscreen title="Codex Astra 純動畫版 V04_04 A"></iframe>
       <div>
-        <h3 style="margin:0; color:var(--navy);">④ Codex Astra 原始動畫版（無字幕、無旁白）</h3>
+        <h3 style="margin:0; color:var(--navy);">④ Codex Astra 純動畫版（A 版｜無字幕、無旁白）</h3>
         <div class="vid-meta">
-          <span class="tag">檔名：A_純動畫_V04_04.mp4</span>
+          <span class="tag">A_純動畫_V04_04.mp4</span>
           <span class="tag">長度：05:36.167</span>
           <span class="tag clean">純 H.264 影像無音軌・157.16 MB</span>
         </div>
         <p style="margin:6px 0;"><strong>教學用途：</strong>與定稿 B 版同長 8,068 格，完全無字幕、無旁白、無片尾字，適合教師於課堂停格引導學生單看流線箭頭、殼底微抬與海床變化。</p>
-        <div class="drive-note">☁ <a href="https://drive.google.com/drive/folders/1WgS1j3a6tAArjqsLr-JbVUF3krbg3nRZ" target="_blank" style="color:#1d5c51; font-weight:700;">▶ 前往 Google Drive《00_教師課前預覽》線上播放 05_Astra_V04_04_無字幕無旁白版.mp4</a></div>
+        <div class="btn-row">
+          <a class="btn sm outline" href="https://drive.google.com/file/d/1LNdWGvT-csZw4H3TF4tntUE5zO5wXGoq/view" target="_blank">▶ 在 Google Drive 開啟播放／下載 ↗</a>
+        </div>
       </div>
+    </div>
+    <div class="btn-row">
+      <a class="btn outline" href="https://drive.google.com/drive/folders/1WgS1j3a6tAArjqsLr-JbVUF3krbg3nRZ" target="_blank">☁ 開啟完整《00_教師課前預覽》雲端資料夾（含 PDF 與四支 MP4 原檔）</a>
     </div>
   </section>
 
