@@ -1,0 +1,23 @@
+FOSSIL SAND DOLLARS ALIVE    |    NTU, December 31, 2026
+https://lillianlee2003.github.io/dinoGame/ntu1231/
+
+You have 45 minutes to help a friend spot a flower on a fossil.
+
+Choose the top (aboral) view of WSJE046, Mann’s sand dollar from Houlong, Miaoli. Look for five petals in the center and five openings (lunules) farther out. Count again on any other specimen. Page 10 is a drawing for comparison, not a photograph of WSJE046.
+
+Try it offline
+Download the ZIP from https://github.com/lillianlee2003/dinoGame/tree/ntu-kit and extract it. On Windows, install Python 3 and a full FFmpeg build with FFprobe and libass. Open PowerShell in the extracted folder. Run python movie.py --check and then python movie.py --sample for the Chinese voice and bilingual captions. To use a Chinese system voice, omit --sample.
+
+Make your own shot in Canva
+Choose a blank 1920 × 1080 video. Upload the top view and leave space around the fossil. Show the whole outline for two seconds. Move in gently for four seconds. Hold for two seconds. You can use three pages with slightly different image sizes instead of animation. Keep the entire edge in view. Choose Share > Download > MP4, all pages, 1080p if available.
+
+Optional Google Flow prompt
+Create an 8-second landscape (16:9) shot of the fossil in the reference photo. Preserve the outline and the relative positions of all five openings. Push in slowly toward the center. Keep the entire fossil in frame. Use soft side lighting. Add no text, extra holes, or narration.
+
+Test what the AI changed
+1. An early water animation turned a flat sand dollar into a heart shape. Freeze the picture. Compare it with the side view on slide 6. Trace the flow around the original drawing instead. The arrows show direction, not speed.
+2. An AI reconstruction showed six pairs of pores in a detail with seven. Open page 11. Count each pair and mark it on a separate layer. Keep the source intact. Seven is the count for this detail alone.
+
+Watch at 0, 4 and 7 seconds. Check the edge, holes and captions. Ask a friend to point to the flower. If you cannot edit video, record 30 seconds giving directions and asking a question. Send a viewable link to Team_SandDollar.mp4 or Team_SandDollar.m4a through the workshop form. Offline, show your partner and save your file for later.
+
+Credit the fossil sea urchin atlas and WSJE046. Keep the original files.
