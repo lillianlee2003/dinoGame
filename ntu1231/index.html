@@ -1,173 +1,20 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>臺大 AI 科普短影音公開教室｜古沙錢海膽・動起來（2026.12.31）</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>古沙錢海膽・動起來｜臺大 AI 科普教室</title>
 <style>
-  :root {
-    --bg:#f6f1e6; --card:#ffffff; --navy:#12212d; --navy2:#192e3f;
-    --ink:#1d2a24; --muted:#526158; --teal:#1d5c51; --gold:#a9782f;
-    --mint:#5cd6b3; --amber:#e6ac56; --bdr:#d5cbb8;
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif; font-size:18px; line-height:1.65; }
-  .wrap { max-width:1100px; margin:0 auto; padding:0 18px; }
-  header { background:var(--navy); color:#f4ead6; padding:24px 0 20px; border-bottom:5px solid var(--mint); }
-  header h1 { margin:0 0 6px; font-size:clamp(24px,4vw,32px); }
-  header p { margin:0; color:#b8ccdc; font-size:16px; }
-  .top-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-  .btn { display:inline-block; padding:9px 15px; border-radius:8px; background:var(--teal); color:#fff; text-decoration:none; font-weight:700; font-size:15px; border:none; cursor:pointer; }
-  .btn:hover { filter:brightness(1.08); }
-  .btn.gold { background:var(--gold); }
-  .btn.mint { background:var(--mint); color:#0c1822; }
-  .btn.outline { background:#fff; color:var(--teal); border:2px solid var(--teal); }
-  nav { background:var(--navy2); position:sticky; top:0; z-index:20; }
-  nav .wrap { display:flex; flex-wrap:wrap; gap:8px; padding:10px 18px; }
-  nav a { color:#f4ead6; text-decoration:none; font-weight:700; font-size:15px; padding:6px 12px; border-radius:7px; background:rgba(255,255,255,0.08); }
-  nav a:hover { background:var(--mint); color:var(--navy); }
-  main { padding:24px 0 52px; }
-  section { background:var(--card); border:1.5px solid var(--bdr); border-radius:14px; padding:22px 24px; margin-bottom:22px; }
-  h2 { margin:0 0 12px; font-size:23px; color:var(--teal); border-bottom:2.5px solid #e4f0ec; padding-bottom:6px; }
-  .two-col { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
-  .card { background:#fbf9f3; border:1.5px solid var(--bdr); border-radius:11px; padding:16px; }
-  .card h3 { margin:0 0 8px; color:var(--navy); font-size:18.5px; }
-  .card img { width:100%; max-height:220px; object-fit:contain; background:#10202d; border-radius:8px; border:1px solid var(--bdr); }
-  table { width:100%; border-collapse:collapse; font-size:15.5px; margin-top:8px; }
-  th, td { border:1px solid var(--bdr); padding:8px 10px; text-align:left; vertical-align:top; }
-  th { background:var(--teal); color:#fff; }
-  pre.prompt { background:var(--navy); color:#f4ead6; padding:12px; border-radius:8px; font-family:Consolas,monospace; font-size:13px; white-space:pre-wrap; word-break:break-word; margin:8px 0; }
-  .note { background:#fdf6e6; border-left:5px solid var(--gold); padding:12px 15px; border-radius:8px; font-size:15.5px; margin-top:12px; }
-  footer { text-align:center; color:var(--muted); font-size:14.5px; padding:22px 16px 36px; }
-  @media (max-width:600px) { body { font-size:16.5px; } section { padding:18px 16px; } }
+*{box-sizing:border-box}body{margin:0;font:clamp(17px,1.35vw,21px)/1.75 'Microsoft JhengHei',sans-serif;background:#faf6ec;color:#112e3a;overflow-wrap:anywhere}h1,h2,h3,p,figure{margin:0}header,footer,.deep{background:#0d2131;color:#fff9eb}header{background:radial-gradient(ellipse at 80% 40%,#194354,#0d2131 56%)}a,button{font:inherit;color:#07665d;font-weight:700;text-underline-offset:5px;cursor:pointer}header a,footer a,.deep a{color:#9ae2d3}a:hover,button:hover{filter:brightness(1.17)}:focus-visible{outline:3px solid #e58142;outline-offset:4px}.wrap,section{width:min(1120px,89%);margin:auto}nav,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 25px}nav{padding:20px 0;border-bottom:1px solid #a3cec455;font-size:16px}nav a{text-decoration:none}nav strong{margin-right:auto;letter-spacing:2px}section{padding:clamp(32px,5vw,72px) 0}section+section{border-top:1px solid #ccc4b0}h1,h2{font-family:'Noto Serif TC','PMingLiU',serif;line-height:1.32;text-wrap:balance}h1{font-size:clamp(32px,4.55vw,66px);margin:18px 0}h2{font-size:clamp(28px,3.25vw,44px);margin:8px 0 22px}h3{font-size:1.18em;margin:15px 0 5px}small,.num,figcaption{font-size:15px;letter-spacing:.06em}figcaption{padding:8px 0}small,.num{font-weight:bold;color:#16665f}.deep small,header small,header figcaption{color:#f9d28f}.grid,.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}.hero{grid-template-columns:1.5fr 1fr;align-items:center}.hero figure{text-align:center}.hero img{max-height:350px;filter:drop-shadow(0 18px 20px #020f1b80)}img{width:100%;object-fit:contain;vertical-align:middle}.pair img{height:clamp(190px,24vw,310px);background:white}.actions{margin-top:19px;gap:12px 20px}.btn,button{padding:9px 18px;background:#0c605a;color:#fff!important;text-decoration:none;border:0;border-radius:5px;display:inline-block}.deep .btn,header .btn{background:#ffda93;color:#102539!important}.seen:not(nav a){background:#b4e6d2!important;color:#10352f!important}.seen:after{content:' ✓'}article{min-width:0}p{max-width:42em}p+p{margin-top:12px}details{margin-top:24px;border-block:1px solid #8c998b88;padding:13px 0}summary{cursor:pointer;font-weight:bold}li{margin:12px 0}ol{padding-left:1.4em} .film img{aspect-ratio:16/9}.links a{display:block;padding:9px 0}.film{margin:20px 0}.prompt{width:100%;padding:16px;font:inherit;line-height:1.4;background:white;color:#123;resize:vertical;height:11em}.call{border-left:4px solid #c28d49;padding-left:18px;margin:18px 0}.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;text-align:center;margin:22px 0}.photos img{height:130px;margin-bottom:10px}footer{padding:30px 0}footer p{font-size:16px}
+@media(max-width:740px){.grid,.hero{grid-template-columns:1fr}.hero img{max-height:220px}nav strong{width:100%}nav{gap:10px 16px}.photos img{height:80px} .photos a{font-size:16px}.hero{text-align:center}.hero .actions{justify-content:center}.pair img{height:240px}.actions{gap:12px}h1{letter-spacing:-1px}}
 </style>
-</head>
-<body>
-
-<header>
-  <div class="wrap">
-    <h1>臺大 AI 科普短影音公開教室｜古沙錢海膽・動起來</h1>
-    <p>2026 年 12 月 31 日（四）09:00–12:00｜國立臺灣大學地質科學系工作坊（學生公開版）｜「從有趣到看懂，從看懂到做出來」</p>
-    <div class="top-links">
-      <a class="btn mint" href="../古海膽圖冊.html">← 返回《台灣古海膽》網站</a>
-      <a class="btn gold" href="../index.html">開啟 GitHub Pages 電子書</a>
-      <a class="btn" href="https://www.youtube.com/watch?v=RDDILtxGw3c" target="_blank">YouTube 科普短影音示範</a>
-    </div>
-  </div>
-</header>
-
-<nav>
-  <div class="wrap">
-    <a href="#intro">課程與簡報</a>
-    <a href="#videos">影片與延伸</a>
-    <a href="#practice">8 秒 9:16 實作</a>
-    <a href="#prompts">中英提示詞</a>
-    <a href="#science">科學勘誤與案例</a>
-  </div>
-</nav>
-
-<main class="wrap">
-
-  <section id="intro">
-    <h2>1. 課程介紹與學生版簡報 PDF</h2>
-    <p>本工作坊從《黃大一博士捐贈海膽化石圖冊》原書科學線稿出發，透過「Google Flow 趣味動畫」與「Codex Astra 科學線稿動畫」雙片互補，帶領同學在 3 小時內完成一支約 <strong>8 秒、9:16 直式科普短影音草稿</strong>。</p>
-    <div class="top-links">
-      <a class="btn" href="assets/NTU_1231_學生公開版簡報.pdf" target="_blank">預覽／下載學生版簡報 PDF（20 頁）</a>
-      <a class="btn outline" href="https://drive.google.com/drive/folders/1H8351AkYJmMFI7T0n04nEE7KdwFS6ivO" target="_blank">☁ Google Drive 學生教材下載區 (03)</a>
-    </div>
-    <table>
-      <thead><tr><th style="width:140px;">時間</th><th>單元主題（合計 180 分鐘）</th></tr></thead>
-      <tbody>
-        <tr><td>09:00–09:20</td><td>科普導入、野外與原書交流、欣賞 Flow 趣味動畫版 v03.5（20 分）</td></tr>
-        <tr><td>09:20–09:45</td><td>原始標本、科學線稿查核與 Astra 科學線稿版 V04_04 B（25 分）</td></tr>
-        <tr><td>09:45–10:20</td><td>Google Flow 製作示範、分鏡運鏡與 AI 幻覺除錯（35 分）</td></tr>
-        <tr style="background:#fdf6e6; font-weight:700;"><td>10:20–10:30</td><td>中場休息 10 分鐘</td></tr>
-        <tr><td>10:30–11:05</td><td>Astra 線稿動畫技術與多 AI 協作管理（35 分）</td></tr>
-        <tr><td>11:05–11:45</td><td>學生實作：一個主題、一支 8 秒 9:16 科普短影音草稿（40 分）</td></tr>
-        <tr><td>11:45–12:00</td><td>同桌靜音互評、成果分享與總結（15 分）</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section id="videos">
-    <h2>2. 公開影片入口與課後複習資源</h2>
-    <p>已公開之科普短影音可透過下方連結線上觀看；工作坊最新定稿示範影片（<code>Flow v03.5</code> 與 <code>Codex Astra V04_04 B</code>）於 12/31 教室現場播映（公開教室不重複上傳大型 MP4）。</p>
-    <div class="top-links">
-      <a class="btn" href="https://www.youtube.com/watch?v=RDDILtxGw3c" target="_blank">▶ YouTube 已驗證科普短影音</a>
-      <a class="btn gold" href="../古海膽圖冊.html#media">前往主網站影音專區</a>
-      <a class="btn outline" href="../index.html">翻閱臺灣古海膽互動電子書</a>
-      <a class="btn outline" href="../古海膽圖冊.html">返回《台灣古海膽》主網站</a>
-    </div>
-  </section>
-
-  <section id="practice">
-    <h2>3. 學生實作素材與步驟（一個主題・8 秒 9:16 短影音草稿）</h2>
-    <p><strong>最低完成目標：</strong>個人或兩人一組，擇一方式完成約 8 秒 9:16 直式科普短影音草稿（方式 A：Google Flow 趣味動畫；方式 B：科學線稿動態或無額度分鏡與提示詞改寫，<strong>完全不需購買付費方案</strong>）。</p>
-    <div class="two-col">
-      <div class="card">
-        <h3>素材 1｜原書 P10 科學線稿（<code>fig_p010.jpg</code>）</h3>
-        <img src="assets/fig_p010.jpg" alt="原書 P10 科學線稿">
-        <div class="top-links"><a class="btn outline" href="assets/fig_p010.jpg" download>下載 fig_p010.jpg</a></div>
-      </div>
-      <div class="card">
-        <h3>素材 2｜真實標本 <code>WSJE046</code> 曼氏星盾海膽</h3>
-        <p style="font-size:14.5px; color:var(--muted); margin:0 0 8px;">產地：苗栗後龍｜殼長 88 mm｜具 5 枚狹長月孔</p>
-        <img src="assets/WSJE046_曼氏星盾海膽_反口面.png" alt="WSJE046 曼氏星盾海膽反口面">
-        <div class="top-links"><a class="btn outline" href="assets/WSJE046_曼氏星盾海膽_反口面.png" download>下載 WSJE046 反口面</a></div>
-      </div>
-    </div>
-    <div class="note">
-      <strong>作品提交與同桌互評：</strong>命名為 <code>學號_姓名_8s</code>，點擊下方按鈕繳交 8 秒 9:16 科普短片連結（或無額度備案：分鏡／提示詞／線稿構想）；11:45 先將作品<strong>靜音</strong>播給同桌看，互檢三問題：① 構造有沒有變形或多出孔洞？② 不聽聲音看得懂主角嗎？③ 下一步該修圖、改提示詞還是換線稿程式？
-      <div class="top-links" style="margin-top:10px;">
-        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSff3b8FklqBFwvDzTd4yULBCpidUmmeMjLAE8rCyk0wsoIN3g/viewform" target="_blank">📤 開啟學生作品繳交表單（免登入）</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="prompts">
-    <h2>4. 中英文對照提示詞（一鍵複製・9:16 直式 8 秒）</h2>
-    <div class="card" style="margin-bottom:14px;">
-      <h3>提示詞 A｜Google Flow 趣味科普動畫（上傳 <code>WSJE046_曼氏星盾海膽_反口面.png</code>）</h3>
-      <p style="font-size:15px;">中文說明：8 秒直式 9:16 科普微距，嚴格保留 WSJE046 外形、五片瓣帶與五枚狹長月孔，柔和淺海光線掠過殼面，嚴禁變形、增減孔洞與任何文字人聲。</p>
-      <pre class="prompt" id="p1">Create an 8-second vertical 9:16 natural-history documentary macro animation. Strictly preserve the exact flat disc silhouette, natural pale fossil color, five aboral petaloids, and exactly five narrow elongated lunules of the supplied Astriclypeus mannii specimen (WSJE046). Keep the specimen resting stably on fine pale coastal sand under soft museum-like shallow seawater caustic lighting. Seconds 0-2 hold steady to establish the full fossil. Seconds 2-6 perform a smooth, gentle push-in toward the five petaloids and narrow lunules while soft grazing light reveals surface plate sutures. Seconds 6-8 hold steady with clean framing. No morphing, no cracks, no extra holes, no disappearing lunules, no invented legs or spines, no on-screen text or labels. No narration. No dialogue. No voice-over. No spoken words. No generated subtitles. Natural environmental sound and subtle background music are allowed.</pre>
-      <button class="btn" onclick="copyP('p1', this)">一鍵複製英文提示詞 A</button>
-    </div>
-    <div class="card">
-      <h3>提示詞 B｜科學線稿動態草稿（上傳 <code>fig_p010.jpg</code>）</h3>
-      <p style="font-size:15px;">中文說明：8 秒直式 9:16 科學線稿動畫，保留原書 P10 手繪比例，於深藍黑板背景上以柔和青藍微光依序描繪五片瓣帶，不亮顯外部印刷指引線、不憑空加月孔。</p>
-      <pre class="prompt" id="p2">Create an 8-second vertical 9:16 scientific line-art animation on a clean matte dark-navy blueprint background. Strictly preserve the original hand-drawn proportions, fine stippling, and plate sutures of the supplied sand dollar aboral diagram from plate P10. Seconds 0-2 establish the complete clean line drawing centered with safe mobile margins. Seconds 2-6 progressively trace only the five central petaloid ambulacra with a subtle translucent cyan glow while gently pushing in. Seconds 6-8 hold steady for clear visual study. Do not illuminate external annotation leader lines, do not add lunules or extra holes, no morphing, no on-screen text or numbers. No narration. No dialogue. No voice-over. No spoken words. No generated subtitles. Natural environmental sound and subtle background music are allowed.</pre>
-      <button class="btn gold" onclick="copyP('p2', this)">一鍵複製英文提示詞 B</button>
-    </div>
-  </section>
-
-  <section id="science">
-    <h2>5. 科學勘誤重點、核心術語與 AI 實戰案例</h2>
-    <table>
-      <thead><tr><th style="width:170px;">查核項目</th><th>正確科學基準（對照原書）</th></tr></thead>
-      <tbody>
-        <tr><td><strong>正形 vs. 歪形海膽</strong></td><td>P10 左側高拱海膽亦為歪形海膽；對照正形海膽須回查 P09。肛門（移向後方）與中央篩板不可互換。</td></tr>
-        <tr><td><strong>呼吸管足與四詞跟讀</strong></td><td>瓣帶（Petaloids）伸出之扁平管足「功能似鰓」，非魚類真正的鰓；必學四詞：<code>Madreporite</code>、<code>Petaloids</code>、<code>Lunules</code>、<code>Food grooves</code>。</td></tr>
-        <tr><td><strong>標本名稱與月孔有無</strong></td><td><code>WSJE055</code> 為「闊背盾海膽」（非闊體，臺南玉井，117 mm，<strong>無月孔</strong>）；<code>WSJE121</code> 馬氏扣海膽（鶯歌，5–10 mm，<strong>無月孔</strong>）；<code>WSJE046</code> 曼氏星盾海膽（苗栗後龍，88 mm，<strong>5 枚狹長月孔</strong>）。</td></tr>
-        <tr><td><strong>AI 幻覺與額度管理案例</strong></td><td>實戰中曾攔截 Flow 把沙錢變形成心形貝、漫畫杜撰「結步帶」；並於 Claude 額度耗盡與 Opus 額度暫停至 2027/01/02 時，透過外部 <code>SKILL.md</code> 與實戰筆記無縫切換工具、如期完成授課。</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-</main>
-
-<footer>
-  摘自原書：《黃大一博士捐贈海膽化石圖冊》｜科普製作：玩石家｜
-  <a href="../古海膽圖冊.html" style="color:var(--teal); font-weight:700;">返回《台灣古海膽》網站</a>
-</footer>
-
-<script>
-function copyP(id, btn) {
-  navigator.clipboard.writeText(document.getElementById(id).textContent).then(() => {
-    const orig = btn.textContent; btn.textContent = "已複製！";
-    setTimeout(() => { btn.textContent = orig; }, 1600);
-  });
-}
-</script>
-</body>
-</html>
+<header><div class="wrap"><nav><strong>玩石家　／　臺大 AI 科普教室</strong><a href="#comic">故事</a><a href="#videos">看影片</a><a href="#practice">動手做</a><a href="#download">教材</a><a href="../古海膽圖冊.html#classroom">Google Meet</a></nav></div>
+<section class="hero" id="intro"><div><small>2026.12.31　09:00 – 12:00</small><h1>古沙錢海膽・動起來</h1><p>化石上也會開花嗎？用一張照片、八秒鐘，讓同學看見沙錢背上的五瓣花紋。</p><div class="actions"><a class="btn" href="preview.html">打開 20 頁講義</a><a href="../ebook/index.html">翻閱古海膽電子書 ↗</a></div></div><figure><img src="assets/wsje046.png" alt="沙錢反口面中央有五瓣花紋，外圈有五個長孔"><figcaption>WSJE046　曼氏星盾海膽 · 反口面</figcaption></figure></section></header>
+<main><section id="comic"><small>01　從思念出發</small><h2>大一從一根骨頭讀到了什麼？</h2><p class="call">我開始學 AI，是因為想念大一。想讀懂他參與的研究，我先請 AI 把論文說得簡單一點，再把每句話拿回原圖核對。現在，換我把這些發現說給你聽。</p>
+<div class="grid pair"><article><img src="assets/femur.png" alt="研究論文圖一，祿豐龍股骨與化石產狀" loading="lazy"><h3>小恐龍可能需要親代餵食嗎？</h3><p>研究者比較祿豐龍和鳥類的股骨發育，推論剛孵化的小恐龍可能需要親代餵食。骨骼留下了發育線索，餵食的動作仍是推論。</p><div class="actions"><a href="assets/paper.pdf">讀原論文 PDF</a><a href="https://doi.org/10.1038/s41598-024-70981-8">出版來源 ↗</a></div><figcaption>Reisz、Huang 等人，Scientific Reports 14，20309（2024），圖 1。<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></figcaption></article>
+<article><img src="assets/comic.jpg" alt="沙錢海膽漫畫第一頁" loading="lazy"><h3>漫畫裡的海膽真的能變身？</h3><p>先看漫畫，再回到圖冊找證據。把不同世代的演化畫成一次變身，能吸引目光，也可能讓人誤以為一顆海膽能立刻變形。</p><div class="actions"><a href="assets/comic-a.pdf">抗浪潛沙變身術</a><a href="assets/comic-b.pdf">海膽變身抗浪硬幣</a></div>
+<details open><summary>找錯練習 · 漫畫保留了 AI 原稿</summary><p>兩冊第 6 頁的 WSJE055 應讀作「闊背盾海膽」。不要把 WSJE046 的五個月孔套到所有沙錢上。第一冊第 5 頁，分清中央的花瓣紋與外圍穿透殼體的月孔。水流造成的抬升力也不能一概說成消失。</p><a href="read.html?p=10">打開原書 P10 比對</a></details></article></div></section>
+<div class="deep"><section id="videos"><small>02　放映室</small><h2>同一顆沙錢，兩種拍法</h2><div class="grid film"><article><a href="https://drive.google.com/file/d/1gC99qbus2XIInGMUPGyKrlrF0wAPm-XN/view"><img src="assets/thumb_flow_b.jpg" alt="播放Google Flow 趣味動畫"></a><h3>Google Flow 趣味動畫</h3><p>留意水流。動畫裡的殼緣和原圖一樣嗎？</p><div class="actions"><a class="btn" href="https://drive.google.com/file/d/1gC99qbus2XIInGMUPGyKrlrF0wAPm-XN/view">▶ 播放 2 分 53 秒</a><a href="https://drive.google.com/file/d/1GyjmK5MIwzbv4wR38-M8TDPVYDJi7jBC/view">練習版 · 有配樂</a></div></article><article><a href="https://drive.google.com/file/d/1XjbK_ghp7RTWl92E7dV383OyUGsS6GzR/view"><img src="assets/thumb_astra_b.jpg" alt="播放Codex Astra 科學線稿"></a><h3>Codex Astra 科學線稿</h3><p>沿著亮起的線條，找口面和反口面的差別。</p><div class="actions"><a class="btn" href="https://drive.google.com/file/d/1XjbK_ghp7RTWl92E7dV383OyUGsS6GzR/view">▶ 播放 5 分 36 秒</a><a href="https://drive.google.com/file/d/1LNdWGvT-csZw4H3TF4tntUE5zO5wXGoq/view">練習版 · 無聲</a></div></article></div>
+<details><summary>延伸觀看 · 臺灣古海膽三部曲與三支短片</summary><div class="grid links"><article><a href="https://www.youtube.com/watch?v=RDDILtxGw3c">臺灣古海膽｜從海底到化石</a><a href="https://www.youtube.com/watch?v=1GdxcGiAhs4">臺灣古海膽｜化石裡的生存密碼</a><a href="https://www.youtube.com/watch?v=r2ea4Z2uqGM">臺灣古海膽｜走進化石好奇心</a></article><article><a href="https://www.youtube.com/watch?v=rXRkuBsQeXQ">短片 1/3｜野外尋寶與石頭裡的花片</a><a href="https://www.youtube.com/watch?v=6rPbOvk1MUU">短片 2/3｜海膽的走路與覓食祕密</a><a href="https://www.youtube.com/watch?v=RNIudGlGy8k">短片 3/3｜海底捉迷藏與輪到你說故事</a></article></div></details>
+</section></div>
+<section id="practice"><small>03　實作 45 分鐘　／　10:50 – 11:35</small><h2>把這朵花拍成一支直式短片</h2><div class="grid"><article><h3>先下載同一件標本的照片</h3><div class="photos"><a href="assets/WSJE046_曼氏星盾海膽_反口面.png" download><img src="assets/WSJE046_曼氏星盾海膽_反口面.png" alt="WSJE046 反口面">反口面 ↓</a><a href="assets/WSJE046_曼氏星盾海膽_口面.png" download><img src="assets/WSJE046_曼氏星盾海膽_口面.png" alt="WSJE046 口面">口面 ↓</a><a href="assets/WSJE046_曼氏星盾海膽_側面.png" download><img src="assets/WSJE046_曼氏星盾海膽_側面.png" alt="WSJE046 側面">側面 ↓</a></div><p>選反口面。從中心向外找五瓣花紋，再數外圍五個月孔。將 <a href="assets/fig_p010.jpg">P10 原圖</a> 作為構造讀圖參考，別把示意圖當作同一件標本的照片。</p><div class="actions"><a class="btn" href="assets/eight.mp4">▶ 看 8 秒無聲範例</a><a href="assets/wsje046.png" download>去背原照 ↓</a></div><h3>也可以錄 30 秒 Podcast</h3><p>用手機錄音機，先問「石頭上怎麼有一朵花？」接著帶聽眾從中心看向外圈。請同桌聽完再指給你看。</p></article><article><ol><li><b>5 分鐘 · 選照片</b><br>把反口面存到相簿，保留未修改的原照。</li><li><b>10 分鐘 · 畫三格</b><br>全貌 2 秒 → 慢慢推近 4 秒 → 停留 2 秒。</li><li><b>20 分鐘 · 手機剪輯</b><br>設 9:16，置入照片，緩慢放大並保留整圈殼緣。沒有關鍵影格時，可用三張不同景別的照片。不必使用 AI 點數。</li><li><b>10 分鐘 · 核對與分享</b><br>在手機看首、中、末三格，確認孔數、輪廓與文字未被切掉。存成「組別_沙錢.mp4」或「組別_沙錢.m4a」。</li></ol><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSff3b8FklqBFwvDzTd4yULBCpidUmmeMjLAE8rCyk0wsoIN3g/viewform">開啟繳交表單 ↗</a><p>把影片或錄音網址貼入「作品分享連結」。如無法上網，先留在手機，現場與同桌分享。</p></article></div>
+<details id="prompts" open><summary>Google Flow · 上傳反口面照片後，複製完整英文</summary><p>只改鏡頭動作，試試固定不動與緩慢推近的差別。生成後仍要核對原照。</p><textarea readonly class="prompt" aria-label="英文提示詞">Create an 8-second vertical (9:16) shot of the fossil in the reference photo. Preserve the outline and the relative positions of all five openings. Push in slowly toward the center. Keep the entire fossil in frame. Use soft side lighting. Add no text, extra holes, or narration.</textarea><button id="copy">複製英文</button> <span role="status"></span><p>依參考照拍攝化石，直式 9:16，長度 8 秒。保持殼緣形狀和五個開孔的相對位置。向中心緩慢推近，讓整件標本留在畫面裡。採柔和側光，不加文字、額外孔洞或旁白。</p><a href="prompt.html">放大閱讀提示詞</a>　<a href="assets/guide.txt" download>下載雙語操作指南</a></details>
+</section><section id="science"><small>04　AI 實戰筆記</small><h2>一張漂亮的圖，少了一組孔</h2><div class="grid"><article><img src="slides/s09.jpg" alt="左邊是側面輪廓裁切，右邊對照六組和七組孔對" loading="lazy"></article><article><p>AI 重畫後，原圖局部七組步帶孔對變成六組。用 <a href="assets/fig_p011.jpg">P11 原圖</a> 放大逐對數，再用簡報畫線工具依序標記。只在上層加指引，保留下方原圖。</p><p>這裡的七組只指該段圖。換一張圖，得重新數。<a href="preview.html#s12">再看水流動畫如何改變殼形</a>。</p><p><a href="assets/cases.txt">下載兩則 AI 實作紀錄及提示詞</a>。生成額度用完時，留下參考照、三格分鏡與最後一版提示詞，就可以換工具接著剪。</p></article></div></section>
+<section id="download"><small>05　課後帶走</small><h2>學生教材</h2><div class="actions"><a class="btn" href="assets/student.pptx" download>可編輯 PowerPoint</a><a href="assets/student.pdf">講義 PDF</a><a href="assets/guide.txt">操作指南</a></div><p>漫畫、原書線稿與標本照片可從各段直接開啟。使用圖片時請保留圖冊來源及標本編號。</p></section></main>
+<footer><div class="wrap"><p>玩石家　·　《黃大一博士捐贈海膽化石圖冊》　／　<a href="../古海膽圖冊.html">回古海膽圖冊網站</a></p></div></footer>
+<script src="visited.js"></script><script>document.getElementById('copy').onclick=async()=>{const t=document.querySelector('textarea'),s=document.querySelector('[role=status]');t.select();try{await navigator.clipboard.writeText(t.value);s.textContent='已複製'}catch{s.textContent='已選取，請用裝置的複製功能'}};</script></html>

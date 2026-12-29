@@ -1,0 +1,8 @@
+*.pdf binary
+*.mp4 binary
+*.pptx binary
+*.jpg binary
+*.png binary
+*.txt -text
+*.html -text
+*.js -text
