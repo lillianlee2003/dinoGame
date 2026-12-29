@@ -21,7 +21,12 @@ for opt,items in [('-filters',['subtitles','xfade','amix']),('-encoders',['libx2
         if item not in details:sys.exit('Missing '+item+' / install full FFmpeg with libass')
 for f in ['voice.txt','lesson.srt','bed.wav','sample.wav','line.png','WSJE046.png']:
     if not Path(f).is_file():sys.exit('Missing '+f)
-if p.check:sys.exit('' or 0)
+if p.check:
+    if os.name=='nt':
+        try: sp.run(['powershell.exe','-NoProfile','-File','./check.ps1'],check=True)
+        except sp.CalledProcessError: print('WARNING: Check Chinese font and voice manually. Try --sample.')
+    print('Tools and assets OK')
+    sys.exit(0)
 voice='sample.wav'
 if not p.sample:
     try:
@@ -55,3 +60,4 @@ log=sp.run(['ffmpeg','-xerror','-i',out,'-vf','blackdetect=d=0.3','-af','volumed
 peak=re.search(r'max_volume: ([-.\d]+)',log)
 if 'black_start:' in log or not peak or float(peak[1])<-50:sys.exit('Black frame or quiet audio')
 print('PASS',w,h,peak[0],Path(out).resolve())
+
