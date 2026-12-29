@@ -6,11 +6,11 @@
 目的　讓觀眾分辨中央五瓣花紋和外圍五個月孔。這項孔數檢查只適用本件。
 工具與分工　Codex 組合原照與時間軸，FFmpeg 匯出。學生可用手機剪輯器，Google Flow 是選修比較工具。
 檔案　學生教室 assets/wsje046.png（去背反口面）、assets/fig_p010.jpg（圖冊參考）、assets/eight.mp4（無聲示例）。選用 Flow 時僅上傳去背照。
-操作　① 在手機建立 9:16 專案，置中整件標本。② 第 0 至 2 秒維持原貌，第 2 至 6 秒平順推近，第 6 至 8 秒停住。③ 在圖外加一句提問和一句答案，檔名「組別_沙錢.mp4」。④ 請同桌指出花紋，若他指的是長孔，先調整鏡頭和提問。
+操作　① 在手機建立 16:9 專案，置中整件標本。② 第 0 至 2 秒維持原貌，第 2 至 6 秒平順推近，第 6 至 8 秒停住。③ 在圖外加一句提問和一句答案，檔名「組別_沙錢.mp4」。④ 請同桌指出花紋，若他指的是長孔，先調整鏡頭和提問。
 Flow 英文提示詞（可直接複製）
-Create an eight-second vertical 9:16 museum shot using the supplied aboral photograph of specimen WSJE046. Treat the fossil as a rigid object. Keep its outline, central petaloid pattern and all five openings exactly as photographed. Hold the full view for two seconds. Move the camera gently closer for four seconds without cropping the rim. Hold for the last two seconds. Use soft side lighting. Do not add holes, text, hands, narration, music or extra objects.
+Create an eight-second landscape 16:9 museum shot using the supplied aboral photograph of specimen WSJE046. Treat the fossil as a rigid object. Keep its outline, central petaloid pattern and all five openings exactly as photographed. Hold the full view for two seconds. Move the camera gently closer for four seconds without cropping the rim. Hold for the last two seconds. Use soft side lighting. Do not add holes, text, hands, narration, music or extra objects.
 中文對照
-以 WSJE046 反口面照片拍攝八秒直式博物館鏡頭，比例 9:16。化石保持固定形狀。保留原來殼緣、中央瓣帶和五個開孔。全貌兩秒，緩慢推近四秒，不切到邊緣，最後停兩秒。使用柔和側光，不加孔、文字、手、旁白、音樂或其他物件。
+以 WSJE046 反口面照片拍攝八秒橫式博物館鏡頭，比例 16:9。化石保持固定形狀。保留原來殼緣、中央瓣帶和五個開孔。全貌兩秒，緩慢推近四秒，不切到邊緣，最後停兩秒。使用柔和側光，不加孔、文字、手、旁白、音樂或其他物件。
 修正前後　過去的水流生成片段出現心形殼。改用同一張原照，只變鏡頭比例，讓形態始終可以回查。
 驗收　eight.mp4 實查第 0、120、239 格，輪廓完整，圖片與標題分區。英文提示詞供比較，未送交生成。
 教學提醒　問同學「哪裡是瓣帶，哪裡才穿過體殼？」若沒有生成額度，直接用照片也能完成。
