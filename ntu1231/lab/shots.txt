@@ -1,0 +1,226 @@
+﻿課堂重現練習，非原始生成紀錄。每一鏡獨立使用。 Classroom adaptations, not historical inputs.
+
+M01 · 0s + 5.6s
+用 wsje046.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。片頭，預留標題空間。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje046.png. Leave space for the opening title. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M02 · 5.6s + 8.42s
+用 S01_ref_v02.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。從石頭上的花紋開始。柔光，穩定拍攝。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from S01_ref_v02.png. Start with the flower-like pattern on the fossil. Use subtle lighting and a steady camera. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M03 · 14.02s + 7.8s
+用 S02_ref_v02.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。並看正形海膽與沙錢的側影。柔光，穩定拍攝。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from S02_ref_v02.png. Compare the profiles of a regular echinoid and a sand dollar. Use subtle lighting and a steady camera. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M03B · 21.82s + 14.47s
+用 page_009.jpg fig_p010.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。並列肛圍位置差異，不做個體變形。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from page_009.jpg fig_p010.jpg. Compare periproct positions side by side without morphing an individual. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M04 · 36.29s + 10.5s
+用 S03_ref_v02.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。觀察瓣帶與呼吸管足。柔光，穩定拍攝。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from S03_ref_v02.png. Observe the petals and respiratory tube feet. Use subtle lighting and a steady camera. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M04B · 46.79s + 8.6s
+用 fig_p011.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。由內往外逐對指認步帶孔。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from fig_p011.jpg. Follow the pore pairs from the inner to the outer side. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M05 · 55.39s + 8.02s
+用 S04_ref_v02.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。示意水流繞過殼面，不穿過實心殼壁。柔光，穩定拍攝。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from S04_ref_v02.png. Show schematic flow around the test without crossing solid walls. Use subtle lighting and a steady camera. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M05B · 63.41s + 12.75s
+用 p09_lateral_ivory.png p10_lateral_ivory.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。示意水流繞過殼面，不穿過實心殼壁。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from p09_lateral_ivory.png p10_lateral_ivory.png. Show schematic flow around the test without crossing solid walls. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M06 · 76.16s + 10.05s
+用 S05_ref_v02.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。先看月孔通道，再看沙床。柔光，穩定拍攝。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from S05_ref_v02.png. Show the openings and then the sand bed. Use subtle lighting and a steady camera. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M07 · 86.21s + 7.35s
+用 Flow9.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。內部支撐與食物溝分開觀察。柔光，穩定拍攝。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from Flow9.jpg. Show internal supports and food grooves in separate views. Use subtle lighting and a steady camera. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M07B · 93.56s + 9.96s
+用 Flow10.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。依內視圖辨認咀嚼器及支撐。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from Flow10.jpg. Identify the lantern and supports in the supplied interior view. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M08 · 103.52s + 12.1s
+用 p11_apical_ivory.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。只亮顯篩板的原有多邊形邊界。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from p11_apical_ivory.png. Trace only the existing outline of the madreporite. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M09 · 115.62s + 10.6s
+用 S07_ref_v02.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。對照不同標本的輪廓。柔光，穩定拍攝。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from S07_ref_v02.png. Compare the outlines of the specimens. Use subtle lighting and a steady camera. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M09B · 126.22s + 13.77s
+用 page_061.jpg page_063.jpg page_072.jpg page_069.jpg page_067.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。對照圖冊產地，不推估精確座標。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from page_061.jpg page_063.jpg page_072.jpg page_069.jpg page_067.jpg. Compare the listed localities without inventing precise coordinates. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M10 · 139.99s + 19.35s
+用 wsje046.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。停留讓觀眾分辨瓣帶與月孔。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje046.png. Pause so viewers can distinguish petals from lunules. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+M11 · 159.34s + 14.0s
+用 wsje046.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。保留原始來源與圖像，緩慢收尾。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje046.png. Hold the original credits and specimen image for a quiet ending. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A01 · 0.0s + 15.67s
+用 wsje046.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。從石頭上的花紋開始。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje046.png. Start with the flower-like pattern on the fossil. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A02 · 15.67s + 11.5s
+用 page_009.jpg fig_p010.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。並看正形海膽與沙錢的側影。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from page_009.jpg fig_p010.jpg. Compare the profiles of a regular echinoid and a sand dollar. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A03 · 27.17s + 12.37s
+用 fig_p010.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。找出沙錢的前後軸。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from fig_p010.jpg. Trace the anterior–posterior axis of the sand dollar. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A04 · 39.54s + 16.38s
+用 page_009.jpg fig_p010.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。比較肛門與頂系的位置。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from page_009.jpg fig_p010.jpg. Compare the anus and apical system in the two diagrams. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A05 · 55.92s + 19.88s
+用 page_009.jpg fig_p010.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。並列肛圍位置差異，不做個體變形。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from page_009.jpg fig_p010.jpg. Compare periproct positions side by side without morphing an individual. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A06 · 75.79s + 3.25s
+用 p09_lateral_ivory.png p10_lateral_ivory.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。並排看兩類海膽的側面。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from p09_lateral_ivory.png p10_lateral_ivory.png. Compare the two profiles side by side. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A07 · 79.04s + 12.54s
+用 Astra6.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。找出口圍旁的葉帶。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from Astra6.jpg. Locate the phyllodes near the mouth in the supplied oral diagram. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A08 · 91.58s + 11.83s
+用 p10_aboral_ivory.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。沿反口面的五個瓣帶依序亮顯。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from p10_aboral_ivory.png. Highlight the five petals in sequence on the aboral view. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A09 · 103.42s + 13.67s
+用 p11_apical_ivory.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。只亮顯篩板的原有多邊形邊界。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from p11_apical_ivory.png. Trace only the existing outline of the madreporite. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A10 · 117.08s + 17.08s
+用 fig_p011.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。由內往外逐對指認步帶孔。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from fig_p011.jpg. Follow the pore pairs from the inner to the outer side. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A11 · 134.17s + 18.29s
+用 p09_lateral_ivory.png p10_lateral_ivory.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。示意水流繞過殼面，不穿過實心殼壁。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from p09_lateral_ivory.png p10_lateral_ivory.png. Show schematic flow around the test without crossing solid walls. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A12 · 152.46s + 10.54s
+用 wsje046.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。展示後龍的 WSJE046 完整反口面。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje046.png. Show the entire aboral view of WSJE046 from Houlong. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A13 · 163.0s + 15.54s
+用 wsje046.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。辨認月孔並示意通道。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje046.png. Identify the lunules and show the openings without adding any. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A14 · 178.54s + 12.29s
+用 p10_lateral_ivory.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。用沙粒側移示意潛沙，和月孔分流分開。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from p10_lateral_ivory.png. Illustrate burrowing by moving grains aside separately from the flow diagram. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A15 · 190.83s + 14.96s
+用 Astra14.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。依內視圖辨認咀嚼器及支撐。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from Astra14.jpg. Identify the lantern and supports in the supplied interior view. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A16 · 205.79s + 17.83s
+用 p10_oral_ivory.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。沿口面食物溝原有分支走向口部。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from p10_oral_ivory.png. Trace existing food grooves toward the mouth on the oral side. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A17 · 223.62s + 9.54s
+用 page_061.jpg page_063.jpg page_072.jpg page_069.jpg page_067.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。對照圖冊產地，不推估精確座標。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from page_061.jpg page_063.jpg page_072.jpg page_069.jpg page_067.jpg. Compare the listed localities without inventing precise coordinates. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A18 · 233.17s + 6.96s
+用 wsje121_single.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。鶯歌橋下 WSJE121 馬氏扣海膽。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje121_single.png. Show WSJE121 from Yingge. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A19 · 240.12s + 8.04s
+用 page_061.jpg page_063.jpg page_072.jpg page_069.jpg page_067.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。對照圖冊產地，不推估精確座標。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from page_061.jpg page_063.jpg page_072.jpg page_069.jpg page_067.jpg. Compare the listed localities without inventing precise coordinates. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A20 · 248.17s + 6.5s
+用 wsje055_aboral.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。臺南玉井 WSJE055 闊背盾海膽。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje055_aboral.png. Show WSJE055 from Yujing. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A21 · 254.67s + 5.67s
+用 page_061.jpg page_063.jpg page_072.jpg page_069.jpg page_067.jpg 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。對照圖冊產地，不推估精確座標。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from page_061.jpg page_063.jpg page_072.jpg page_069.jpg page_067.jpg. Compare the listed localities without inventing precise coordinates. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A22 · 260.33s + 6.04s
+用 wsje071_aboral.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。高雄大岡山 WSJE071 日本盾海膽。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje071_aboral.png. Show WSJE071 from Dagangshan. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A23 · 266.38s + 11.08s
+用 p11_apical_ivory.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。指認篩板。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from p11_apical_ivory.png. Identify the madreporite. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A24 · 277.46s + 10.25s
+用 p10_aboral_ivory.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。指認瓣帶。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from p10_aboral_ivory.png. Identify a petal on the aboral side. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A25 · 287.71s + 9.21s
+用 wsje046.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。指認月孔。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje046.png. Locate the lunules. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A26 · 296.92s + 10.33s
+用 p10_oral_ivory.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。指認食物溝。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from p10_oral_ivory.png. Locate the food grooves. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A27 · 307.25s + 16.83s
+用 wsje046.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。停留讓觀眾分辨瓣帶與月孔。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje046.png. Pause so viewers can distinguish petals from lunules. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A28 · 324.08s + 10.83s
+用 wsje046.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。先指出瓣帶再指出月孔。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje046.png. Point to a petal first and then a lunule. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A29 · 334.92s + 10.0s
+用 wsje071_oral.png wsje071_aboral.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。先看口面再切至反口面。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje071_oral.png wsje071_aboral.png. Cut from the oral to the aboral view of the same specimen. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+A30 · 344.92s + 14.0s
+用 wsje046.png 做 8 秒橫式 16:9 教學鏡頭，1920 × 1080。保留原始來源與圖像，緩慢收尾。固定鏡頭，以獨立圖層指引。保留輪廓、比例與孔位，不臆補。末兩秒停留，不生成字幕或人聲，原聲留待後製。
+Prepare an 8-second 1920 × 1080 landscape teaching shot (16:9) from wsje046.png. Hold the original credits and specimen image for a quiet ending. Keep the camera steady. Use a separate overlay to guide the eye. Keep the complete outline, proportions and pore positions. Do not redraw missing details or invent anatomy. Hold the last view for two seconds. Add no generated captions or speech. Leave original audio tracks for editing.
+
+Flow v02 · 歷史提案 / Archived proposals
+開場：石頭裡的一朵花（8 秒）
+16:9 educational scientific documentary opening on a dark matte navy chalkboard background, 8 seconds. Slow, dignified macro push-in toward the ancient five-petaloid fossil sand dollar on the right as a warm museum spotlight gently sweeps across the weathered calcareous plates, fine sutures, and five oval lunules, revealing subtle three-dimensional relief and natural stone texture. Keep the composition completely clean and free of any text or labels. Preserve the exact fossil morphology and lunule positions without altering structures. No narration, no dialogue, no voice-over, no human speech, no singing, no generated text, no subtitles. Gentle instrumental background music and subtle environmental sound effects are allowed.
+深藍霧面背景，鏡頭緩慢莊重推近右側古沙錢化石，暖色博物館聚光燈輕掃風化骨板縫線與五枚月孔呈現微立體石質肌理，畫面完全無文字與標籤，嚴格保留原標本形態，允許柔和紀錄片配樂。
+S01_ref_v02.png
+
+對稱破局：正形與歪形海膽（8 秒）
+16:9 educational scientific documentary animation on a dark matte navy chalkboard with crisp ivory technical line-art, 8 seconds. Left: the radial regular sea urchin plate diagram glows softly along its central vertical symmetry axis. Smooth cinematic horizontal pan rightward to the flattened irregular sand dollar aboral diagram, where a subtle luminous cyan line traces the anteroposterior axis and a gentle warm amber highlight illuminates the central polygonal madreporite and shifted posterior periproct. Keep both diagrams strictly separate without morphing one species into the other, and keep the frame completely free of any text or numbers. No narration, no dialogue, no voice-over, no human speech, no singing, no generated text, no subtitles. Gentle instrumental background music and subtle environmental sound effects are allowed.
+深藍黑板與米白線稿，左側正形海膽垂直對稱軸柔光浮現，接著電影式水平右移至扁平歪形沙錢，青藍線條描繪前後軸、琥珀色微光點亮中央篩板與後移肛圍，兩者不互相變形、完全無文字，允許柔和配樂。
+S02_ref_v02.png
+
+五瓣花的呼吸秘密（8 秒）
+16:9 educational scientific documentary animation on a dark matte navy chalkboard, 8 seconds. Smooth macro push-in toward the central sand dollar, keeping its exact five-petaloid geometry, central pentagonal madreporite size, and plate lines strictly fixed without adding glowing orbs or expanding the center; soft cyan light gently pulses strictly inside the five existing petaloid grooves in a calm breathing rhythm. Then smoothly pan rightward into the magnified inset showing translucent flattened tube feet gently swaying in slow underwater currents as subtle microscopic oxygen shimmer passes across their delicate membranes. Keep the entire frame completely free of any text, badges, or labels. No narration, no dialogue, no voice-over, no human speech, no singing, no generated text, no subtitles. Gentle instrumental background music and subtle environmental sound effects are allowed.
+推近中央沙錢，嚴格固定中央篩板大小與五片瓣帶幾何（不增生發光圓球、不放大中心），柔和青藍光僅於既有五片瓣帶溝槽內如呼吸般微亮，隨後平順右移進入放大框，見半透明扁平管足隨水流輕柔擺動進行氣體交換，完全無文字與標籤。
+S03_ref_v02.png
+
+對抗抬升力的流體建築（8 秒）
+16:9 educational scientific documentary animation on a dark matte navy chalkboard with subtle shallow depth of field, 8 seconds. Side-profile fluid dynamics comparison: first on the left, luminous cyan water streamlines accelerate smoothly over the high-domed regular sea urchin while a soft amber-red upward lift vector gently pulses above the dome. Then a smooth cinematic horizontal pan rightward glides to the flattened sand dollar disc, where calm laminar cyan streamlines glide effortlessly across the low-profile test and channel downward through the open through-shell lunules, visibly calming turbulence. Keep both shells strictly separate without morphing, and keep the entire frame free of text. No narration, no dialogue, no voice-over, no human speech, no singing, no generated text, no subtitles. Gentle instrumental background music and subtle environmental sound effects are allowed.
+側面流體力學比較，左側水流加速掠過高拱海膽並出現柔和向上抬升脈動，接著水平右移至扁平沙錢，層流平順掠過並經月孔向下分流減壓，兩者不變形、完全無文字，允許柔和配樂與水流音效。
+S04_ref_v02.png
+
+月孔抽沙與隱蔽工程（8 秒）
+16:9 educational scientific documentary cutaway animation on a dark navy marine background, 8 seconds. Smooth slow push-in toward the flattened sand dollar resting on a sunlit shallow sandy seabed: first, gentle cyan water currents pass downward through the left open lunule to equalize pressure; next, tiny dorsal tube feet delicately sweep fine golden sand grains toward the lunule rim and channel them beneath the disc, allowing the thin sand dollar to settle slightly deeper into the sand bed at a realistic, calm natural pace. Preserve exact anatomical proportions with zero text or labels. No narration, no dialogue, no voice-over, no human speech, no singing, no generated text, no subtitles. Gentle instrumental background music and subtle environmental sound effects are allowed.
+淺海沙床剖面緩慢推進，青藍水流先經左側月孔釋放壓差，隨後背面微小管足將金色細沙輕掃入月孔並排到體下，使薄殼平緩自然地切入沙床，完全無文字，允許柔和配樂與細微沙流聲。
+S05_ref_v02.png
+
+內部支撐與口面食物溝（8 秒）
+16:9 educational scientific documentary animation on a dark matte navy chalkboard, 8 seconds. First on the left, subtle cinematic orbit and depth parallax reveal the architectural rows of internal calcitic pillars and supporting buttresses connecting the upper and lower test inside the cutaway sand dollar. Then smoothly pan rightward to the translucent oral surface where tiny golden organic particles glide along the branching dendritic food grooves toward the central mouth. Keep the frame completely free of any text or labels. No narration, no dialogue, no voice-over, no human speech, no singing, no generated text, no subtitles. Gentle instrumental background music and subtle environmental sound effects are allowed.
+左側剖面以微環繞與景深層次揭示支撐上下殼的鈣質拱柱與拱壁，接著水平右移至口面，金色有機微粒沿樹枝狀食物溝匯聚至中央口部，完全無文字，允許柔和配樂。
+S06_ref_v02.png
+
+臺灣沙錢化石巡禮（8 秒｜請務必將 S07_ref_v02.png 設為首幀）
+16:9 clean scientific visual on a seamless dark matte navy background, 8 seconds. Strictly use ONLY the exact three fossil specimens already shown in the uploaded start frame without inventing, replacing, redrawing, or adding any shells. Do NOT add any museum display cases, glass reflections, frames, or dark vertical rods or straight lines—keep the background completely clean and empty. Perform only a slow, gentle camera push-in with subtle soft warm light passing across the existing fossil surfaces, preserving every specimen's exact shape, petaloids, and five narrow lunules unchanged, with zero text or labels. No narration, no dialogue, no voice-over, no human speech, no singing, no generated text, no subtitles. Gentle instrumental background music is allowed.
+無縫深藍霧面乾淨背景（務必將 S07_ref_v02.png 設為首幀），嚴格只使用原圖已有的三組真實化石標本，禁止自行創造、替換、重繪或新增任何貝殼與化石，嚴禁出現任何展櫃、玻璃反光或黑色直線桿子；僅做緩慢柔和推近與表面柔光流動，完全無文字。
+S07_ref_v02.png
+
+回歸圖冊：億萬年的生存建築（8 秒）
+16:9 educational scientific documentary closing on a dark matte navy blueprint background, 8 seconds. Slow, serene pull-back from the luminous ivory aboral and side-profile technical sand dollar illustration on the right, leaving calm clean dark navy space on the left for post-production credits, as subtle blueprint light gently settles like closing a scientific atlas. Keep the entire frame completely free of any text, logos, or subtitles. No narration, no dialogue, no voice-over, no human speech, no singing, no generated text, no subtitles. Gentle instrumental background music fading out calmly is allowed.
+平靜優雅地自右側發光米白沙錢正側視科學藍圖緩緩拉遠，左側保留乾淨深藍空間供後製片尾字幕與 Logo 使用，如緩緩闔上科學圖冊，畫面完全無文字與標籤，柔和配樂漸弱收尾。
+S08_ref_v02.png

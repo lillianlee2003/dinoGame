@@ -30,5 +30,5 @@ if(setup)one('#clip').onclick=async()=>{setup.select();try{await navigator.clipb
 one('#reader')?.addEventListener('load',status)
 for(const b of all('[data-l]'))b.onclick=()=>apply(b.dataset.l,true);
 try{if(localStorage.getItem('ntu-language')==='en')lang='en'}catch{}
-apply(lang,false)
+let pref=new URLSearchParams(location.search).get('lang');if(['en','zh'].includes(pref))lang=pref;apply(lang,false)
 })();
