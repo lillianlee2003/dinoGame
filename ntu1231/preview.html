@@ -1,10 +1,60 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>學生講義｜古沙錢海膽・動起來</title>
-<style>*{box-sizing:border-box}body{background:#081825;color:#fff7e6;margin:auto;text-align:center;font:17px/1.55 'Microsoft JhengHei',sans-serif}nav,#links{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px}a,button,select{border:1px solid #447372;border-radius:5px;background:#153549;color:#cbfff1;padding:8px 13px;font:inherit;text-decoration:none;cursor:pointer}a:hover,button:hover{background:#285369}.seen{background:#f9cc81;color:#163340}.seen:after{content:' ✓'}img{max-width:100%;height:auto;max-height:calc(100dvh - 158px);display:block;margin:auto}details{max-width:850px;padding:12px;text-align:left;margin:auto}summary{cursor:pointer;color:#fad38e}p{white-space:pre-line;font-size:20px}button:disabled{opacity:.45}button:focus-visible,a:focus-visible{outline:3px solid #ffc261}@media(max-width:700px){body{font-size:16px}nav{gap:5px}a,button{padding:9px}img{max-height:none}}</style><style>nav{position:static!important}#slide{height:auto!important;max-width:100%;touch-action:pinch-zoom pan-x pan-y}#slide.zoomed{width:1500px!important;max-width:none!important;max-height:none!important}#slide{cursor:zoom-in}</style><style>#languages{display:flex;justify-content:center;align-items:center;gap:6px;padding:4px;background:#102b3a;color:#bed9d5;flex-wrap:nowrap}#languages button{font:600 16px/1.4 system-ui;cursor:pointer;padding:8px 12px;border:none;background:transparent;color:white;border-radius:6px;min-height:42px}#languages button[aria-pressed=true]{color:#142c32;background:#ffcf7a}#kit{background:#fff4d9;color:#132f36;padding:clamp(16px,3vw,38px);border-left:6px solid #b76a25;margin-top:1rem}#kit textarea{background:white;color:#142c32;font:16px/1.55 system-ui;padding:12px;width:100%;height:9rem;display:block;margin:12px 0;box-sizing:border-box}#kit a,#kit button,#latest,#fast{display:inline-block;font:600 17px/1.5 system-ui;margin:5px;padding:10px 15px;background:#09625b;color:white;border-radius:6px;cursor:pointer}#fast,#latest{background:#ffce78;color:#142c32}html:lang(en) h1{font-size:clamp(36px,5vw,72px);line-height:1.06}html:lang(en) h2,html:lang(en) h3{line-height:1.18}nav{flex-wrap:wrap}#languages+nav{height:auto}html:lang(en) body{overflow-wrap:anywhere}html:lang(en) section{scroll-margin-top:10px}</style>
-<div id="languages"><button type="button" lang="zh-Hant" data-l="zh">中文</button>｜<button type="button" lang="en" data-l="en">English</button></div><nav><a href="index.html">← 回教材首頁</a><button id="prev">← 上一頁</button><select id="pick" aria-label="跳頁"></select><button id="next">下一頁 →</button><button id="clear">重設記號</button></nav><img id="slide" alt="簡報"><div id="links"></div>
+<style>
+*{box-sizing:border-box}body{background:#081825;color:#fff7e6;margin:auto;text-align:center;font:17px/1.55 'Microsoft JhengHei',sans-serif}
+nav,#links{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px}
+a,a:link,a:visited,button,select{border:1px solid #4d7b8c;border-radius:6px;background:#174555;color:#ffffff;padding:8px 13px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+a:hover,a:visited:hover,button:hover,a:focus-visible,button:focus-visible,select:focus-visible{background:#ffcf7a;color:#0e2230;border-color:#ffcf7a;outline:3px solid #ffc261;outline-offset:2px}
+.seen,.seen:link,.seen:visited{background:#ffcf7a;color:#0e2230;border-color:#ffcf7a}
+.seen:after{content:' ✓'}
+img{max-width:100%;height:auto;max-height:calc(100dvh - 165px);display:block;margin:auto}
+button:disabled{opacity:.45;cursor:not-allowed}
+#slide{height:auto!important;max-width:100%;touch-action:pinch-zoom pan-x pan-y;cursor:zoom-in}
+#slide.zoomed{width:1500px!important;max-width:none!important;max-height:none!important;cursor:zoom-out}
+#languages{display:flex;justify-content:center;align-items:center;gap:6px;padding:6px;background:#102b3a;color:#bed9d5;flex-wrap:wrap}
+#languages button{font:600 16px/1.4 system-ui;cursor:pointer;padding:8px 14px;border:1px solid #4d7b8c;background:#174555;color:#ffffff;border-radius:6px;min-height:42px}
+#languages button[aria-pressed=true]{color:#0e2230;background:#ffcf7a;border-color:#ffcf7a}
+@media(max-width:700px){body{font-size:16px}nav{gap:5px}a,button{padding:9px}img{max-height:none}}
+</style>
+<div id="languages"><button type="button" lang="zh-Hant" data-l="zh">中文</button>｜<button type="button" lang="en" data-l="en">English</button></div>
+<nav><a id="backBtn" href="index.html">← 回教材首頁</a><button id="prev">← 上一頁</button><select id="pick" aria-label="跳頁"></select><button id="next">下一頁 →</button><button id="clear">重設記號</button></nav>
+<img id="slide" alt="簡報"><div id="links"></div>
 <script src="visited.js"></script><script>
-const data={"1": [["P10", "read.html?p=10"]], "2": [], "3": [], "4": [["祿豐龍論文", "assets/paper.pdf"], ["漫畫找錯", "index.html#comic"], ["PMC 備援", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366746/pdf/"], ["漫畫原稿", "assets/comic-a.pdf"]], "5": [["Flow 趣味動畫", "https://drive.google.com/file/d/1gC99qbus2XIInGMUPGyKrlrF0wAPm-XN/view"], ["科學線稿", "https://drive.google.com/file/d/1XjbK_ghp7RTWl92E7dV383OyUGsS6GzR/view"]], "6": [["P01", "read.html?p=1"], ["P02", "read.html?p=2"], ["P03", "read.html?p=3"], ["P04", "read.html?p=4"], ["P05", "read.html?p=5"], ["P06", "read.html?p=6"], ["P07", "read.html?p=7"], ["P08", "read.html?p=8"], ["P09", "read.html?p=9"], ["P10", "read.html?p=10"], ["P11", "read.html?p=11"]], "7": [], "8": [], "9": [], "10": [["P11", "read.html?p=11"]], "11": [], "12": [], "13": [["P10", "read.html?p=10"]], "14": [], "15": [], "16": [["學生教室", "index.html"]], "17": [["複製雙語提示詞", "prompt.html"]], "18": [["繳交作品", "https://docs.google.com/forms/d/e/1FAIpQLSff3b8FklqBFwvDzTd4yULBCpidUmmeMjLAE8rCyk0wsoIN3g/viewform"]], "19": [], "20": [["學生教室", "index.html"], ["圖冊網站", "../古海膽圖冊.html"], ["電子書", "../ebook/index.html"], ["Google Meet", "../古海膽圖冊.html#classroom"]]},notes=null,q=id=>document.getElementById(id),pick=q('pick');let n=1;
-data[5].pop();data[5].push(["最新示範影片 ↗","https://www.youtube.com/watch?v=4Pt4PbD_7Kw"]);for(let i=1;i<=20;i++)pick.add(new Option(i+' / 20',i));
-const labs={"3": "assets", "5": "flow", "6": "assets", "8": "astra", "9": "cases", "10": "c5", "11": "assets", "12": "c3", "14": "c9", "15": "process", "16": "keys", "17": "prompt", "18": "prompt", "19": "submit", "20": "links"};function show(){n=Math.max(1,Math.min(20,parseInt(location.hash.slice(2),10)||1));pick.value=n;q('slide').src=(document.documentElement.lang==='en'?'slides-en/s':'slides/s')+String(n).padStart(2,'0')+'.jpg?v=49';q('slide').alt=document.documentElement.lang==='en'?'Slide '+n:'學生講義 第 '+n+' 頁';q('links').replaceChildren();for(const [label,u] of data[n]){const a=document.createElement('a');a.href=u;a.textContent=window.workshopText?.(label)||label;a.target='_blank';a.rel='noopener';q('links').append(a)}if(labs[n]){let a=document.createElement('a');a.href='lab/?lang='+(document.documentElement.lang==='en'?'en':'zh')+'#'+labs[n];a.target='_blank';a.textContent=document.documentElement.lang==='en'?'Field guide ↗':'實戰圖鑑 ↗';q('links').append(a)}if(notes)q('note').textContent=notes[n-1];q('prev').disabled=n===1;q('next').disabled=n===20;refresh()}
+const data={"1": [["P10", "read.html?p=10"]], "2": [], "3": [], "4": [["祿豐龍論文", "assets/paper.pdf"], ["漫畫找錯", "index.html#comic"], ["PMC 備援", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11366746/pdf/"], ["漫畫原稿", "assets/comic-a.pdf"]], "5": [["Flow 趣味動畫", "https://drive.google.com/file/d/1gC99qbus2XIInGMUPGyKrlrF0wAPm-XN/view"], ["最新示範影片 ↗", "https://www.youtube.com/watch?v=4Pt4PbD_7Kw"]], "6": [["P01", "read.html?p=1"], ["P02", "read.html?p=2"], ["P03", "read.html?p=3"], ["P04", "read.html?p=4"], ["P05", "read.html?p=5"], ["P06", "read.html?p=6"], ["P07", "read.html?p=7"], ["P08", "read.html?p=8"], ["P09", "read.html?p=9"], ["P10", "read.html?p=10"], ["P11", "read.html?p=11"]], "7": [], "8": [], "9": [], "10": [["P11", "read.html?p=11"]], "11": [], "12": [], "13": [["P10", "read.html?p=10"]], "14": [], "15": [], "16": [["學生教室", "index.html"]], "17": [["複製雙語提示詞", "prompt.html"]], "18": [["繳交作品", "https://docs.google.com/forms/d/e/1FAIpQLSff3b8FklqBFwvDzTd4yULBCpidUmmeMjLAE8rCyk0wsoIN3g/viewform"]], "19": [], "20": [["學生教室", "index.html"], ["圖冊網站", "../古海膽圖冊.html"], ["電子書", "../ebook/index.html"], ["Google Meet", "../古海膽圖冊.html#classroom"], ["GitHub 專案", "https://github.com/lillianlee2003/dinoGame"]]},q=id=>document.getElementById(id),pick=q('pick');let n=1;
+const FROM_URL=new URLSearchParams(location.search).get('from')||'';
+if(FROM_URL)q('backBtn').href=FROM_URL;
+for(let i=1;i<=20;i++)pick.add(new Option(i+' / 20',i));
+const labs={"3": "assets", "5": "flow", "6": "assets", "8": "astra", "9": "cases", "10": "c5", "11": "assets", "12": "c3", "14": "c9", "15": "process", "16": "keys", "17": "prompt", "18": "prompt", "19": "submit", "20": "links"};
+function buildInternalUrl(base){
+  const u=new URL(base,location.href);
+  u.searchParams.set('from',location.href);
+  return u.href;
+}
+function show(){
+  n=Math.max(1,Math.min(20,parseInt(location.hash.slice(2),10)||1));
+  pick.value=n;
+  const isEn=document.documentElement.lang==='en';
+  q('slide').src=(isEn?'slides-en/s':'slides/s')+String(n).padStart(2,'0')+'.jpg?v=49';
+  q('slide').alt=isEn?'Slide '+n:'學生講義 第 '+n+' 頁';
+  q('links').replaceChildren();
+  for(const [label,u] of data[n]){
+    const a=document.createElement('a');
+    const isExt=/^https?:\/\//.test(u)||u.endsWith('.pdf')||u.startsWith('../');
+    a.href=isExt?u:buildInternalUrl(u);
+    a.textContent=window.workshopText?.(label)||label;
+    if(isExt){a.target='_blank';a.rel='noopener';}
+    q('links').append(a);
+  }
+  if(labs[n]){
+    let a=document.createElement('a');
+    const labBase='lab/index.html?lang='+(isEn?'en':'zh')+'#'+labs[n];
+    a.href=buildInternalUrl(labBase);
+    a.textContent=isEn?'Field guide →':'實戰圖鑑 →';
+    q('links').append(a);
+  }
+  q('prev').disabled=n===1;
+  q('next').disabled=n===20;
+  refresh();
+}
 function go(i){location.hash='s'+Math.max(1,Math.min(20,i))}
 pick.onchange=()=>go(pick.value);q('prev').onclick=()=>go(n-1);q('next').onclick=()=>go(n+1);q('clear').onclick=()=>{seen.clear();remember();refresh()};onhashchange=show;
 document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(n+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(n-1)}});show()
