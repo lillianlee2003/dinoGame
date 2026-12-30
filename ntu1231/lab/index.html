@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html data-edition="v04.8 FINAL 1231-R" lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -76,7 +76,16 @@
   }
 </style>
 </head>
-<body>
+<style>html body :is(a[href],button,summary):not(:disabled):not([aria-pressed=true]){background:#143753!important;color:white!important;border-color:#40627a!important;text-shadow:none}
+html body :is(a[href],button,summary).done50:not(:disabled){background:#096344!important;color:white!important}
+html body .done50:after{content:"  ✓"!important;color:white!important;font-weight:800}
+html body :is(.chosen50,[aria-pressed=true],details[open]>summary,:focus-visible){outline:3px solid #cb7516!important;outline-offset:2px!important}
+html body :is(button[aria-pressed=true],a:hover,button:hover,summary:hover){background:#ffd688!important;color:#10293b!important}
+body a[href] :is(span,small,b,strong){color:inherit!important}body summary{padding:12px!important;border-radius:7px;margin:6px 0;cursor:pointer}
+#return50{position:sticky;top:3px;z-index:10;float:right;margin:6px}#reset50{display:block;margin:1rem auto}.feature50{display:block!important;font-weight:700;font-size:clamp(17px,2vw,21px);padding:.8em 1em!important;border-left:5px solid #efb04a!important;border-radius:9px;margin:14px 0;text-decoration:none;max-width:100%}
+.shotrefs{display:flex;flex-wrap:wrap;gap:8px}.shotrefs figure{width:min(270px,100%)}.shotrefs img{height:155px;object-fit:contain}.shotrefs figcaption{overflow-wrap:anywhere}.check50{border-left:4px solid #b77629;margin:14px 0;padding:0 15px}.check50 img{object-fit:contain;max-width:100%;max-height:290px}
+body .seen:not(.done50)::after{content:none!important}body a[href] img{object-fit:contain}body :is(a,button,summary){overflow-wrap:anywhere}#films{clear:both}
+</style><body>
 <header><nav id="menu"></nav></header>
 <main id="body"></main>
 <script src="data.js"></script>
@@ -121,7 +130,7 @@ function restoreState(){
 }
 function goBack(){
   saveState();
-  if(FROM_URL){location.href=FROM_URL;return;}
+  if(FROM_URL&&new URL(FROM_URL,location.href).origin===location.origin){location.href=FROM_URL;return;}
   if(document.referrer&&new URL(document.referrer,location.href).origin===location.origin&&history.length>1){history.back();return;}
   location.href=offline?'../00_開始使用.html':'../index.html';
 }
@@ -141,7 +150,13 @@ async function clip(b){
 
 function render(){
   document.documentElement.lang=en?'en':'zh-Hant';
-  const nav={prompt:t('課堂試作','Start'),assets:t('原圖與去背','Files'),flow:'Flow (16)',astra:'Astra (30)',cases:t('十大案例','Cases'),keys:t('關鍵字','Keywords'),submit:t('繳交','Submit'),meet:'Meet',links:t('講義與資源','Slides & Links')};
+  const lesson=(code,fs)=>{
+ const i=lab.shots.findIndex(x=>x[0]===code),n=[8,8,3,1,5,2,4,4,4,5,5,5,6,6,5,10,8,1,3,5,5,1,2,5,5,2,4,6,4,8,5,5,6,6,6,6,6,8,5,5,6,5,5,5,6,10][i];
+ const [z,e,d,g,k,w,r,f,y,x,p]=lab.cases[n-1];
+ const record={M04:['管足圖黑底遮擋，改為局部背景補色。','A black patch behind the tube feet was locally blended.'],M04B:['亮點與步帶孔錯位，依原孔位置重設座標。','Markers were realigned to the original pores.'],M06:['潛沙動作太淺，調整下沉與沙層遮擋。','The descent and sand mask were adjusted.'],M09:['日本盾海膽左側遭裁切，放寬左側取景。','The left edge of WSJE071 was clipped. The framing was widened.'],M10:['指線指向板縫，改指上方瓣帶。','The pointer was moved from a suture into the upper petal.'],A11:['核對 P63 後龍 WSJE046，保留五個開孔。','Compare all five openings with WSJE046 on P63.'],A29:['對照 WSJE071 口面與反口面，延長停留。','Allow a longer hold for the oral and aboral comparison.']}[code];
+ return '<div class="shotrefs">'+fs.split(' ').map(u=>pic(u,t('對照','Reference')+' · '+u)).join('')+'</div><div class="check50"><b>'+t('查核重點','Check')+' · '+k+'</b><p>'+w+'</p><p>'+(record?t(...record):t('未找到本段獨立失敗紀錄。以下為同類查核練習。','No separate failed take verified. Use the related check below.'))+'</p>'+more(t('對照與修正練習','Compare and correct'),'<p>'+t(z,e)+' · '+t(d,g)+'</p>'+(f==='-'?t('未核實錯誤幀，僅列對照資料。','Reference only. No verified failed frame.'):pic(f,t('相關案例，非本段逐次試生成紀錄','Related example, not a generation log')))+pic(y,t('驗收參考','Review reference'))+copyEn(p)+a('#c'+n,t('查看完整案例','See full case')))+'</div>'
+ };
+ const nav={films:t('兩部全鏡','Both films'),prompt:t('課堂試作','Start'),assets:t('原圖與去背','Files'),flow:'Flow (16)',astra:'Astra (30)',cases:t('十大案例','Cases'),keys:t('關鍵字','Keywords'),submit:t('繳交','Submit'),meet:'Meet',links:t('講義與資源','Slides & Links')};
   const backLabel=FROM_URL?t('← 返回原頁面位置','← Back to previous position'):(offline?t('← 回離線教室首頁','← Offline Portal'):t('← 回教材首頁','← Classroom'));
   $('menu').innerHTML=
     '<div class="topbar">'+
@@ -157,7 +172,7 @@ function render(){
     '<div class="nav-pills">'+Object.keys(nav).map(k=>a('#'+k,nav[k])).join('')+'</div>';
 
   // 1. Top 8s practice prompt — Top Image + Bottom Full-Width Prompt
-  let s=block('prompt',t('讓同桌看見石頭上的花','Show a friend the flower in the fossil'),
+  let s=block('films',t('兩部影片｜全鏡中英文提示詞與避坑指南','Both films | Bilingual shot prompts and pitfalls'),a('#flow',t('Flow 趣味動畫版 · 16 個模組','Flow · 16 modules'))+a('#astra',t('Astra 科學線稿版 · 30 段','Astra · 30 sections'))+a('#cases',t('比較十大案例','Ten pitfalls'))+a('#keys',t('查關鍵字','Keywords'))+'<p>'+t('先選影片，再打開鏡號。看對照圖，複製英文後只改一個動作。每段標註的成片時間與課堂 8 秒試作分開。','Pick a film, expand a shot, compare the images and change one action. Film timings differ from the eight-second exercises.')+'</p>')+block('prompt' ,t('讓同桌看見石頭上的花','Show a friend the flower in the fossil'),
     '<div class="shot-card" style="border-top:1px solid #cfd6cf;border-radius:10px">'+
       '<div class="shot-media">'+pic('wsje046.png','WSJE046 · '+t('曼氏星盾海膽，苗栗後龍','Houlong, Miaoli'))+
         '<div class="shot-downloads">'+download('wsje046.png')+a('古沙錢海膽・動起來_AI協作實戰與踩坑指南.pdf',t('實戰指南 PDF','Field Guide PDF'))+download('古沙錢海膽・動起來_AI協作實戰與踩坑指南.docx')+download('shots.txt')+'</div>'+
@@ -204,7 +219,7 @@ function render(){
             '<div class="prompt-label">'+t('中文提示詞／鏡頭說明','Chinese Prompt & Shot Notes')+'</div>'+
             '<div class="prompt-zh">'+esc(cn)+'</div>'+
             copyEn(eng)+
-            histBlock+
+            histBlock+lesson(code,fs)+
           '</div>'+
         '</div>'
       );
@@ -235,7 +250,7 @@ function render(){
       id==='flow'?'Flow • 16 '+t('個剪輯模組','editing modules'):'Codex Astra • 30 '+t('個查閱段落','sections'),
       '<p>'+(i?t('A 為查閱序號，含插鏡及地圖續段。用原圖分層控制標記，截圖只作參考。','A numbers index the edited timeline, including inserts. Use overlays for precise labels. Stills are references only.'):t('M 為成片模組，含程式補鏡。秒數按剪輯與口白起點換算。S 為歷史提案，無逐次提交證據。','M marks edited modules including scripted inserts. Times are approximate. S marks proposals, not submission logs.'))+'</p>'+
       '<p>'+t('下方重現稿是課堂新編，與歷史鏡長分開。下載指定素材，依鏡頭要求製作，在作品資料夾另存，核對首、中、末格。','These are new classroom prompts. Download the references, make a separate clip and compare the first, middle and last frames.')+'</p>'+
-      more(t('展開逐鏡索引（上方圖片＋下方全寬提示詞）','Browse shots (top image + full-width prompt)'),shotsHtml)+
+      more(t('展開逐鏡索引（上方圖片＋下方全寬提示詞）','Browse shots (top image + full-width prompt)'),shotsHtml,true)+
       histAllHtml
     );
   }
@@ -261,6 +276,7 @@ function render(){
     a('https://lillianlee2003.github.io/dinoGame/ntu1231/',t('臺大工作坊正式教室 ↗','NTU Workshop Classroom ↗'),false,'primary')+
     a('https://github.com/lillianlee2003/dinoGame',t('GitHub 專案 (dinoGame) ↗','GitHub Project (dinoGame) ↗'),false,'btn-dark');
 
+  s+=block('review',t('輸出前的最後一遍','Before exporting'),'<p>'+t('停在首、中、末格，依序核對輪廓、孔對與引線。發現多孔或少孔，就回到原圖，改用局部亮顯。水流只作示意，不能穿越實心殼壁。靜音查字幕，再單聽人聲。另存新檔，重播新舊交界。','Pause at the start, middle and end. Check the outline, pores and pointers. If the count changes, highlight the original instead. Keep schematic currents outside solid walls. Review captions muted, then listen separately. Save a new copy and check the cuts.')+'</p>');
   $('body').innerHTML=s+block('links',t('講義與線上資源','Online resources'),extraLinks+lab.links.map(([n,u])=>a(u,n)).join(''))+
     '<footer><button type="button" class="gold" onclick="goBack()">'+backLabel+'</button>'+a('#menu','↑ '+t('回目錄','Top'))+'</footer>';
 }
@@ -285,5 +301,40 @@ if(location.hash){
 }
 window.addEventListener('pagehide',saveState);
 </script>
-</body>
+<script>(()=>{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='ntu-final-1231',lang=()=>document.documentElement.lang==='en',page=location.pathname, isLab=!!$('#cases'),offline=location.protocol==='file:',ref=new URLSearchParams(location.search).get('from');
+let marks={},current='',home=offline?'../00_開始使用.html':'../index.html';
+function read(){try{marks=JSON.parse(localStorage.getItem(key)||'{}')}catch{}}
+function save(){try{localStorage.setItem(key,JSON.stringify(marks))}catch{}}
+function id(el){if(el.matches('a')){let u=new URL(el.href);u.searchParams.delete('from');return u.href}if(el.matches('summary'))return page+'@'+all('summary').indexOf(el);return page+'~'+all('button').indexOf(el)+'-'+(el.closest('section')?.id||'')}
+function paint(){all('a[href],summary,button').forEach(el=>{if(el.id==='clear'||el.id==='reset50')return;let k=id(el);el.classList.toggle('done50',!!marks[k]);el.classList.toggle('chosen50',k===current)})}
+function store(){try{sessionStorage.setItem('resume50:'+location.href,JSON.stringify([scrollY,all('details').map(d=>d.open),current]))}catch{}}
+function resume(){try{const k='resume50:'+location.href,a=JSON.parse(sessionStorage.getItem(k));if(!a)return;sessionStorage.removeItem(k);all('details').forEach((d,j)=>d.open=!!a[1][j]);current=a[2];paint();requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,a[0]))) }catch{}}
+function valid(u){try{let x=new URL(u);return x.origin===location.origin&&x.protocol===location.protocol&&(!offline||x.pathname.startsWith(new URL('../',location.href).pathname))}catch{return false}}
+function back(){if(ref&&valid(ref)){location.assign(ref);return}if(offline&&isLab){location.href=home;return}location.href=isLab?'../index.html':'index.html'}
+if(isLab){
+ window.goBack=back
+ const prior=document.createElement('button');prior.id='return50';prior.textContent=lang()?'← Back':'← 返回';prior.onclick=back;document.body.prepend(prior)
+}
+const add=$('#clear')||document.createElement('button');if(!add.id){add.id='reset50';add.textContent='重置紀錄 / Reset';document.body.appendChild(add)}
+add.addEventListener('click',()=>{marks={};current='';save();try{sessionStorage.removeItem('ntuVisited4')}catch{};all('.seen').forEach(x=>x.classList.remove('seen'));paint()})
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('a[href],button,summary');if(!el||el===add)return
+ if(el.matches('#backBtn,#backHome,#back')&&ref&&!valid(ref)){ev.preventDefault();back();return}
+ if(el.matches('a[href]')&&!el.hasAttribute('download')){
+  let u=new URL(el.href);
+  if(!['https:','http:','file:'].includes(u.protocol)){ev.preventDefault();return}
+  if(u.origin!==location.origin){el.target='_blank';el.rel='noopener'}
+  else if(u.pathname!==page&&/\/(lab\/(index.html)?|preview.html|slides_viewer.html|prompt.html|read.html)$/.test(u.pathname)&&!el.matches('#backBtn,#backHome,#back')){
+    u.searchParams.set('from',location.href);el.href=u.href;el.target='_self'
+  }
+ }
+ if(!el.matches('[data-l],[data-deck],#prev,#next,#fs,#return50')&&!el.onclick?.toString().includes('flip()')){current=id(el);marks[current]=1;save();paint()}
+ if(el.matches('a[href]')){store();if(el.href.startsWith('http')&&offline){el.target='_blank';el.rel='noopener'}}
+ setTimeout(paint,50)
+},true)
+read();paint();window.addEventListener('pageshow',resume);window.addEventListener('storage',()=>{read();paint()});window.addEventListener('hashchange',()=>setTimeout(paint,40))
+new MutationObserver(()=>paint()).observe(document.body,{childList:true,subtree:true})
+})();
+</script></body>
 </html>

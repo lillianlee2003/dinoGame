@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工作坊提示詞</title><style>
+<!doctype html><html data-edition="v04.8 FINAL 1231-R" lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工作坊提示詞</title><style>
 *{box-sizing:border-box}body{font:18px/1.7 'Microsoft JhengHei',sans-serif;color:#142e3d;margin:0;background:#faf4e8}
 main{max-width:920px;margin:auto;padding:24px}
 nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 16px;background:#0c2030;color:#ffffff;gap:10px}
@@ -11,6 +11,15 @@ nav a:hover,nav a:visited:hover,button:hover,nav a:focus-visible,button:focus-vi
 #languages button[aria-pressed=true]{color:#0e2230;background:#ffcf7a;border-color:#ffcf7a}
 textarea{width:100%;padding:16px;font:19px/1.75 system-ui,'Microsoft JhengHei',sans-serif;height:11em;background:#ffffff;color:#0e2230;border:2px solid #7d9e98;border-radius:8px;margin-bottom:12px}
 h1{line-height:1.3}
+</style><style>html body :is(a[href],button,summary):not(:disabled):not([aria-pressed=true]){background:#143753!important;color:white!important;border-color:#40627a!important;text-shadow:none}
+html body :is(a[href],button,summary).done50:not(:disabled){background:#096344!important;color:white!important}
+html body .done50:after{content:"  ✓"!important;color:white!important;font-weight:800}
+html body :is(.chosen50,[aria-pressed=true],details[open]>summary,:focus-visible){outline:3px solid #cb7516!important;outline-offset:2px!important}
+html body :is(button[aria-pressed=true],a:hover,button:hover,summary:hover){background:#ffd688!important;color:#10293b!important}
+body a[href] :is(span,small,b,strong){color:inherit!important}body summary{padding:12px!important;border-radius:7px;margin:6px 0;cursor:pointer}
+#return50{position:sticky;top:3px;z-index:10;float:right;margin:6px}#reset50{display:block;margin:1rem auto}.feature50{display:block!important;font-weight:700;font-size:clamp(17px,2vw,21px);padding:.8em 1em!important;border-left:5px solid #efb04a!important;border-radius:9px;margin:14px 0;text-decoration:none;max-width:100%}
+.shotrefs{display:flex;flex-wrap:wrap;gap:8px}.shotrefs figure{width:min(270px,100%)}.shotrefs img{height:155px;object-fit:contain}.shotrefs figcaption{overflow-wrap:anywhere}.check50{border-left:4px solid #b77629;margin:14px 0;padding:0 15px}.check50 img{object-fit:contain;max-width:100%;max-height:290px}
+body .seen:not(.done50)::after{content:none!important}body a[href] img{object-fit:contain}body :is(a,button,summary){overflow-wrap:anywhere}#films{clear:both}
 </style><body>
 <div id="languages"><button type="button" lang="zh-Hant" data-l="zh">中文</button>｜<button type="button" lang="en" data-l="en">English</button></div>
 <nav><a id="back" class="gold" href="preview.html#s17">← 返回原頁面位置</a><a href="index.html">回教材首頁</a></nav>
@@ -27,4 +36,39 @@ h1{line-height:1.3}
 const fromUrl=new URLSearchParams(location.search).get('from');
 if(fromUrl)document.getElementById('back').href=fromUrl;
 document.querySelector('#copy').onclick=async()=>{const t=document.querySelector('textarea'),s=document.querySelector('span');t.select();try{await navigator.clipboard.writeText(t.value);s.textContent=workshopText('已複製')}catch{s.textContent=workshopText('已選取，請用裝置的複製功能')}};
+</script><script>(()=>{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='ntu-final-1231',lang=()=>document.documentElement.lang==='en',page=location.pathname, isLab=!!$('#cases'),offline=location.protocol==='file:',ref=new URLSearchParams(location.search).get('from');
+let marks={},current='',home=offline?'../00_開始使用.html':'../index.html';
+function read(){try{marks=JSON.parse(localStorage.getItem(key)||'{}')}catch{}}
+function save(){try{localStorage.setItem(key,JSON.stringify(marks))}catch{}}
+function id(el){if(el.matches('a')){let u=new URL(el.href);u.searchParams.delete('from');return u.href}if(el.matches('summary'))return page+'@'+all('summary').indexOf(el);return page+'~'+all('button').indexOf(el)+'-'+(el.closest('section')?.id||'')}
+function paint(){all('a[href],summary,button').forEach(el=>{if(el.id==='clear'||el.id==='reset50')return;let k=id(el);el.classList.toggle('done50',!!marks[k]);el.classList.toggle('chosen50',k===current)})}
+function store(){try{sessionStorage.setItem('resume50:'+location.href,JSON.stringify([scrollY,all('details').map(d=>d.open),current]))}catch{}}
+function resume(){try{const k='resume50:'+location.href,a=JSON.parse(sessionStorage.getItem(k));if(!a)return;sessionStorage.removeItem(k);all('details').forEach((d,j)=>d.open=!!a[1][j]);current=a[2];paint();requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,a[0]))) }catch{}}
+function valid(u){try{let x=new URL(u);return x.origin===location.origin&&x.protocol===location.protocol&&(!offline||x.pathname.startsWith(new URL('../',location.href).pathname))}catch{return false}}
+function back(){if(ref&&valid(ref)){location.assign(ref);return}if(offline&&isLab){location.href=home;return}location.href=isLab?'../index.html':'index.html'}
+if(isLab){
+ window.goBack=back
+ const prior=document.createElement('button');prior.id='return50';prior.textContent=lang()?'← Back':'← 返回';prior.onclick=back;document.body.prepend(prior)
+}
+const add=$('#clear')||document.createElement('button');if(!add.id){add.id='reset50';add.textContent='重置紀錄 / Reset';document.body.appendChild(add)}
+add.addEventListener('click',()=>{marks={};current='';save();try{sessionStorage.removeItem('ntuVisited4')}catch{};all('.seen').forEach(x=>x.classList.remove('seen'));paint()})
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('a[href],button,summary');if(!el||el===add)return
+ if(el.matches('#backBtn,#backHome,#back')&&ref&&!valid(ref)){ev.preventDefault();back();return}
+ if(el.matches('a[href]')&&!el.hasAttribute('download')){
+  let u=new URL(el.href);
+  if(!['https:','http:','file:'].includes(u.protocol)){ev.preventDefault();return}
+  if(u.origin!==location.origin){el.target='_blank';el.rel='noopener'}
+  else if(u.pathname!==page&&/\/(lab\/(index.html)?|preview.html|slides_viewer.html|prompt.html|read.html)$/.test(u.pathname)&&!el.matches('#backBtn,#backHome,#back')){
+    u.searchParams.set('from',location.href);el.href=u.href;el.target='_self'
+  }
+ }
+ if(!el.matches('[data-l],[data-deck],#prev,#next,#fs,#return50')&&!el.onclick?.toString().includes('flip()')){current=id(el);marks[current]=1;save();paint()}
+ if(el.matches('a[href]')){store();if(el.href.startsWith('http')&&offline){el.target='_blank';el.rel='noopener'}}
+ setTimeout(paint,50)
+},true)
+read();paint();window.addEventListener('pageshow',resume);window.addEventListener('storage',()=>{read();paint()});window.addEventListener('hashchange',()=>setTimeout(paint,40))
+new MutationObserver(()=>paint()).observe(document.body,{childList:true,subtree:true})
+})();
 </script></body><script src="language48.js"></script></html>
