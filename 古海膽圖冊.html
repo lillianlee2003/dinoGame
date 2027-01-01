@@ -36,7 +36,7 @@
       --on-primary: #f0e5cf;
       --primary-container: #e7dac0;
       --on-primary-container: #25291e;
-      --secondary: #5c6645;
+      --secondary: #4a5337;
       --tertiary: #9b4326;
       --error: #9b2e22;
       --on-error: #f0e5cf;
@@ -252,7 +252,7 @@
     .index-nav a:hover,
     .index-nav a:focus-visible {
       background: var(--ochre);
-      color: var(--wilderness-deep);
+      color: #1e2218;
       border-color: var(--ochre);
     }
     .nav-brand-logo {
@@ -299,6 +299,14 @@
       border-top: var(--rule-linen);
       display: grid;
       gap: var(--space-lg);
+      scroll-margin-top: 20px;
+    }
+    .legacy-anchor {
+      display: block;
+      height: 0;
+      margin: 0;
+      padding: 0;
+      scroll-margin-top: 20px;
     }
     .chapter-head {
       display: flex;
@@ -826,7 +834,7 @@
 
     @media (max-width: 640px) {
       .page-grid {
-        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        padding: var(--space-md) var(--space-md) 5rem;
         gap: var(--space-xl);
       }
       .folio-header {
@@ -945,7 +953,7 @@
       .plate-caption-bar .label-mono {margin-inline-start:auto}
     }
   </style>
-  <link href="assets/museum/gallery.css?v=v06.3" rel="stylesheet">
+  <link href="assets/museum/gallery.css?v=v06.4" rel="stylesheet">
   <link href="assets/museum/student-showcase.css?v=v06.3" rel="stylesheet">
   <script defer src="assets/museum/gallery.js?v=v06.3"></script>
   <script defer src="assets/museum/student-showcase-config.js?v=v06.3"></script>
@@ -1312,6 +1320,7 @@
 
     <!-- SECTION 04: YOUTUBE PLAYLIST VIDEO HUB -->
     <section id="media" class="chapter reveal-section">
+      <span id="videos" class="legacy-anchor" aria-hidden="true"></span>
       <div class="chapter-head">
         <div>
           <div class="label-mono">VIDEO MONOGRAPH</div>
@@ -1574,7 +1583,7 @@
         id: `WSJE055`,
         groupKey: `sanddollar`,
         groupLabel: `沙錢海膽 · 盾海膽科`,
-        name: `闊體盾海膽`,
+        name: `闊背盾海膽`,
         latin: `Clypeaster latissimus`,
         locality: `臺南玉井斗六子`,
         size: `117 mm`,
@@ -1589,7 +1598,7 @@
         groupKey: `sanddollar`,
         groupLabel: `沙錢海膽 · 微型扣海膽`,
         name: `馬氏扣海膽（121／137）`,
-        latin: `Fibulariidae (Ma's Button Urchin)`,
+        latin: `Sinaechinocyamus mai`,
         locality: `新北鶯歌橋下（121）、臺南二重溪（137）`,
         size: `5–10 mm`,
         env: `臺灣古海洋微型底棲沙泥環境`,
@@ -1619,7 +1628,7 @@
         name: `凹裂星海膽`,
         latin: `Schizaster lacunosus`,
         locality: `嘉義牛埔`,
-        size: `標準中型心形體殼`,
+        size: `57 mm`,
         env: `細泥沉積底質`,
         desc: `反口面具顯著深陷之呼吸瓣帶（Sunken Petals），溝槽結構可能有助於潛沙移動時保護管足，避免泥沙顆粒直接刮傷。`,
         note: `WSJE048 詳細採集層位仍待原始紀錄卡進一步補齊核實。`,
@@ -2160,7 +2169,7 @@
       [`古海膽圖冊`, `Atlas of Fossil Sea Urchins of Taiwan`],
       [`古海膽演化特徵、解剖構造與臺灣 WSJE 館藏標本圖譜`, `Evolution, anatomy, and the WSJE fossil sea urchin collection from Taiwan`],
       [`本圖冊聚焦棘皮動物門海膽綱的骨骼構造與演化分異，結合臺灣各地層採集之 WSJE 系列海膽化石標本、影音播放清單與互動式電子書串接，供自然史研究與科普閱覽使用。`, `Explore the WSJE collection through interactive diagrams, six films and a digital atlas. Look for clues in the plates, pores and spines of fossil sea urchins from Taiwan.`],
-      [`演化分異`, `Evolution`], [`解剖圖譜`, `Anatomy`], [`館藏標本`, `Specimens`], [`影音專區`, `Films`], [`電子書專區`, `E-book`],
+      [`演化分異`, `Evolution`], [`解剖圖譜`, `Anatomy`], [`館藏標本`, `Specimens`], [`影音專區`, `Films`], [`電子書專區`, `E-book`], [`臺大AI科普教室`, `NTU AI Science Classroom`],
       [`臺灣古海膽圖錄`, `Atlas of Fossil Sea Urchins of Taiwan`],
       [`白堊紀末大滅絕存續`, `Survival through the end-Cretaceous extinction`],
       [`歪形海膽在新生代逐漸多樣化，許多種類能潛入砂泥中生活。`, `Irregular echinoids diversified in the Cenozoic, with many occupying burrowing niches in sand and mud.`],
@@ -2199,7 +2208,7 @@
       [`正形海膽 · 球海膽科`, `Regular echinoid · Echinometridae`], [`正形海膽 · 刻肋海膽科`, `Regular echinoid · Temnopleuridae`],
       [`沙錢海膽 · 星盾海膽科`, `Sand dollar · Astriclypeidae`], [`沙錢海膽 · 盾海膽科`, `Sand dollar · Clypeasteridae`], [`沙錢海膽 · 微型扣海膽`, `Sand dollar · button urchin`],
       [`心形海膽 · 裂星海膽科`, `Heart urchin · Schizasteridae`], [`心形海膽 · 心形海膽目`, `Heart urchin · Spatangoida`], [`心形海膽 · 輔助對照標本`, `Reference irregular echinoid specimens`],
-      [`光棘北紫海膽`, `Mesocentrotus nudus`], [`刻肋海膽科標本`, `Temnopleuridae specimen`], [`星盾海膽屬（073／104）`, `Astriclypeus specimens (073/104)`], [`闊體盾海膽`, `Clypeaster latissimus`], [`馬氏扣海膽（121／137）`, `Ma’s button urchin (121/137)`], [`裂星海膽標本`, `Schizaster specimen`], [`凹裂星海膽`, `Schizaster lacunosus`], [`心形布萊恩海膽`, `Breynia cordata`], [`海壺海膽與史丟得海膽（090／063）`, `Irregular echinoid reference specimens (090/063)`],
+      [`光棘北紫海膽`, `Mesocentrotus nudus`], [`刻肋海膽科標本`, `Temnopleuridae specimen`], [`星盾海膽屬（073／104）`, `Astriclypeus specimens (073/104)`], [`闊背盾海膽`, `Clypeaster latissimus`], [`馬氏扣海膽（121／137）`, `Ma’s button urchin (121/137)`], [`裂星海膽標本`, `Schizaster specimen`], [`凹裂星海膽`, `Schizaster lacunosus`], [`心形布萊恩海膽`, `Breynia cordata`], [`海壺海膽與史丟得海膽（090／063）`, `Irregular echinoid reference specimens (090/063)`],
       [`高雄大崗山`, `Dagangshan, Kaohsiung`], [`嘉義中埔（六重溪層）`, `Zhongpu, Chiayi (Liuchongxi Formation)`], [`臺北三峽（073）、濱海公路（104）`, `Sanxia, Taipei (073); coastal road (104)`], [`臺南玉井斗六子`, `Douliuzi, Yujing, Tainan`], [`新北鶯歌橋下（121）、臺南二重溪（137）`, `Yingge, New Taipei (121); Erchongxi, Tainan (137)`], [`基隆八斗子`, `Badouzi, Keelung`], [`嘉義牛埔`, `Niupu, Chiayi`], [`苗栗龍港（卓蘭層／頭嵙山層脈絡）`, `Longgang, Miaoli (Cholan / Toukoshan formation context)`], [`南投鹿谷（090）、嘉義石弄（063）`, `Lugu, Nantou (090); Shinong, Chiayi (063)`],
       [`溫暖岩礁與珊瑚礁淺海環境`, `Warm shallow rocky and coral-reef settings`], [`平緩沉積之淺海砂泥底質`, `Shallow sand-and-mud substrate`], [`北臺灣中新世南港層淺海沙灘`, `Miocene shallow-marine shore of the Nangang Formation, northern Taiwan`], [`水流穩定、沙質細軟之平靜海底`, `Quiet seafloor with fine sand and steady water flow`], [`臺灣古海洋微型底棲沙泥環境`, `Microscopic benthic sand-and-mud habitats in Taiwan’s ancient seas`], [`泥沙較厚之平靜淺海穴居底質`, `Quiet shallow-water sediment suitable for burrowing`], [`細泥沉積底質`, `Fine-mud substrate`], [`造山運動期間混濁多泥沙之淺海`, `Turbid, sediment-rich shallow water during mountain building`], [`中南部造山帶砂泥至細泥底質`, `Sand-to-mud substrates in the central and southern orogenic belt`],
       [`殼體呈規則半球形，口面平坦；步帶板具 6–7 對呈弧狀排列之步帶孔對，間步帶板具清晰一級與次級殼疣，口圍呈圓形至十角形。`, `The test is regularly hemispherical with a flat oral surface. Ambulacral plates bear 6–7 curved pore pairs; interambulacral plates show distinct primary and secondary tubercles. The peristome is round to decagonal.`],
@@ -2478,9 +2487,20 @@
       applySiteLanguage(siteLanguage);
       const languageButton = document.getElementById(`site-lang-toggle`);
       if (languageButton) languageButton.addEventListener(`click`, () => applySiteLanguage(siteLanguage === `en` ? `zh` : `en`));
-      document.querySelectorAll(`a[href="./index.html"]`).forEach(link => {
+      document.querySelectorAll(`a[href="./index.html"], a[href="ntu1231/"]`).forEach(link => {
         link.addEventListener(`click`, () => persistSiteState());
       });
+      function handleLegacyHash() {
+        if (location.hash === `#videos`) {
+          const mediaEl = document.getElementById(`media`);
+          if (mediaEl) {
+            history.replaceState(null, ``, `#media`);
+            mediaEl.scrollIntoView({ behavior: `instant`, block: `start` });
+          }
+        }
+      }
+      window.addEventListener(`hashchange`, handleLegacyHash);
+      handleLegacyHash();
       window.addEventListener(`scroll`, () => {
         updateBackHomeButton();
         clearTimeout(scrollSaveTimer);

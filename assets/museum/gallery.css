@@ -492,7 +492,7 @@ body:has(#specimen-window[open]){
 }
 #case-close:hover{
   background:var(--ochre);
-  color:var(--deep);
+  color:#1E2218;
 }
 .case-body,#card-form{
   padding:clamp(14px,2.5vw,28px);
