@@ -853,8 +853,13 @@
         scroll-behavior: auto !important;
       }
     }
-      .language-bar {max-width:1180px;margin:auto;padding:.85rem 1.5rem 0;display:flex;justify-content:flex-end}
+      .language-bar {max-width:1180px;margin:auto;padding:.85rem 1.5rem 0;display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
     .language-bar .site-lang-toggle {position:static;box-shadow:none;min-height:44px}
+    .workshop-return-btn,.workshop-return-btn:link {background:#172b33;color:#faf4e6;border:1.5px solid #c49758;min-height:44px;font-weight:700;text-decoration:none}
+    .workshop-return-btn:visited {background:#145c47;color:#ffffff;border-color:#79d4b6}
+    .workshop-return-btn:hover,.workshop-return-btn:focus-visible {background:#f0c46c;color:#13252d;border-color:#8f5c1e}
+    .nav-workshop-link {border-color:#c49758!important;font-weight:700!important}
+    .nav-workshop-link:visited {background:rgba(20,92,71,0.18)!important;border-color:#145c47!important}
     .alternate-title {font:500 clamp(1.02rem,2.1vw,1.5rem)/1.4 var(--font-serif,serif);letter-spacing:.02em}
     h1,h2,h3,h4,.alternate-title,.subhead-moss,.btn,.index-nav a {text-wrap:balance;line-break:strict}
     p,li,figcaption {text-wrap:pretty;line-break:strict}
@@ -960,7 +965,7 @@
   <script defer src="assets/museum/student-showcase.js?v=v06.3"></script>
 </head>
 <body>
-  <div class="language-bar"><button id="site-lang-toggle" class="btn btn-secondary site-lang-toggle" type="button" aria-label="Switch site language">English</button></div>
+  <div class="language-bar"><a id="return-ntu-workshop" class="btn workshop-return-btn" href="ntu1231/">← 返回台大工作坊</a><button id="site-lang-toggle" class="btn btn-secondary site-lang-toggle" type="button" aria-label="Switch site language">English</button></div>
   <main class="page-grid">
     <!-- HEADER / FOLIO COVER (Warm Jurassic Wilderness: ~80% fossil sea urchins hero, ~15% strata/ferns, ~5% subtle distant dinosaur silhouette) -->
     <header class="folio-header" id="top">
@@ -998,7 +1003,7 @@
           <a href="#ebook">電子書專區</a>
           <a href="#museum" aria-label="玩石家博石舘"><img class="nav-brand-logo" src="assets/museum/logo.png" alt="玩石家"><span id="museum-nav">博石舘</span></a>
           <a href="#classroom"><span id="classroom-nav">遠端教室</span></a>
-          <a href="ntu1231/" style="border-color:#5cd6b3; font-weight:700;">臺大AI科普教室</a>
+          <a href="ntu1231/" class="nav-workshop-link">返回台大工作坊</a>
         </nav>
       </div>
     </header>
@@ -2169,7 +2174,7 @@
       [`古海膽圖冊`, `Atlas of Fossil Sea Urchins of Taiwan`],
       [`古海膽演化特徵、解剖構造與臺灣 WSJE 館藏標本圖譜`, `Evolution, anatomy, and the WSJE fossil sea urchin collection from Taiwan`],
       [`本圖冊聚焦棘皮動物門海膽綱的骨骼構造與演化分異，結合臺灣各地層採集之 WSJE 系列海膽化石標本、影音播放清單與互動式電子書串接，供自然史研究與科普閱覽使用。`, `Explore the WSJE collection through interactive diagrams, six films and a digital atlas. Look for clues in the plates, pores and spines of fossil sea urchins from Taiwan.`],
-      [`演化分異`, `Evolution`], [`解剖圖譜`, `Anatomy`], [`館藏標本`, `Specimens`], [`影音專區`, `Films`], [`電子書專區`, `E-book`], [`臺大AI科普教室`, `NTU AI Science Classroom`],
+      [`演化分異`, `Evolution`], [`解剖圖譜`, `Anatomy`], [`館藏標本`, `Specimens`], [`影音專區`, `Films`], [`電子書專區`, `E-book`], [`← 返回台大工作坊`, `← Back to NTU Workshop`], [`返回台大工作坊`, `Back to NTU Workshop`], [`臺大AI科普教室`, `NTU AI Science Classroom`],
       [`臺灣古海膽圖錄`, `Atlas of Fossil Sea Urchins of Taiwan`],
       [`白堊紀末大滅絕存續`, `Survival through the end-Cretaceous extinction`],
       [`歪形海膽在新生代逐漸多樣化，許多種類能潛入砂泥中生活。`, `Irregular echinoids diversified in the Cenozoic, with many occupying burrowing niches in sand and mud.`],

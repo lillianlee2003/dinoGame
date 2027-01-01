@@ -1,123 +1,1385 @@
-<!doctype html><html data-edition="v04.8 FINAL R2" lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>古沙錢海膽・動起來｜臺大地質科學系工作坊</title><style>
-*{box-sizing:border-box}body{margin:0;font:clamp(17px,1.45vw,20px)/1.65 system-ui,'Microsoft JhengHei',sans-serif;background:#faf7ee;color:#112e3c}header,footer{background:#0d2231;color:#fff8e7}section,nav,.bar{width:min(1110px,92%);margin:auto}section{padding:2em 0;border-bottom:1px solid #c4ccc5}nav,.row,.bar{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}nav,.bar{padding:1em 0}nav strong{margin-right:auto;color:#91dfcd}
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>古沙錢海膽・動起來｜臺大地質科學系工作坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f1e6;
+      --surface: #fcfaf5;
+      --surface-soft: #efe8d8;
+      --ink: #17272e;
+      --ink-muted: #465860;
+      --border: #d7ccb8;
+      --border-strong: #9bb0b5;
 
-/* Unified high-contrast buttons & links (>= 4.5:1 across ALL states) */
-button,a,summary{font:inherit;cursor:pointer;font-weight:600}
-button,a,a:link,a:visited{border:1px solid #8eb3a9;display:inline-block;text-decoration:none;border-radius:7px;padding:.56em .9em;background:#e6f1ec;color:#0b3d3a}
-nav button,header a,header a:link,header a:visited,footer a,footer a:link,footer a:visited{background:#1b4557;color:#ffffff;border:1px solid #4d7b8c}
-button[aria-pressed=true],.gold,.gold:link,.gold:visited{background:#ffcf7a;color:#0e2230;border-color:#c98624}
-.primary,.primary:link,.primary:visited,button.copy{background:#0b5d51;color:#ffffff;border-color:#0b5d51}
-.gh-btn,.gh-btn:link,.gh-btn:visited{background:#1f3b4d;color:#ffffff;border:1px solid #72b3c4}
-a:hover,a:visited:hover,button:hover,a:focus-visible,button:focus-visible,a:active,button:active{background:#ffcf7a;color:#0e2230;border-color:#b8731e;outline:3px solid #db8937;outline-offset:2px}
-a.seen{box-shadow:inset 0 -4px #c97a26}
+      --museum-dark: #13252d;
+      --museum-dark-2: #1c3540;
+      --museum-cream: #f8f4ea;
+      --museum-mist: #c7d9de;
 
-.hero{display:grid;grid-template-columns:1.65fr 1fr;gap:3%;align-items:center;padding:2.2em 0;border:0}.hero img{width:100%;max-height:345px;object-fit:contain}.hero h1{font:700 clamp(31px,4.55vw,63px)/1.2 Georgia,'Microsoft JhengHei',serif;margin:0 0 .32em}.hero h2{color:#83e4d0;font-size:clamp(21px,2.3vw,32px);margin:0}.hero small{color:#ffda9b;font-size:1em}.hero p{margin:.75em 0}figure{margin:0;text-align:center}figcaption{color:#d3e4ea;font-size:.87em}h2{font-size:clamp(24px,2.5vw,34px);line-height:1.3;margin:0 0 .7em}h3{margin:.65em 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid a.card-link{padding:0;background:none;border:0;color:#0b3d3a}.grid a.card-link:hover{background:#ffcf7a;color:#0e2230;padding:4px;border-radius:10px}.grid img{display:block;width:100%;border-radius:10px;margin-bottom:10px}summary{padding:.7em .5em;color:#0b4d47}ol{padding-left:1.5em}li{margin:.4em 0}textarea{width:100%;resize:vertical;height:9em;padding:14px;font:18px/1.65 system-ui,'Microsoft JhengHei',sans-serif;color:#123243;border:2px solid #7d9e98;border-radius:6px;background:#ffffff}footer{padding:1em 0}#pages a{min-width:52px;padding:8px;text-align:center}html[lang=en] .zh,html[lang=zh-Hant] .en{display:none}a{overflow-wrap:anywhere}body{overflow-wrap:break-word}details{margin-top:.4em}#practice p{max-width:72ch}#status{margin-left:.7em}
-@media(max-width:720px){nav{font-size:16px}nav strong{width:100%}.hero,.grid{grid-template-columns:100%;gap:18px}.hero{padding:1em 0}.hero img{max-height:180px}section{padding:1.5em 0}a,button{min-height:44px}.hero h1{font-size:clamp(27px,8.7vw,43px)}}
-</style><style>
-#kits{clear:both;background:#10384a;color:white;border-radius:12px;padding:18px;margin:16px auto;max-width:1160px;text-align:left;box-sizing:border-box}
-#kits h2{font:700 21px/1.4 system-ui;color:white;border:0;margin:0 0 12px;padding:0}
-#kits div{display:grid;grid-template-columns:1fr 1.15fr .85fr;gap:10px}
-#kits a,#kits a:visited{display:flex;align-items:center;justify-content:center;text-align:center;color:#10384a;background:#ffda8a;border:0;border-radius:7px;margin:0;padding:14px 8px;font:700 17px/1.35 system-ui;text-decoration:none;box-sizing:border-box}
-#kits a:last-child{background:#d6f3e8}#kits a:hover,#kits a:focus{background:#fff;outline:3px solid #37b59f}
-#kits p{color:#f1f6f7;font-size:15px;line-height:1.5;margin:10px 0 0;overflow-wrap:anywhere}
-@media(max-width:850px){#kits div{grid-template-columns:1fr}#kits{padding:12px}#kits a{padding:11px 6px}}
-</style></head><style>html body :is(a[href],button,summary):not(:disabled):not([aria-pressed=true]){background:#143753!important;color:white!important;border-color:#40627a!important;text-shadow:none}
-html body :is(a[href],button,summary).done50:not(:disabled){background:#096344!important;color:white!important}
-html body .done50:after{content:"  ✓"!important;color:white!important;font-weight:800}
-html body :is(.chosen50,[aria-pressed=true],details[open]>summary,:focus-visible){outline:3px solid #cb7516!important;outline-offset:2px!important}
-html body :is(button[aria-pressed=true],a:hover,button:hover,summary:hover){background:#ffd688!important;color:#10293b!important}
-body a[href] :is(span,small,b,strong){color:inherit!important}body summary{padding:12px!important;border-radius:7px;margin:6px 0;cursor:pointer}
-#return50{position:sticky;top:3px;z-index:10;float:right;margin:6px}#reset50{display:block;margin:1rem auto}.feature50{display:block!important;font-weight:700;font-size:clamp(17px,2vw,21px);padding:.8em 1em!important;border-left:5px solid #efb04a!important;border-radius:9px;margin:14px 0;text-decoration:none;max-width:100%}
-.shotrefs{display:flex;flex-wrap:wrap;gap:8px}.shotrefs figure{width:min(270px,100%)}.shotrefs img{height:155px;object-fit:contain}.shotrefs figcaption{overflow-wrap:anywhere}.check50{border-left:4px solid #b77629;margin:14px 0;padding:0 15px}.check50 img{object-fit:contain;max-width:100%;max-height:290px}
-body .seen:not(.done50)::after{content:none!important}body a[href] img{object-fit:contain}body :is(a,button,summary){overflow-wrap:anywhere}#films{clear:both}
-</style><body><header id="top"><nav><strong><span class="zh">臺大地質科學系工作坊</span><span class="en">NTU Geosciences Workshop</span></strong><a class="gh-btn" href="https://lillianlee2003.github.io/dinoGame/ntu1231/" target="_blank" rel="noopener"><span class="zh">臺大工作坊正式教室</span><span class="en">NTU Classroom</span></a><a class="gh-btn" href="https://github.com/lillianlee2003/dinoGame" target="_blank" rel="noopener"><span class="zh">GitHub 專案</span><span class="en">GitHub Repo</span></a><button data-l="zh">中文</button><button data-l="en">English</button></nav>
-<div id="kits"><h2>學生教材下載　Student kits · v04.8 FINAL R2</h2><div><a download="NTU_1231_STUDENT_FINAL.zip" href="final/NTU_1231_STUDENT_FINAL.zip">下載中文學生完整教材 ZIP</a><a download="NTU_1231_EN_FINAL.zip" href="final/NTU_1231_EN_FINAL.zip">Download English Student Kit ZIP</a><a download="ntu-kit.zip" href="final/ntu-kit.zip">下載課前工具 KIT</a></div><p>完整教材擇一下載，解壓後開啟 START.html。兩包均含 KIT。<br>Choose one student ZIP, extract it and open START.html. Both include the tool kit.</p></div><section class="hero"><div><h1><span class="zh">古沙錢海膽・動起來</span><span class="en">Fossil Sand Dollars Alive</span></h1><h2 class="zh">Fossil Sand Dollars Alive</h2><small>From Book to Animation</small><p><span class="zh">2026 年 12 月 31 日　09:00–12:00</span><span class="en">December 31, 2026　9 am–noon</span></p><div><span class="zh">地質系館 R212 教室　請攜帶筆電</span><span class="en">Geosciences Building, R212 · Bring a laptop</span></div><p><span class="zh">演講 : 李蓮英</span><span class="en">Speaker: LilianLee</span></p><a class="feature50 internal" target="_self" href="lab/index.html#films"><span class="zh">兩部影片｜全鏡中英文提示詞與避坑指南</span><span class="en">Both films | Bilingual shot prompts and pitfalls</span></a><div class="row"><a href="#materials" class="gold"><span class="zh">開啟講義</span><span class="en">Get the slides</span></a><a href="#videos"><span class="zh">看示範影片</span><span class="en">Watch the films</span></a><a class="internal" href="lab/index.html#prompt"><span class="zh">8 秒試作與圖鑑</span><span class="en">8s practice &amp; guide</span></a><a href="#kit"><span class="zh">課前安裝</span><span class="en">Setup</span></a><a class="gh-btn" href="https://github.com/lillianlee2003/dinoGame" target="_blank" rel="noopener"><span class="zh">GitHub 專案 ↗</span><span class="en">GitHub (dinoGame) ↗</span></a></div></div><figure><img src="assets/wsje046.png" alt="WSJE046"><figcaption><span class="zh">WSJE046　曼氏星盾海膽・苗栗後龍</span><span class="en">WSJE046 · Mann’s sand dollar, Houlong</span></figcaption></figure></section></header>
-<main><section id="schedule"><h2><span class="zh">用八秒鐘，讓同學看見化石上的花</span><span class="en">Show a friend the flower in eight seconds</span></h2>
-<div><span class="zh">09:00–09:15　我的 AI 學習故事</span><span class="en">09:00–09:15　How I learned to use AI</span></div><div><span class="zh">09:15–09:30　觀看兩部影片</span><span class="en">09:15–09:30　Watch two short films</span></div><div><span class="zh">09:30–10:20　分鏡與科學查核</span><span class="en">09:30–10:20　Plan shots and check the science</span></div><div><span class="zh">10:20–10:30　休息</span><span class="en">10:20–10:30　Break</span></div><div><span class="zh">10:30–10:50　試寫提示詞</span><span class="en">10:30–10:50　Try a prompt</span></div><div><span class="zh">10:50–11:35　動手實作</span><span class="en">10:50–11:35　Make a film or podcast</span></div><div><span class="zh">11:35–12:00　作品交流</span><span class="en">11:35–12:00　Share your work</span></div></section>
-<section id="teacher"><h2><span class="zh">教師專區</span><span class="en">For instructors</span></h2><div class="row"><a class="primary" href="setup.html#teacher"><span class="zh">課前安裝與 AI Agent 設定指南</span><span class="en">Setup and AI agent permissions (Chinese)</span></a><a href="setup.html">學生提示詞</a><a href="setup.html?lang=en">Student setup · English</a></div></section><section id="materials"><span id="download"></span><h2><span class="zh">課堂講義</span><span class="en">Workshop slides</span></h2><p class="zh">下載後先解壓。Mac 用 Finder 選取 .pptx，以 PowerPoint 開啟。Windows 用檔案總管雙擊 .pptx。沒有 PowerPoint 可用線上預覽或 PDF。</p><p class="en">Extract the kit. On Mac, open the .pptx in PowerPoint from Finder. On Windows, double-click it in File Explorer. You can also use the online preview or PDF.</p><div class="grid"><article><h3>中文</h3><div class="row"><a class="primary internal" href="preview.html?lang=zh#s1">線上直接閱讀簡報</a><a href="final/zh.pdf" target="_blank" rel="noopener">直接閱讀 PDF</a><a href="final/zh.pptx" download>↓ 下載 PPTX</a><a href="final/zh.pdf" download>↓ 下載 PDF</a></div></article><article><h3>English</h3><div class="row"><a class="primary internal" href="preview.html?lang=en#s1">Read slides online</a><a href="final/en.pdf" target="_blank" rel="noopener">Read PDF</a><a href="final/en.pptx" download>↓ Download PPTX</a><a href="final/en.pdf" download>↓ Download PDF</a></div></article></div></section>
-<section id="videos"><h2><span class="zh">觀察水流，再找五瓣花紋</span><span class="en">Follow the water, then find the petals</span></h2><div class="grid"><a class="card-link" href="https://drive.google.com/file/d/1gC99qbus2XIInGMUPGyKrlrF0wAPm-XN/view" target="_blank" rel="noopener"><img src="assets/thumb_flow_b.jpg" alt="Flow"><span class="zh">▶ Google Flow 趣味動畫　2:53 ↗</span><span class="en">▶ Google Flow animation　2:53 ↗</span></a><a class="card-link" href="https://www.youtube.com/watch?v=4Pt4PbD_7Kw" target="_blank" rel="noopener"><img src="assets/thumb_astra_b.jpg" alt="Astra"><span class="zh">▶ 科學線稿與標本　YouTube ↗</span><span class="en">▶ Line drawings and fossils · YouTube ↗</span></a></div></section>
-<section id="book"><h2><span class="zh">回到原書找證據</span><span class="en">Check the atlas</span></h2><a class="primary" href="../ebook/index.html" target="_blank" rel="noopener"><span class="zh">開啟古海膽電子書 ↗</span><span class="en">Open the interactive atlas ↗</span></a><p><span class="zh">P10 對照三個視角，P11 放大觀察局部步帶孔對。</span><span class="en">Compare the three views on page 10. Count the pore pairs in the detail on page 11.</span></p><div class="row" id="pages"><a class="internal" href="read.html?p=1">P01</a> <a class="internal" href="read.html?p=2">P02</a> <a class="internal" href="read.html?p=3">P03</a> <a class="internal" href="read.html?p=4">P04</a> <a class="internal" href="read.html?p=5">P05</a> <a class="internal" href="read.html?p=6">P06</a> <a class="internal" href="read.html?p=7">P07</a> <a class="internal" href="read.html?p=8">P08</a> <a class="internal" href="read.html?p=9">P09</a> <a class="internal" href="read.html?p=10">P10</a> <a class="internal" href="read.html?p=11">P11</a></div></section>
-<section id="comic"><h2><span class="zh">標本、論文與漫畫</span><span class="en">Specimens, a paper and two comics</span></h2><p><span class="zh">比對 WSJE046 的殼緣與月孔。漫畫保留 AI 原稿，請用原圖查核。</span><span class="en">Check the edge and openings of WSJE046. Look for errors in the original AI comics.</span></p><div class="row"><a href="assets/WSJE046_曼氏星盾海膽_反口面.png" target="_blank" rel="noopener"><span class="zh">反口面</span><span class="en">Top</span></a><a href="assets/WSJE046_曼氏星盾海膽_口面.png" target="_blank" rel="noopener"><span class="zh">口面</span><span class="en">Underside</span></a><a href="assets/WSJE046_曼氏星盾海膽_側面.png" target="_blank" rel="noopener"><span class="zh">側面</span><span class="en">Side</span></a><a href="assets/paper.pdf" target="_blank" rel="noopener"><span class="zh">祿豐龍論文 PDF</span><span class="en">Lufengosaurus paper</span></a><a href="https://doi.org/10.1038/s41598-024-70981-8" target="_blank" rel="noopener">DOI ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11366746/pdf/" target="_blank" rel="noopener">PMC ↗</a><a href="assets/comic-a.pdf" target="_blank" rel="noopener"><span class="zh">漫畫上冊</span><span class="en">Comic A</span></a><a href="assets/comic-b.pdf" target="_blank" rel="noopener"><span class="zh">漫畫下冊</span><span class="en">Comic B</span></a></div></section>
-<section><h2><span class="zh">從標本到分鏡</span><span class="en">From fossil to storyboard</span></h2><div class="row"><a class="internal" href="lab/index.html#assets"><span class="zh">原圖與去背</span><span class="en">Source files</span></a><a class="internal" href="lab/index.html#flow"><span class="zh">Flow 逐鏡</span><span class="en">Flow shots</span></a><a class="internal" href="lab/index.html#astra"><span class="zh">Astra 逐鏡</span><span class="en">Astra shots</span></a><a class="internal" href="lab/index.html#keys"><span class="zh">關鍵字</span><span class="en">Keywords</span></a></div></section>
-<section id="practice"><h2><span class="zh">讓鏡頭動，化石保持原樣</span><span class="en">Move the camera, keep the fossil intact</span></h2><p><span class="zh">上傳 WSJE046 反口面照片到 Google Flow，再複製英文提示詞。沒有額度可直接使用照片剪輯。</span><span class="en">Upload the top view of WSJE046 to Google Flow and copy the prompt. Without credits, edit the photo directly.</span></p><div id="prompts"><textarea readonly id="flow" aria-label="Google Flow">Create an 8-second landscape (16:9) shot of the fossil in the reference photo. Preserve the outline and the relative positions of all five openings. Push in slowly toward the center. Keep the entire fossil in frame. Use soft side lighting. Add no text, extra holes, or narration.</textarea><button class="copy" data-id="flow"><span class="zh">複製英文提示詞</span><span class="en">Copy prompt</span></button><span role="status"></span><details open><summary><span class="zh">中文對照</span><span class="en">Chinese translation</span></summary>依參考照拍攝化石，橫式 16:9，長度 8 秒。保持殼緣形狀和五個開孔的相對位置。向中心緩慢推近，讓整件標本留在畫面裡。採柔和側光，不加文字、額外孔洞或旁白。</details></div>
-<h3><span class="zh">45 分鐘實作</span><span class="en">45 minutes of practice</span></h3><p><span class="zh">選圖 5 分鐘、分鏡 10 分鐘、剪輯 20 分鐘、核對及分享 10 分鐘。橫式 16:9，先看全貌 2 秒、推近 4 秒、停格 2 秒。也可錄 30 秒 Podcast。</span><span class="en">Choose a photo (5 min), plan (10), edit (20) and check (10). Show the whole fossil for 2 seconds, move closer for 4 and hold for 2. Use 16:9 or record a 30-second podcast.</span></p>
-<div class="row"><a href="assets/eight.mp4" target="_blank" rel="noopener"><span class="zh">無聲示範</span><span class="en">Silent example</span></a><a href="final/worksheet.pdf" target="_blank" rel="noopener"><span class="zh">三格分鏡練習</span><span class="en">Worksheet (Chinese)</span></a><a href="final/Fieldwork.pdf" target="_blank" rel="noopener">English guide</a><a href="#kits">↑ 學生教材下載 / Student kits</a></div>
-<details id="kit"><summary><span class="zh">學生課前準備</span><span class="en">Before class</span></summary><div class="row"><a class="primary" href="setup.html"><span>Windows / Mac · 中文提示詞</span></a><a href="setup.html?lang=en">Copy setup prompt</a><a href="final/narrated.mp4">15 分鐘備案 · Sample MP4</a></div></details></section>
-<section><h2><span class="zh">放映前，先找出哪裡變了</span><span class="en">What changed in the animation?</span></h2><div class="grid"><a class="card-link internal" href="lab/index.html#c1"><img loading="lazy" src="lab/s09.jpg" alt=""><span class="zh">裁切與孔對</span><span class="en">Edges and pore pairs</span></a><a class="card-link internal" href="lab/index.html#c3"><img loading="lazy" src="lab/s12.jpg" alt=""><span class="zh">輪廓與水流</span><span class="en">Outlines and water flow</span></a></div><div class="row"><a class="internal" href="lab/index.html#cases"><span class="zh">十大案例</span><span class="en">Ten cases</span></a><a class="internal" href="lab/index.html#process"><span class="zh">製作歷程</span><span class="en">Making the film</span></a><a class="internal" href="lab/index.html#links"><span class="zh">講義與資源</span><span class="en">Resources</span></a></div></section>
-<section id="submit"><h2><span class="zh">分享你的作品</span><span class="en">Share your work</span></h2><p><span class="zh">上傳 8 秒 MP4 或 30 秒錄音，繳交可檢視連結。無網路時先和同桌分享。</span><span class="en">Submit a viewable link to your 8-second MP4 or 30-second recording. Offline, share with a partner first.</span></p><div class="row"><a class="primary" href="https://docs.google.com/forms/d/e/1FAIpQLSff3b8FklqBFwvDzTd4yULBCpidUmmeMjLAE8rCyk0wsoIN3g/viewform" target="_blank" rel="noopener"><span class="zh">開啟繳交表單 ↗</span><span class="en">Submit your work ↗</span></a><a href="../古海膽圖冊.html#classroom" target="_blank" rel="noopener"><span class="zh">Google Meet 遠端教室 ↗</span><span class="en">Join via Google Meet ↗</span></a><a class="gh-btn" href="https://github.com/lillianlee2003/dinoGame" target="_blank" rel="noopener"><span class="zh">GitHub 專案 (dinoGame) ↗</span><span class="en">GitHub Project (dinoGame) ↗</span></a><a class="primary" href="https://lillianlee2003.github.io/dinoGame/ntu1231/" target="_blank" rel="noopener"><span class="zh">臺大工作坊正式教室 ↗</span><span class="en">NTU Workshop Classroom ↗</span></a></div><div class="row" style="margin-top:10px"><a class="internal" href="lab/index.html#submit"><span class="zh">作品繳交與回信</span><span class="en">Submission &amp; feedback</span></a><a class="internal" href="lab/index.html#meet"><span class="zh">Meet 加入步驟</span><span class="en">Meet instructions</span></a><a href="#materials"><span class="zh">回講義下載</span><span class="en">Slides &amp; downloads</span></a></div></section></main>
-<footer><div class="bar">玩石家　／　WSJE <a href="https://github.com/lillianlee2003/dinoGame" target="_blank" rel="noopener">GitHub ↗</a> <a href="https://lillianlee2003.github.io/dinoGame/ntu1231/" target="_blank" rel="noopener"><span class="zh">正式教室 ↗</span><span class="en">Classroom ↗</span></a> <a href="#top"><span class="zh">回頁首</span><span class="en">Back to top</span></a></div></footer>
-<script>
-const one=s=>document.querySelector(s),setup=one('#setup');
-const STATE_KEY='ntu-state:'+location.pathname;
-function saveState(){
-  try{
-    const open=Array.from(document.querySelectorAll('details'),x=>x.open);
-    sessionStorage.setItem(STATE_KEY,JSON.stringify({y:scrollY,open}));
-  }catch{}
-}
-function restoreState(){
-  try{
-    const raw=sessionStorage.getItem(STATE_KEY);
-    if(!raw)return;
-    const st=JSON.parse(raw);
-    if(Array.isArray(st.open)){
-      document.querySelectorAll('details').forEach((d,i)=>{if(i<st.open.length)d.open=Boolean(st.open[i])});
+      --accent-teal: #14534a;
+      --accent-teal-hover: #0e3f38;
+      --accent-gold: #f0c46c;
+      --accent-gold-dark: #9c6216;
+      --accent-gold-hover: #fad587;
+
+      --visited-bg: #145c47;
+      --visited-ink: #ffffff;
+      --visited-soft-bg: #e3f2ec;
+      --visited-soft-ink: #0d4736;
+      --visited-border: #145c47;
+
+      --focus-ring: #c87619;
+      --radius: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 10px rgba(19, 37, 45, 0.06);
+      --shadow-md: 0 10px 28px rgba(19, 37, 45, 0.10);
+
+      --font-serif: 'Noto Serif TC', Georgia, 'Songti TC', serif;
+      --font-sans: 'Noto Sans TC', system-ui, -apple-system, 'Microsoft JhengHei', sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    if(!location.hash&&typeof st.y==='number'){
-      requestAnimationFrame(()=>scrollTo(0,st.y));
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: clamp(16px, 1.1vw + 13px, 18px);
+      line-height: 1.7;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
     }
-  }catch{}
-}
-function lang(l){document.documentElement.lang=l==='en'?'en':'zh-Hant';document.title=l==='en'?'Fossil Sand Dollars Alive • NTU':'古沙錢海膽・動起來｜臺大地質科學系工作坊';document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('ntu-language',l);localStorage.setItem('urchinAtlasLang',l);sessionStorage.setItem('urchinAtlasLang',l)}catch{}}
-document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>lang(b.dataset.l));try{lang(localStorage.getItem('ntu-language')==='en'?'en':'zh')}catch{lang('zh')}
-document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const t=one('#'+b.dataset.id);t.select();try{await navigator.clipboard.writeText(t.value);b.nextElementSibling.textContent=' ✓'}catch{b.nextElementSibling.textContent='Ctrl + C'}})
-document.querySelectorAll('a.internal').forEach(el=>{
-  el.addEventListener('click',e=>{
-    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    saveState();
-    const u=new URL(el.getAttribute('href'),location.href);
-    const curLang=document.documentElement.lang==='en'?'en':'zh';
-    if(!u.searchParams.has('lang')&&(u.pathname.endsWith('preview.html')||u.pathname.endsWith('lab/index.html')))u.searchParams.set('lang',curLang);
-    u.searchParams.set('from',location.href.split('#')[0]);
-    u.searchParams.set('from',location.href);el.setAttribute('href',u.href);
-  });
-});
-function hash(){if(location.hash==='#kit')one('#kit').open=true}onhashchange=hash;hash();
-restoreState();
-window.addEventListener('pagehide',saveState);
-</script><script src="visited.js"></script><script>(()=>{
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='ntu-final-1231',lang=()=>document.documentElement.lang==='en',page=location.pathname, isLab=!!$('#cases'),offline=location.protocol==='file:',ref=new URLSearchParams(location.search).get('from');
-let marks={},current='',home=offline?'../00_開始使用.html':'../index.html';
-function read(){try{marks=JSON.parse(localStorage.getItem(key)||'{}')}catch{}}
-function save(){try{localStorage.setItem(key,JSON.stringify(marks))}catch{}}
-function id(el){if(el.matches('a')){let u=new URL(el.href);u.searchParams.delete('from');return u.href}if(el.matches('summary'))return page+'@'+all('summary').indexOf(el);return page+'~'+all('button').indexOf(el)+'-'+(el.closest('section')?.id||'')}
-function paint(){all('a[href],summary,button').forEach(el=>{if(el.id==='clear'||el.id==='reset50')return;let k=id(el);el.classList.toggle('done50',!!marks[k]);el.classList.toggle('chosen50',k===current)})}
-function store(){try{sessionStorage.setItem('resume50:'+location.href,JSON.stringify([scrollY,all('details').map(d=>d.open),current]))}catch{}}
-function resume(){try{const k='resume50:'+location.href,a=JSON.parse(sessionStorage.getItem(k));if(!a)return;sessionStorage.removeItem(k);all('details').forEach((d,j)=>d.open=!!a[1][j]);current=a[2];paint();requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,a[0]))) }catch{}}
-function valid(u){try{let x=new URL(u);return x.origin===location.origin&&x.protocol===location.protocol&&(!offline||x.pathname.startsWith(new URL('../',location.href).pathname))}catch{return false}}
-function back(){if(ref&&valid(ref)){location.assign(ref);return}if(offline&&isLab){location.href=home;return}location.href=isLab?'../index.html':'index.html'}
-if(isLab){
- window.goBack=back
- const prior=document.createElement('button');prior.id='return50';prior.textContent=lang()?'← Back':'← 返回';prior.onclick=back;document.body.prepend(prior)
-}
-const add=$('#clear')||document.createElement('button');if(!add.id){add.id='reset50';add.textContent='重置紀錄 / Reset';document.body.appendChild(add)}
-add.addEventListener('click',()=>{marks={};current='';save();try{sessionStorage.removeItem('ntuVisited4')}catch{};all('.seen').forEach(x=>x.classList.remove('seen'));paint()})
-document.addEventListener('click',ev=>{
- const el=ev.target.closest('a[href],button,summary');if(!el||el===add)return
- if(el.matches('#backBtn,#backHome,#back')&&ref&&!valid(ref)){ev.preventDefault();back();return}
- if(el.matches('a[href]')&&!el.hasAttribute('download')){
-  let u=new URL(el.href);
-  if(!['https:','http:','file:'].includes(u.protocol)){ev.preventDefault();return}
-  if(u.origin!==location.origin){el.target='_blank';el.rel='noopener'}
-  else if(u.pathname!==page&&/\/(lab\/(index.html)?|preview.html|slides_viewer.html|prompt.html|read.html)$/.test(u.pathname)&&!el.matches('#backBtn,#backHome,#back')){
-    u.searchParams.set('from',location.href);el.href=u.href;el.target='_self'
-  }
- }
- if(!el.matches('[data-l],[data-deck],#prev,#next,#fs,#return50')&&!el.onclick?.toString().includes('flip()')){current=id(el);marks[current]=1;save();paint()}
- if(el.matches('a[href]')){store();if(el.href.startsWith('http')&&offline){el.target='_blank';el.rel='noopener'}}
- setTimeout(paint,50)
-},true)
-read();paint();window.addEventListener('pageshow',resume);window.addEventListener('storage',()=>{read();paint()});window.addEventListener('hashchange',()=>setTimeout(paint,40))
-new MutationObserver(()=>paint()).observe(document.body,{childList:true,subtree:true})
-})();
-</script></body></html>
+
+    html[lang="en"] .zh,
+    html[lang="zh-Hant"] .en { display: none !important; }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+
+    .container {
+      width: min(1120px, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    /* ── Top Navigation Bar ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(19, 37, 45, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(240, 196, 108, 0.22);
+      color: var(--museum-cream);
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 0.75rem 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--museum-cream);
+      min-width: 0;
+    }
+    .brand img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.03em;
+      color: var(--museum-cream);
+    }
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--museum-mist);
+      letter-spacing: 0.04em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--museum-cream);
+      padding: 0.36rem 0.75rem;
+      border-radius: 6px;
+      font: 600 0.88rem/1.2 var(--font-sans);
+      cursor: pointer;
+      min-height: 36px;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--museum-cream);
+      color: var(--museum-dark);
+    }
+    .lang-switch button:hover:not([aria-pressed="true"]) {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* ── Unified High-Contrast Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.58rem 1.1rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: 600 0.95rem/1.35 var(--font-sans);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 140ms ease, background 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+      text-align: center;
+      max-width: 100%;
+    }
+    .btn:hover {
+      background: #fff9ec;
+      border-color: var(--accent-gold-dark);
+      color: var(--museum-dark);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn:focus-visible,
+    button:focus-visible,
+    summary:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-teal-hover);
+      border-color: var(--accent-teal-hover);
+      color: #ffffff;
+    }
+
+    .btn-main-site {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: var(--museum-dark);
+      font-weight: 700;
+    }
+    .btn-main-site:hover {
+      background: var(--accent-gold-hover);
+      border-color: var(--accent-gold-hover);
+      color: var(--museum-dark);
+    }
+
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(248, 244, 234, 0.36);
+      color: var(--museum-cream);
+    }
+    .btn-ghost-dark:hover {
+      background: var(--museum-cream);
+      border-color: var(--museum-cream);
+      color: var(--museum-dark);
+    }
+
+    /* High-contrast Visited State */
+    .btn.is-visited {
+      background: var(--visited-soft-bg);
+      border-color: var(--visited-border);
+      color: var(--visited-soft-ink);
+    }
+    .btn-primary.is-visited,
+    .btn-ghost-dark.is-visited {
+      background: var(--visited-bg);
+      border-color: #79d4b6;
+      color: var(--visited-ink);
+    }
+    .btn-main-site.is-visited {
+      background: var(--accent-gold);
+      border-color: #ffffff;
+      color: var(--museum-dark);
+      box-shadow: inset 0 -3px 0 var(--visited-bg);
+    }
+    .btn.is-visited::after {
+      content: "✓";
+      font-weight: 800;
+      margin-left: 0.2rem;
+    }
+    .media-card.is-visited .card-badge::after,
+    .specimen-card.is-visited figcaption::after,
+    .page-chip.is-visited::after {
+      content: " ✓";
+      font-weight: 800;
+    }
+    .page-chip.is-visited {
+      background: var(--visited-bg);
+      border-color: var(--visited-bg);
+      color: #ffffff;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    /* ── Exhibition Hero ── */
+    .hero-band {
+      background:
+        radial-gradient(circle at 78% 45%, rgba(240, 196, 108, 0.14), transparent 48%),
+        linear-gradient(155deg, var(--museum-dark) 0%, #1a343f 100%);
+      color: var(--museum-cream);
+      padding: clamp(2.5rem, 5vw, 4.2rem) 0;
+      border-bottom: 3px solid var(--accent-gold);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: clamp(1.8rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin: 0 0 0.7rem;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.2vw, 3.45rem);
+      line-height: 1.18;
+      margin: 0 0 0.5rem;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+      font-weight: 500;
+      color: #a9e2d4;
+      margin: 0 0 1.2rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.4rem;
+      margin: 0 0 1.6rem;
+      padding: 0.9rem 0;
+      border-top: 1px solid rgba(248, 244, 234, 0.18);
+      border-bottom: 1px solid rgba(248, 244, 234, 0.18);
+      font-size: 0.95rem;
+      color: var(--museum-mist);
+    }
+    .hero-meta span strong {
+      color: var(--museum-cream);
+      font-weight: 600;
+    }
+    .hero-pedestal {
+      margin: 0;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(240, 196, 108, 0.28);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.2rem, 2.5vw, 2rem);
+      text-align: center;
+    }
+    .hero-pedestal img {
+      margin: 0 auto 1rem;
+      max-height: 310px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.38));
+    }
+    .hero-pedestal figcaption {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--museum-mist);
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Main Exhibition Sections ── */
+    main { padding: 1rem 0 3.5rem; }
+    .section {
+      padding: clamp(2.4rem, 4.5vw, 3.6rem) 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 88px;
+    }
+    .section:last-of-type { border-bottom: 0; }
+    .section-head {
+      margin-bottom: 1.6rem;
+      max-width: 72ch;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent-gold-dark);
+      margin: 0 0 0.35rem;
+      font-weight: 500;
+    }
+    .section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+      line-height: 1.3;
+      margin: 0 0 0.5rem;
+      color: var(--ink);
+    }
+    .section-lead {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    /* ── Media / Video Exhibition Cards ── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .media-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+    .media-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-gold-dark);
+    }
+    .media-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--museum-dark);
+      overflow: hidden;
+    }
+    .media-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 320ms ease;
+    }
+    .media-card:hover .media-thumb img {
+      transform: scale(1.03);
+    }
+    .play-pill {
+      position: absolute;
+      right: 0.85rem;
+      bottom: 0.85rem;
+      background: rgba(19, 37, 45, 0.90);
+      color: var(--accent-gold);
+      border: 1px solid rgba(240, 196, 108, 0.55);
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+      font: 600 0.82rem/1.2 var(--font-mono);
+      letter-spacing: 0.04em;
+    }
+    .media-body {
+      padding: 1.25rem 1.35rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+    .card-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-teal);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .media-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      margin: 0;
+      color: var(--ink);
+    }
+    .media-body p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* ── Clean Content Cards ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      margin: 0 0 0.85rem;
+      color: var(--ink);
+    }
+    .card p {
+      margin: 0 0 1rem;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ── Specimen Plate Showcase ── */
+    .specimen-card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .specimen-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold-dark);
+      box-shadow: var(--shadow-md);
+    }
+    .specimen-frame {
+      background: var(--surface-soft);
+      border-radius: var(--radius);
+      padding: 1rem;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+    .specimen-frame img {
+      max-height: 162px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .specimen-card figcaption {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .specimen-card small {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* ── Atlas Page Index Chips ── */
+    .page-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.9rem;
+    }
+    .page-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 52px;
+      min-height: 40px;
+      padding: 0.35rem 0.65rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font: 600 0.88rem/1 var(--font-mono);
+      text-decoration: none;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .page-chip:hover {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #ffffff;
+    }
+
+    /* ── Prompt Box ── */
+    .prompt-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .prompt-box textarea {
+      width: 100%;
+      min-height: 132px;
+      padding: 1rem 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background: #fffdf9;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      resize: vertical;
+      margin-bottom: 0.85rem;
+    }
+    .copy-status {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      margin-left: 0.5rem;
+    }
+    details.note-drawer {
+      margin-top: 1rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.25rem 1rem 0.85rem;
+    }
+    details.note-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0.65rem 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.note-drawer summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      color: var(--accent-teal);
+    }
+    details.note-drawer[open] summary::after {
+      content: "−";
+    }
+    details.note-drawer p {
+      margin: 0.35rem 0 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ── Timetable ── */
+    .timetable {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .timetable li {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 0.75rem;
+      padding: 0.62rem 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      align-items: baseline;
+    }
+    .timetable time {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+    }
+
+    /* ── Downloads Panel ── */
+    .download-grid {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .download-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.95rem 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .download-item strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .download-item small {
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+    }
+
+    .sub-block { margin-top: 1.5rem; }
+    .sub-block-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      margin: 0 0 0.75rem;
+      color: var(--ink);
+    }
+    .hint-note {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-top: 0.85rem;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      background: var(--museum-dark);
+      color: var(--museum-mist);
+      padding: 2.2rem 0;
+      border-top: 3px solid var(--accent-gold);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--museum-cream);
+    }
+    .footer-brand img {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .btn-reset-subtle {
+      background: transparent;
+      border: 1px solid rgba(248, 244, 234, 0.28);
+      color: var(--museum-mist);
+      min-height: 40px;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font: 500 0.86rem/1.2 var(--font-sans);
+      cursor: pointer;
+    }
+    .btn-reset-subtle:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .hero-pedestal img { max-height: 230px; }
+    }
+    @media (max-width: 600px) {
+      .container { width: calc(100% - 1.5rem); }
+      .topbar-inner { gap: 0.6rem; }
+      .topbar-actions { width: 100%; justify-content: space-between; }
+      .btn-main-site { flex: 1 1 auto; font-size: 0.88rem; padding: 0.5rem 0.75rem; }
+      .eyebrow { letter-spacing: 0.08em; }
+      .timetable li { grid-template-columns: 1fr; gap: 0.15rem; }
+      .specimen-frame { height: 165px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Museum Top Navigation -->
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="../assets/museum/logo.png" alt="玩石家">
+        <span class="brand-text">
+          <span class="brand-title"><span class="zh">玩石家・臺大地質科學系工作坊</span><span class="en">WSJE · NTU Geosciences Workshop</span></span>
+          <span class="brand-sub"><span class="zh">臺灣古海膽科普教學展覽</span><span class="en">Fossil Sea Urchin Science Exhibition</span></span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <a id="main-site-btn" class="btn btn-main-site" href="../古海膽圖冊.html">
+          <span class="zh">玩石家｜臺灣古海膽主網站</span>
+          <span class="en">WSJE | Fossil Sea Urchins Atlas</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="語言切換">
+          <button type="button" data-l="zh" aria-pressed="true">中文</button>
+          <button type="button" data-l="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Exhibition Stage -->
+  <section class="hero-band" aria-label="工作坊主視覺">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">NTU GEOSCIENCES · FOSSIL SCIENCE WORKSHOP</p>
+        <h1 class="hero-title">
+          <span class="zh">古沙錢海膽・動起來</span>
+          <span class="en">Fossil Sand Dollars Alive</span>
+        </h1>
+        <p class="hero-subtitle">
+          <span class="zh">Fossil Sand Dollars Alive — 從古生物圖譜到動態科學影像</span>
+          <span class="en">From Scientific Atlas to Moving Fossil Imagery</span>
+        </p>
+        <div class="hero-meta">
+          <span><strong class="zh">時間</strong><strong class="en">Date</strong>　<span class="zh">2026 年 12 月 31 日 09:00–12:00</span><span class="en">December 31, 2026 · 09:00–12:00</span></span>
+          <span><strong class="zh">地點</strong><strong class="en">Venue</strong>　<span class="zh">臺大地質系館 R212</span><span class="en">Geosciences Building R212</span></span>
+          <span><strong class="zh">演講</strong><strong class="en">Speaker</strong>　<span class="zh">李蓮英</span><span class="en">Lilian Lee</span></span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-main-site" href="#videos">
+            <span class="zh">觀看科普影片</span>
+            <span class="en">Watch the Films</span>
+          </a>
+          <a class="btn btn-ghost-dark" href="#materials">
+            <span class="zh">正式授課簡報</span>
+            <span class="en">Workshop Slides</span>
+          </a>
+          <a class="btn btn-ghost-dark" href="#kits">
+            <span class="zh">教材下載與實作</span>
+            <span class="en">Kits &amp; Practice</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-pedestal">
+        <img src="assets/wsje046.png" alt="WSJE046 曼氏星盾海膽標本">
+        <figcaption>
+          <span class="zh">WSJE046　曼氏星盾海膽・苗栗後龍</span>
+          <span class="en">WSJE046 · Astriclypeus mannii, Houlong, Miaoli</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <main>
+    <!-- 科普影片比較 -->
+    <section class="section" id="videos">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">SCIENCE FILMS</p>
+          <h2>
+            <span class="zh">科普影片比較</span>
+            <span class="en">Science Film Comparison</span>
+          </h2>
+          <p class="section-lead">
+            <span class="zh">從兩部風格互補的短片出發：先觀察砂底水流與動態生態，再對照原書線稿與真實標本，辨識五瓣步帶花紋與月孔構造。</span>
+            <span class="en">Compare two complementary approaches: follow the seabed water flow first, then examine scientific line drawings alongside real fossil specimens.</span>
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <a class="media-card" href="https://drive.google.com/file/d/1gC99qbus2XIInGMUPGyKrlrF0wAPm-XN/view" target="_blank" rel="noopener">
+            <div class="media-thumb">
+              <img src="assets/thumb_flow_b.jpg" alt="Google Flow 趣味動畫劇照">
+              <span class="play-pill">02:53</span>
+            </div>
+            <div class="media-body">
+              <span class="card-badge"><span class="zh">動態生態演繹</span><span class="en">Animated Ecology</span></span>
+              <h3><span class="zh">Google Flow 趣味動畫</span><span class="en">Google Flow Animation</span></h3>
+              <p><span class="zh">以生動的水流與海底棲息畫面呈現沙錢海膽如何濾食與潛砂，適合開啟觀察與提問。</span><span class="en">Illustrates seabed currents and sand-burrowing motion to spark observation and discussion.</span></p>
+            </div>
+          </a>
+
+          <a class="media-card" href="https://www.youtube.com/watch?v=4Pt4PbD_7Kw" target="_blank" rel="noopener">
+            <div class="media-thumb">
+              <img src="assets/thumb_astra_b.jpg" alt="科學線稿與標本影片劇照">
+              <span class="play-pill">YouTube</span>
+            </div>
+            <div class="media-body">
+              <span class="card-badge"><span class="zh">解剖構造對照</span><span class="en">Anatomical Fidelity</span></span>
+              <h3><span class="zh">科學線稿與標本解析</span><span class="en">Line Drawings &amp; Fossil Specimens</span></h3>
+              <p><span class="zh">緊扣原書精繪線稿與臺灣館藏標本，清楚解析五輻對稱、步帶孔對與月孔功能。</span><span class="en">Pairs archival line illustrations with Taiwanese specimens to explain petals, pore pairs, and lunules.</span></p>
+            </div>
+          </a>
+        </div>
+
+        <div class="sub-block btn-row">
+          <a class="btn btn-primary internal" href="lab/index.html#films">
+            <span class="zh">兩部影片全鏡提示詞與科學避坑指南</span>
+            <span class="en">Bilingual Shot Prompts &amp; Scientific Pitfalls</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 正式授課簡報 -->
+    <section class="section" id="materials">
+      <div class="container">
+        <span id="download"></span>
+        <div class="section-head">
+          <p class="section-kicker">WORKSHOP SLIDES</p>
+          <h2>
+            <span class="zh">正式授課簡報</span>
+            <span class="en">Workshop Slides</span>
+          </h2>
+          <p class="section-lead">
+            <span class="zh">支援線上逐頁瀏覽，亦可下載 PowerPoint 或 PDF 離線閱讀。</span>
+            <span class="en">Browse slide-by-slide online or download PowerPoint and PDF versions for offline study.</span>
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3><span class="zh">中文簡報</span><span class="en">Chinese Edition</span></h3>
+            <div class="btn-row">
+              <a class="btn btn-primary internal" href="preview.html?lang=zh#s1">線上閱讀簡報</a>
+              <a class="btn" href="final/zh.pdf" target="_blank" rel="noopener">線上閱讀 PDF</a>
+              <a class="btn" href="final/zh.pptx" download>下載 PPTX</a>
+              <a class="btn" href="final/zh.pdf" download>下載 PDF</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>English Slides</h3>
+            <div class="btn-row">
+              <a class="btn btn-primary internal" href="preview.html?lang=en#s1">Read Slides Online</a>
+              <a class="btn" href="final/en.pdf" target="_blank" rel="noopener">Read PDF</a>
+              <a class="btn" href="final/en.pptx" download>Download PPTX</a>
+              <a class="btn" href="final/en.pdf" download>Download PDF</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="hint-note">
+          <span class="zh">開啟提示：下載 .pptx 後，Mac 可於 Finder 選取並以 PowerPoint 開啟，Windows 直接雙擊開啟；若未安裝簡報軟體，請使用上方「線上閱讀簡報」或 PDF。</span>
+          <span class="en">Tip: Open downloaded .pptx files in PowerPoint on Mac or Windows, or use the online slide viewer and PDF links above.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 原書圖譜與標本查核 -->
+    <section class="section" id="book">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">SPECIMENS &amp; ATLAS</p>
+          <h2>
+            <span class="zh">原書圖譜與標本查核</span>
+            <span class="en">Specimens, Atlas &amp; Evidence</span>
+          </h2>
+          <p class="section-lead">
+            <span class="zh">科學影像創作的起點是回到實物與原書。比對 WSJE046 曼氏星盾海膽三個視角的殼緣與月孔，並對照原書第 10、11 頁細節。</span>
+            <span class="en">Every scientific animation begins with real evidence. Inspect three views of specimen WSJE046 alongside pages 10–11 of the original atlas.</span>
+          </p>
+        </div>
+
+        <div class="grid-3" id="comic">
+          <a class="specimen-card" href="assets/WSJE046_曼氏星盾海膽_反口面.png" target="_blank" rel="noopener">
+            <div class="specimen-frame">
+              <img loading="lazy" src="assets/WSJE046_曼氏星盾海膽_反口面.png" alt="WSJE046 反口面">
+            </div>
+            <figcaption>
+              <span class="zh">反口面（頂視）</span><span class="en">Aboral View (Top)</span>
+              <small><span class="zh">觀察五瓣步帶花紋與五個透孔</span><span class="en">Five petaloid ambulacra &amp; lunules</span></small>
+            </figcaption>
+          </a>
+
+          <a class="specimen-card" href="assets/WSJE046_曼氏星盾海膽_口面.png" target="_blank" rel="noopener">
+            <div class="specimen-frame">
+              <img loading="lazy" src="assets/WSJE046_曼氏星盾海膽_口面.png" alt="WSJE046 口面">
+            </div>
+            <figcaption>
+              <span class="zh">口面（底視）</span><span class="en">Oral View (Underside)</span>
+              <small><span class="zh">觀察中央口圍與放射狀食物溝</span><span class="en">Central peristome &amp; food grooves</span></small>
+            </figcaption>
+          </a>
+
+          <a class="specimen-card" href="assets/WSJE046_曼氏星盾海膽_側面.png" target="_blank" rel="noopener">
+            <div class="specimen-frame">
+              <img loading="lazy" src="assets/WSJE046_曼氏星盾海膽_側面.png" alt="WSJE046 側面">
+            </div>
+            <figcaption>
+              <span class="zh">側面輪廓</span><span class="en">Lateral Profile</span>
+              <small><span class="zh">觀察扁平流線型抗流體殼</span><span class="en">Low hydrodynamic test profile</span></small>
+            </figcaption>
+          </a>
+        </div>
+
+        <div class="sub-block grid-2">
+          <div class="card">
+            <h3><span class="zh">原書圖譜選頁</span><span class="en">Original Atlas Pages</span></h3>
+            <p><span class="zh">P10 對照三個視角，P11 放大觀察局部步帶孔對。亦可開啟完整互動電子書檢索全冊。</span><span class="en">Compare three views on page 10 and examine pore pairs on page 11, or browse the complete interactive atlas.</span></p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="../ebook/index.html" target="_blank" rel="noopener">
+                <span class="zh">開啟古海膽互動電子書</span>
+                <span class="en">Open Interactive Atlas</span>
+              </a>
+            </div>
+            <div class="page-strip" id="pages" aria-label="原書選頁">
+              <a class="page-chip internal" href="read.html?p=1">P01</a>
+              <a class="page-chip internal" href="read.html?p=2">P02</a>
+              <a class="page-chip internal" href="read.html?p=3">P03</a>
+              <a class="page-chip internal" href="read.html?p=4">P04</a>
+              <a class="page-chip internal" href="read.html?p=5">P05</a>
+              <a class="page-chip internal" href="read.html?p=6">P06</a>
+              <a class="page-chip internal" href="read.html?p=7">P07</a>
+              <a class="page-chip internal" href="read.html?p=8">P08</a>
+              <a class="page-chip internal" href="read.html?p=9">P09</a>
+              <a class="page-chip internal" href="read.html?p=10">P10</a>
+              <a class="page-chip internal" href="read.html?p=11">P11</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3><span class="zh">研究論文與科普漫畫</span><span class="en">Research Paper &amp; Science Comics</span></h3>
+            <p><span class="zh">閱讀古生物論文原典，並以標本原圖檢視 AI 科普漫畫中的科學細節。</span><span class="en">Consult the published paleontology paper and fact-check the original AI-generated science comics.</span></p>
+            <div class="btn-row">
+              <a class="btn" href="assets/paper.pdf" target="_blank" rel="noopener"><span class="zh">祿豐龍研究論文 PDF</span><span class="en">Lufengosaurus Paper PDF</span></a>
+              <a class="btn" href="https://doi.org/10.1038/s41598-024-70981-8" target="_blank" rel="noopener">DOI</a>
+              <a class="btn" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11366746/pdf/" target="_blank" rel="noopener">PMC</a>
+              <a class="btn" href="assets/comic-a.pdf" target="_blank" rel="noopener"><span class="zh">科普漫畫上冊</span><span class="en">Comic Part A</span></a>
+              <a class="btn" href="assets/comic-b.pdf" target="_blank" rel="noopener"><span class="zh">科普漫畫下冊</span><span class="en">Comic Part B</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 科學檢核案例與分鏡圖鑑 -->
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">FACT-CHECKING GALLERY</p>
+          <h2>
+            <span class="zh">科學檢核案例與分鏡圖鑑</span>
+            <span class="en">Scientific Review &amp; Storyboard Gallery</span>
+          </h2>
+          <p class="section-lead">
+            <span class="zh">放映之前，先找出畫面裡哪裡改變了。透過真實對照案例，學習如何守住化石輪廓、月孔數目與水流方向。</span>
+            <span class="en">Before screening any AI animation, inspect what shifted—learn to protect fossil outlines, pore counts, and water flow.</span>
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <a class="media-card internal" href="lab/index.html#c1">
+            <div class="media-thumb">
+              <img loading="lazy" src="lab/s09.jpg" alt="裁切與孔對檢核對照">
+            </div>
+            <div class="media-body">
+              <span class="card-badge"><span class="zh">檢核焦點</span><span class="en">Review Focus</span></span>
+              <h3><span class="zh">裁切與步帶孔對</span><span class="en">Framing &amp; Pore Pairs</span></h3>
+              <p><span class="zh">比對鏡頭推近時標本邊緣是否完整，以及步帶孔對排列是否忠於原圖。</span><span class="en">Verify whether fossil edges stay intact and pore pairs remain faithful during camera push-ins.</span></p>
+            </div>
+          </a>
+
+          <a class="media-card internal" href="lab/index.html#c3">
+            <div class="media-thumb">
+              <img loading="lazy" src="lab/s12.jpg" alt="輪廓與水流檢核對照">
+            </div>
+            <div class="media-body">
+              <span class="card-badge"><span class="zh">檢核焦點</span><span class="en">Review Focus</span></span>
+              <h3><span class="zh">殼緣輪廓與水流方向</span><span class="en">Outlines &amp; Water Flow</span></h3>
+              <p><span class="zh">檢查 AI 生成動態時是否擅自增減孔洞，或扭曲沙錢海膽的扁平輪廓。</span><span class="en">Check whether AI motion alters lunule counts or distorts the flat sand dollar silhouette.</span></p>
+            </div>
+          </a>
+        </div>
+
+        <div class="sub-block btn-row">
+          <a class="btn btn-primary internal" href="lab/index.html#cases"><span class="zh">十大檢核案例</span><span class="en">Ten Review Cases</span></a>
+          <a class="btn internal" href="lab/index.html#assets"><span class="zh">原圖與去背素材</span><span class="en">Source &amp; Cutout Files</span></a>
+          <a class="btn internal" href="lab/index.html#flow"><span class="zh">Flow 逐鏡解析</span><span class="en">Flow Shot Breakdown</span></a>
+          <a class="btn internal" href="lab/index.html#astra"><span class="zh">Astra 逐鏡解析</span><span class="en">Astra Shot Breakdown</span></a>
+          <a class="btn internal" href="lab/index.html#process"><span class="zh">製作歷程</span><span class="en">Production Notes</span></a>
+          <a class="btn internal" href="lab/index.html#keys"><span class="zh">關鍵字索引</span><span class="en">Keywords</span></a>
+          <a class="btn internal" href="lab/index.html#links"><span class="zh">延伸資源</span><span class="en">Resources</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 動手實作與提示詞 -->
+    <section class="section" id="practice">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">HANDS-ON PRACTICE</p>
+          <h2>
+            <span class="zh">讓鏡頭動，化石保持原樣</span>
+            <span class="en">Move the Camera, Keep the Fossil Intact</span>
+          </h2>
+          <p class="section-lead">
+            <span class="zh">上傳 WSJE046 反口面標本照並複製下方英文提示詞，製作 8 秒橫式（16:9）科普短片；沒有生成額度時，亦可直接運用標本照片剪輯或錄製 30 秒語音導覽。</span>
+            <span class="en">Upload the top view of WSJE046 and copy the English prompt below to craft an 8-second (16:9) clip, or edit directly from the specimen photo.</span>
+          </p>
+        </div>
+
+        <div class="prompt-box" id="prompts">
+          <textarea readonly id="flow" aria-label="Google Flow 英文提示詞">Create an 8-second landscape (16:9) shot of the fossil in the reference photo. Preserve the outline and the relative positions of all five openings. Push in slowly toward the center. Keep the entire fossil in frame. Use soft side lighting. Add no text, extra holes, or narration.</textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary copy" data-id="flow">
+              <span class="zh">複製英文提示詞</span>
+              <span class="en">Copy English Prompt</span>
+            </button>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <details class="note-drawer" open>
+            <summary><span class="zh">中文對照</span><span class="en">Chinese Translation</span></summary>
+            <p>依參考照拍攝化石，橫式 16:9，長度 8 秒。保持殼緣形狀和五個開孔的相對位置。向中心緩慢推近，讓整件標本留在畫面裡。採柔和側光，不加文字、額外孔洞或旁白。</p>
+          </details>
+        </div>
+
+        <div class="sub-block card">
+          <h3><span class="zh">8 秒科普短片實作步驟</span><span class="en">8-Second Practice Guide</span></h3>
+          <p>
+            <span class="zh">建議節奏：選圖 5 分鐘、分鏡 10 分鐘、剪輯 20 分鐘、科學核對與分享 10 分鐘。畫面採橫式 16:9——先看全貌 2 秒、緩慢推近 4 秒、停格觀察 2 秒；也可改為錄製 30 秒科普語音導覽。</span>
+            <span class="en">Suggested pacing: choose a photo (5 min), storyboard (10 min), edit (20 min), and verify &amp; share (10 min). Show the full fossil for 2s, push in for 4s, and hold for 2s—or record a 30-second audio guide.</span>
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary internal" href="lab/index.html#prompt"><span class="zh">8 秒試作與分鏡圖鑑</span><span class="en">8s Practice &amp; Field Guide</span></a>
+            <a class="btn" href="assets/eight.mp4" target="_blank" rel="noopener"><span class="zh">無聲示範影片</span><span class="en">Silent Example MP4</span></a>
+            <a class="btn" href="final/narrated.mp4" target="_blank" rel="noopener"><span class="zh">旁白示範短片</span><span class="en">Narrated Sample MP4</span></a>
+            <a class="btn" href="final/worksheet.pdf" target="_blank" rel="noopener"><span class="zh">三格分鏡練習單</span><span class="en">Storyboard Worksheet</span></a>
+            <a class="btn" href="final/Fieldwork.pdf" target="_blank" rel="noopener">English Fieldwork Guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 課程節奏與教材下載 -->
+    <section class="section" id="kits">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">SCHEDULE &amp; DOWNLOADS</p>
+          <h2>
+            <span class="zh">課程節奏與教材下載</span>
+            <span class="en">Workshop Schedule &amp; Downloads</span>
+          </h2>
+        </div>
+
+        <div class="grid-2">
+          <div id="schedule">
+            <h3 class="sub-block-title"><span class="zh">當日課程節奏</span><span class="en">Session Timeline</span></h3>
+            <ul class="timetable">
+              <li><time>09:00–09:15</time><span><span class="zh">我的 AI 學習故事</span><span class="en">How I learned to use AI</span></span></li>
+              <li><time>09:15–09:30</time><span><span class="zh">觀看兩部示範影片</span><span class="en">Watch two short films</span></span></li>
+              <li><time>09:30–10:20</time><span><span class="zh">分鏡設計與科學查核</span><span class="en">Plan shots and check the science</span></span></li>
+              <li><time>10:20–10:30</time><span><span class="zh">中場休息</span><span class="en">Break</span></span></li>
+              <li><time>10:30–10:50</time><span><span class="zh">試寫與調整提示詞</span><span class="en">Draft and refine prompts</span></span></li>
+              <li><time>10:50–11:35</time><span><span class="zh">動手製作短片或語音</span><span class="en">Create a short film or podcast</span></span></li>
+              <li><time>11:35–12:00</time><span><span class="zh">作品交流與回饋</span><span class="en">Share and discuss works</span></span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="sub-block-title"><span class="zh">離線教材包下載</span><span class="en">Offline Study Kits</span></h3>
+            <div class="download-grid">
+              <div class="download-item">
+                <div>
+                  <strong><span class="zh">中文完整教材包</span><span class="en">Chinese Complete Study Kit</span></strong>
+                  <small><span class="zh">含講義、標本原圖、練習單與課前工具</span><span class="en">Includes slides, specimen plates, worksheet &amp; tools</span></small>
+                </div>
+                <a class="btn btn-primary" download="NTU_1231_STUDENT_FINAL.zip" href="final/NTU_1231_STUDENT_FINAL.zip">
+                  <span class="zh">下載 ZIP</span><span class="en">Download ZIP</span>
+                </a>
+              </div>
+
+              <div class="download-item">
+                <div>
+                  <strong>English Complete Study Kit</strong>
+                  <small><span class="zh">英文講義、標本素材與操作指南</span><span class="en">English slides, specimen assets &amp; fieldwork guide</span></small>
+                </div>
+                <a class="btn" download="NTU_1231_EN_FINAL.zip" href="final/NTU_1231_EN_FINAL.zip">
+                  Download ZIP
+                </a>
+              </div>
+
+              <div class="download-item">
+                <div>
+                  <strong><span class="zh">輕量課前工具包</span><span class="en">Lightweight Tool Kit</span></strong>
+                  <small><span class="zh">僅含基礎實作工具與參考設定</span><span class="en">Essential setup scripts and references only</span></small>
+                </div>
+                <a class="btn" download="ntu-kit.zip" href="final/ntu-kit.zip">
+                  <span class="zh">下載工具包</span><span class="en">Download Kit</span>
+                </a>
+              </div>
+            </div>
+
+            <details class="note-drawer" id="kit">
+              <summary><span class="zh">課前環境準備與教師設定指南</span><span class="en">Pre-Class Setup &amp; Instructor Guide</span></summary>
+              <div class="btn-row" style="margin-top:0.65rem">
+                <a class="btn" href="setup.html"><span class="zh">Windows / Mac 課前準備</span><span class="en">Setup Guide (ZH)</span></a>
+                <a class="btn" href="setup.html?lang=en">English Setup Guide</a>
+                <a class="btn" href="setup.html#teacher"><span class="zh">教師專區設定指南</span><span class="en">Instructor Setup</span></a>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品交流與分享 -->
+    <section class="section" id="submit">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">SHARE YOUR WORK</p>
+          <h2>
+            <span class="zh">作品交流與分享</span>
+            <span class="en">Share Your Work</span>
+          </h2>
+          <p class="section-lead">
+            <span class="zh">歡迎上傳 8 秒短片或 30 秒科普錄音的可檢視連結；若處於離線環境，先與身旁夥伴互相觀摩與查核。</span>
+            <span class="en">Submit a viewable link to your 8-second film or 30-second audio guide, or share directly with a classmate when offline.</span>
+          </p>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSff3b8FklqBFwvDzTd4yULBCpidUmmeMjLAE8rCyk0wsoIN3g/viewform" target="_blank" rel="noopener">
+            <span class="zh">開啟作品繳交表單</span>
+            <span class="en">Open Submission Form</span>
+          </a>
+          <a class="btn" href="../古海膽圖冊.html#classroom" target="_blank" rel="noopener">
+            <span class="zh">Google Meet 遠端教室</span>
+            <span class="en">Join Google Meet</span>
+          </a>
+          <a class="btn internal" href="lab/index.html#submit">
+            <span class="zh">繳交說明與回饋</span>
+            <span class="en">Submission &amp; Feedback</span>
+          </a>
+          <a class="btn internal" href="lab/index.html#meet">
+            <span class="zh">遠端加入步驟</span>
+            <span class="en">Meet Instructions</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="../assets/museum/logo.png" alt="玩石家">
+        <span>
+          <strong class="zh">玩石家 ｜ 臺灣古海膽科普教育</strong>
+          <strong class="en">WSJE | Fossil Sea Urchins Science Education</strong>
+        </span>
+      </div>
+      <div class="footer-links">
+        <a class="btn btn-main-site" href="../古海膽圖冊.html" data-preserve-scroll="true">
+          <span class="zh">玩石家｜臺灣古海膽主網站</span>
+          <span class="en">WSJE | Fossil Sea Urchins Atlas</span>
+        </a>
+        <a class="btn btn-ghost-dark" href="https://github.com/lillianlee2003/dinoGame" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost-dark" href="#top"><span class="zh">回到頁首</span><span class="en">Back to Top</span></a>
+        <button type="button" id="reset-visited" class="btn-reset-subtle">
+          <span class="zh">清除瀏覽紀錄</span>
+          <span class="en">Reset Visited</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const $ = s => document.querySelector(s);
+      const all = s => [...document.querySelectorAll(s)];
+      const STATE_KEY = 'ntu-workshop-state:' + location.pathname;
+      const VISITED_KEY = 'ntu-final-1231';
+      let visited = {};
+
+      function loadVisited() {
+        try { visited = JSON.parse(localStorage.getItem(VISITED_KEY) || '{}'); } catch { visited = {}; }
+      }
+      function saveVisited() {
+        try { localStorage.setItem(VISITED_KEY, JSON.stringify(visited)); } catch {}
+      }
+      function linkKey(el) {
+        if (!el.href) return '';
+        try {
+          const u = new URL(el.href, location.href);
+          u.searchParams.delete('from');
+          return u.href;
+        } catch {
+          return el.getAttribute('href') || '';
+        }
+      }
+      function paintVisited() {
+        all('a[href]').forEach(el => {
+          const raw = el.getAttribute('href') || '';
+          if (raw.startsWith('#')) return;
+          const k = linkKey(el);
+          el.classList.toggle('is-visited', Boolean(k && visited[k]));
+        });
+      }
+
+      function saveScrollState() {
+        try {
+          const open = all('details').map(d => d.open);
+          const payload = JSON.stringify({ y: Math.round(window.scrollY || 0), open, ts: Date.now() });
+          sessionStorage.setItem(STATE_KEY, payload);
+          localStorage.setItem(STATE_KEY, payload);
+        } catch {}
+      }
+      function restoreScrollState() {
+        try {
+          const raw = sessionStorage.getItem(STATE_KEY) || localStorage.getItem(STATE_KEY);
+          if (!raw) return;
+          const st = JSON.parse(raw);
+          if (Array.isArray(st.open)) {
+            all('details').forEach((d, i) => { if (i < st.open.length) d.open = Boolean(st.open[i]); });
+          }
+          if (!location.hash && typeof st.y === 'number' && st.y > 40) {
+            requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, st.y)));
+          }
+        } catch {}
+      }
+
+      function setLanguage(l) {
+        const isEn = l === 'en';
+        document.documentElement.lang = isEn ? 'en' : 'zh-Hant';
+        document.title = isEn
+          ? 'Fossil Sand Dollars Alive | NTU Geosciences Workshop'
+          : '古沙錢海膽・動起來｜臺大地質科學系工作坊';
+        all('[data-l]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.l === (isEn ? 'en' : 'zh'))));
+        try {
+          const code = isEn ? 'en' : 'zh';
+          localStorage.setItem('ntu-language', code);
+          localStorage.setItem('urchinAtlasLang', code);
+          localStorage.setItem('fossilSiteLanguage', code);
+          sessionStorage.setItem('urchinAtlasLang', code);
+          sessionStorage.setItem('fossilSiteLanguage', code);
+        } catch {}
+      }
+
+      all('[data-l]').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.l)));
+      try {
+        const savedLang = sessionStorage.getItem('fossilSiteLanguage') || localStorage.getItem('ntu-language') || localStorage.getItem('fossilSiteLanguage');
+        setLanguage(savedLang === 'en' ? 'en' : 'zh');
+      } catch {
+        setLanguage('zh');
+      }
+
+      // Copy prompt button
+      all('.copy').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const target = $('#' + btn.dataset.id);
+          const status = btn.parentElement.querySelector('.copy-status');
+          if (!target) return;
+          target.select();
+          try {
+            await navigator.clipboard.writeText(target.value);
+            if (status) status.textContent = document.documentElement.lang === 'en' ? 'Copied ✓' : '已複製 ✓';
+          } catch {
+            if (status) status.textContent = 'Ctrl + C';
+          }
+          setTimeout(() => { if (status) status.textContent = ''; }, 2400);
+        });
+      });
+
+      // Internal subpage navigation (preserve language & return URL)
+      all('a.internal').forEach(el => {
+        el.addEventListener('click', e => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          saveScrollState();
+          const u = new URL(el.getAttribute('href'), location.href);
+          const curLang = document.documentElement.lang === 'en' ? 'en' : 'zh';
+          if (!u.searchParams.has('lang') && (u.pathname.endsWith('preview.html') || u.pathname.endsWith('lab/index.html'))) {
+            u.searchParams.set('lang', curLang);
+          }
+          u.searchParams.set('from', location.href.split('#')[0]);
+          el.setAttribute('href', u.href);
+        });
+      });
+
+      // Track visited links & preserve scroll state before navigating away
+      document.addEventListener('click', ev => {
+        const a = ev.target.closest('a[href]');
+        if (!a) return;
+        const raw = a.getAttribute('href') || '';
+        if (raw.startsWith('#')) return;
+        saveScrollState();
+        const k = linkKey(a);
+        if (k) {
+          visited[k] = 1;
+          saveVisited();
+          paintVisited();
+        }
+      }, true);
+
+      // Reset visited state
+      const resetBtn = $('#reset-visited');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          visited = {};
+          saveVisited();
+          try { sessionStorage.removeItem('ntuVisited4'); } catch {}
+          paintVisited();
+        });
+      }
+
+      // Open #kit drawer if navigated via hash
+      function handleHash() {
+        if (location.hash === '#kit') {
+          const kit = $('#kit');
+          if (kit) kit.open = true;
+        }
+      }
+      window.addEventListener('hashchange', handleHash);
+      handleHash();
+
+      // Persist scroll position continuously (debounced) & on leave
+      let scrollTimer = null;
+      window.addEventListener('scroll', () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(saveScrollState, 220);
+      }, { passive: true });
+      window.addEventListener('pagehide', saveScrollState);
+      window.addEventListener('pageshow', () => { loadVisited(); paintVisited(); restoreScrollState(); });
+      window.addEventListener('storage', () => { loadVisited(); paintVisited(); });
+
+      loadVisited();
+      paintVisited();
+      restoreScrollState();
+    })();
+  </script>
+</body>
+</html>
